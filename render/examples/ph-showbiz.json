@@ -1,0 +1,28 @@
+{
+ "format": "showbiz",
+ "note": "Layout test. Wording reuses the Love & War draft, whose facts trace to ideas/2026-12-15-love-and-war-trailer.yaml. Photos are openly licensed placeholders, not for publishing.",
+ "slides": [
+  {
+   "template": "cover",
+   "image": "../../assets/placeholders/ranbir.jpg",
+   "image_pos": "50% 20%",
+   "read_time": "2 Mins",
+   "headline": "Ranbir & Vicky turn rivals over Alia in the “Love & War” trailer.",
+   "source": "Source: placeholder photo, see credits"
+  },
+  {
+   "template": "story",
+   "image": "../../assets/placeholders/alia.jpg",
+   "image_pos": "50% 20%",
+   "text": "*Back with Bhansali?* Alia Bhatt returns to the director after Gangubai Kathiawadi, and Ranbir Kapoor after Saawariya.",
+   "source": "Source: placeholder photo, see credits"
+  },
+  {
+   "template": "story",
+   "image": "../../assets/placeholders/bhansali.jpg",
+   "image_pos": "50% 30%",
+   "text": "Sanjay Leela Bhansali’s Love & War hits cinemas on *January 21, 2027.*",
+   "source": "Source: placeholder photo, see credits"
+  }
+ ]
+}

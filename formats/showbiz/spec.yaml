@@ -1,7 +1,7 @@
 id: showbiz
 name: SW Showbiz entertainment round-up
 version: 1
-status: prototype
+status: prototype   # reopened 22 Dec 2026 with the real lockup; example: render/examples/ph-showbiz.json
 last_verified: {date: 2026-12-15, against: [Dghw_RKiMLm]}
 sheet_rows: ["Showbizz (Dghw_RKiMLm)"]
 canvas: {width: 1080, height: 1350, source: measured}
@@ -10,8 +10,7 @@ cadence: "7 posts in 35 days, roughly every 4-6 days (seen)"
 logo:
   lockup: "yellow SW with marquee-bulb texture, SHOWBIZ in white beneath"
   box: {x: [58, 160], y: [60, 150], source: measured}
-  asset: MISSING
-  note: "The template draws a yellow-tinted SW mark with the word SHOWBIZ as a stand-in. It is not the real lockup. This must be replaced with the real file before anything is published."
+  asset: {file: assets/logos/SW_Showbiz_gradient.png, source: kit, note: "1080x480 strip from the team: lockup at x48-153 y48-154 on a black top fade. Laid over the slide at 0,0."}
 
 colour:
   highlight_yellow: {hex: "#E6DB5B", source: measured}
@@ -58,7 +57,6 @@ checks:
     white_bottom: [1000, 1215]
 
 not_established:
-  - "The real SHOWBIZ lockup file."
   - "Exact fonts."
   - "Cover geometry at full resolution: the cover was a video and only a small still was captured."
   - "How read time is calculated."

@@ -94,15 +94,14 @@
 </div>
 
 <div class="view" id="v-formats">
-  <p class="lede">Sixteen formats found on @scoopwhoop and @sw.faceoff; two are benched for now. Each row shows its template with placeholder content. A format is struck off when it clears all five stages below.</p>
-  <div class="summary" id="summary"></div>
+  <p class="lede">The formats the skill can make, from @scoopwhoop and @sw.faceoff. Each row says what the format is, how far its template has come, and shows it with placeholder content.</p>
   <section>
     <h2>The five stages</h2>
     <ol class="steps">
       <li><b>Spec</b>Layout, type, colour and copy rules written down, each value tagged measured, seen, kit or inferred.</li>
       <li><b>Build</b>Statics: a template that renders 1080×1350. Reels: a rundown and graphics package for the editor.</li>
       <li><b>Measured</b>The layout check passes against a real reference post.</li>
-      <li><b>Review</b>An independent review scores 90 or more with every gate passed. Half-filled means the template was scored with placeholders. Only real photos and assets can pass.</li>
+      <li><b>Review</b>An independent review passes it. Half-filled means it was reviewed with placeholders; only real photos and assets can pass.</li>
       <li><b>Live</b>One post made through the system and approved by a person.</li>
     </ol>
     <div class="legend"><span><i></i> not started</span><span><i class="s1"></i> partly done</span><span><i class="s2"></i> done</span><span><span class="tag assumed">Font assumed</span>closest Google font to the live posts, not confirmed by the design team</span><span><span class="tag brand">Brand font</span>Just Sans or Cook Conthic from the brand book, checked against live posts</span></div>
@@ -111,7 +110,7 @@
 </div>
 
 <dialog id="zoom"><img alt=""><button>Close</button></dialog>
-<footer>Built on {{DATE}} from the Content OS folder by <code>tracker/build.py</code>. Template scores are by a reviewer agent that did not build them.<!--CREDITS--></footer>
+<footer>Built on {{DATE}} from the Content OS folder by <code>tracker/build.py</code>.<!--CREDITS--></footer>
 </main>
 <script>
 /*CATS*/
@@ -182,16 +181,10 @@ put($('pieces'),DATA.pieces.map(p=>`<article class="card${p.doubts.length?' need
 </article>`).join('')||'<p class="empty">Nothing in progress.</p>');
 
 /* ---- formats (the tracker). CATS is written by hand in tracker/formats.js and carries its own markup. ---- */
-const mastered=all.filter(f=>f.m).length, started=all.filter(f=>!f.m&&f.s.some(v=>v)).length;
-put($('summary'),
- `<div class="tile"><b>${started}</b><span>in progress</span></div>`+
- `<div class="tile"><b>${all.length-mastered-started}</b><span>not started</span></div>`+
- `<div class="tile"><b>${all.filter(f=>f.fs==='assumed').length}</b><span>using assumed fonts</span></div>`+
- `<div class="tile"><b>${every.length-all.length}</b><span>benched, not counted</span></div>`);
 const strip=f=>!(f.p||f.v)?'':`<div class="prev"><p>Template preview. Placeholder photos, footage and wording, not for publishing.${f.p?' Tap a slide to enlarge it.':''}</p><div class="strip" tabindex="0" aria-label="${f.n} previews">${(f.v||[]).map(([n,c])=>`<figure><video controls playsinline preload="none" poster="previews/${n}.jpg" src="previews/${n}.mp4" aria-label="${f.n}: ${c}"></video><figcaption>${c}</figcaption></figure>`).join('')}${(f.p||[]).map((n,i)=>`<button data-z="previews/${n}.jpg"><img loading="lazy" src="previews/${n}.jpg" alt="${f.n}, template slide ${i+1}"></button>`).join('')}</div></div>`;
 put($('cats'),CATS.map(c=>{
  const live=c.f.filter(f=>!f.b), done=live.filter(f=>f.m).length;
- const rows=c.f.map(f=>`<div class="row${f.m?' mastered':''}${f.b?' benched':''}"><div class="id">${f.id}</div><div class="name">${f.n}${f.b?' <span class="tag bench">Benched</span>':''}<span class="where">${f.w}</span></div><div class="pips" aria-label="stages">${f.s.map((v,i)=>`<i class="s${f.m?2:v}" title="${['Spec','Build','Measured','Review','Live'][i]}: ${['not started','partly done','done'][f.m?2:v]}"></i>`).join('')}</div><div class="note">${f.q?`<span class="q">Template score <b>${f.q}</b>/100</span>`:''}${f.m?'Mastered. ':''}${f.x}${f.ff?`<span class="font"><span class="tag ${f.fs}">${({assumed:'Font assumed',brand:'Brand font',part:'Brand font in part',known:'Font known'})[f.fs]}</span>${f.ff}</span>`:''}</div>${strip(f)}</div>`).join('');
+ const rows=c.f.map(f=>`<div class="row${f.m?' mastered':''}${f.b?' benched':''}"><div class="id">${f.id}</div><div class="name">${f.n}${f.b?' <span class="tag bench">Benched</span>':''}<span class="where">${f.w}</span></div><div class="pips" aria-label="stages">${f.s.map((v,i)=>`<i class="s${f.m?2:v}" title="${['Spec','Build','Measured','Review','Live'][i]}: ${['not started','partly done','done'][f.m?2:v]}"></i>`).join('')}</div><div class="note">${f.m?'Mastered. ':''}${f.x}${f.ff?`<span class="font"><span class="tag ${f.fs}">${({assumed:'Font assumed',brand:'Brand font',part:'Brand font in part',known:'Font known'})[f.fs]}</span>${f.ff}</span>`:''}</div>${strip(f)}</div>`).join('');
  return `<section><h2>${c.t} <span style="color:var(--muted)">· ${done} of ${live.length}</span></h2><p class="sub">${c.d}</p><div class="rows"><div class="row head"><div>ID</div><div>Format</div><div>Spec → Live</div><div>Where it stands</div></div>${rows}</div></section>`}).join(''));
 const z=$('zoom');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){const i=z.querySelector('img');i.src=b.dataset.z;i.alt=b.querySelector('img').alt;z.showModal()}});

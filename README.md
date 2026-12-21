@@ -6,11 +6,9 @@ ScoopWhoop Content OS is a Claude skill for creating ScoopWhoop and SW Faceoff I
 
 | Kind | Formats |
 |---|---|
-| Carousels | BAU carousel, byline piece, meme carousel, Paneer of the Week, listicle, Faceoff stat cards |
+| Carousels | BAU carousel, Showbiz round-up, byline piece, meme carousel, Paneer of the Week, listicle, Faceoff stat cards |
 | Main-feed reels | News-label reel, "___ Core" compilation, Drunk Opinion, Casual Jams, Public Announcements |
 | Faceoff game shows | Guess Who, Guess the ___, Bidding War, Leave the Room |
-
-Showbiz and Guess by Time Frame are benched, so the skill will not offer them.
 
 Each format has a `spec.yaml` under `formats/`. Every value in a spec is tagged with its source: measured from a live post, read from a brand kit, or assumed. Assumed values are guesses, and the skill identifies them as such.
 
@@ -49,7 +47,7 @@ If the skill cannot confirm a name, price or score from the supplied material, i
 
 The dashboard is a page on claude.ai that the skill builds from this folder. It has five views.
 
-![The dashboard's Formats view: stage counts, the five stages, and the BAU carousel row with its template previews](docs/dashboard-formats.png)
+![The dashboard's Start a piece view: the status band, the tabs and the first row of format cards with their template previews](docs/dashboard-start.png)
 
 The photos in the previews are openly licensed placeholders for layout tests.
 

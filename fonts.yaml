@@ -40,5 +40,5 @@ known_from_kits:
   - {format: V1 Guess Who, fonts: [Orbitronio (wordmark is an image), Poppins]}
   - {format: V3 Bidding War, fonts: [Montserrat, Poppins]}
   - {format: V4 Leave the Room, fonts: [Archivo, Poppins]}
-untouched: {format: S3 Showbiz, note: "left alone on request; still Lexend and the older colours"}
+showbiz: {format: S3 Showbiz, font: Lexend, status: assumed, note: "reopened 22 Dec 2026; real lockup in, font and colours still from screen captures"}
 canva_bau_templates: "The team's Canva file 'SW Templates' (5 pages, read 22 Dec 2026) sets BAU in Bebas Neue Bold and Open Sans. Live posts measure closer to the brand book fonts (headline: Cook Conthic 0.89 vs Bebas Neue 0.72; body lines: Just Sans 0.79-0.91 vs Open Sans 0.59-0.71), so templates use the brand book fonts. Its layout values are in formats/bau-carousel/spec.yaml under canva_file."

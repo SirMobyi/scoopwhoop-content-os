@@ -46,12 +46,13 @@ Skip a question the request already answers. Benched formats are not offered.
 | Folder | Covers | Kind |
 |---|---|---|
 | `bau-carousel` | S1 BAU, S2 byline | stills |
+| `showbiz` | S3 entertainment round-up | stills |
 | `meme-stacked`, `paneer`, `listicle` | N1, N2, N3 | stills |
 | `faceoff-carousel` | S4 | stills |
 | `news-label`, `core`, `original-series` | N5, N6, N7 and N4 | reels |
 | `guess-who`, `guess-the`, `bidding-war`, `leave-the-room` | V1 to V4 | reels, each with its own kit |
 
-Benched on 16 Dec 2026: `showbiz` (S3) and Guess by Time Frame (V5, never built). Do not work on these until a person reopens them.
+Guess by Time Frame was never built (no kit, reference not viewable) and is off the list. Do not offer it.
 
 `render/examples/` holds a working input for every still template. `render/edits/` holds one for every reel.
 
