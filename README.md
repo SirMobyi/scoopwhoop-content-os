@@ -49,6 +49,10 @@ If the skill cannot confirm a name, price or score from the supplied material, i
 
 The dashboard is a page on claude.ai that the skill builds from this folder. It has five views.
 
+![The dashboard's Formats view: stage counts, the five stages, and the BAU carousel row with its template previews](docs/dashboard-formats.png)
+
+The photos in the previews are openly licensed placeholders for layout tests.
+
 | View | What you do there |
 |---|---|
 | Start a piece | Pick a format from preview cards, fill in direction, copy the brief into Claude |
