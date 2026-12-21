@@ -1,0 +1,32 @@
+{
+ "format": "paneer",
+ "note": "PLACEHOLDER PHOTOS (assets/placeholders/SOURCES.tsv). Layout test only, not for publishing.",
+ "slides": [
+  {
+   "template": "cover",
+   "blurb": "From men’s bikinis to Himesh Reshammiya,\nthings got a bit crazy this week...",
+   "image": "../../assets/placeholders/nightstreet.jpg"
+  },
+  {
+   "template": "body",
+   "text_top": "1006",
+   "text": "Himesh Reshammiya is back with *Naam Hai*\n*Tera 2.0.* But this time, it’s all about stains. Tide\ngave his iconic track *a laundry-themed*\n*makeover.*",
+   "image": "../../assets/placeholders/stage.jpg"
+  },
+  {
+   "template": "heading",
+   "text_top": "977",
+   "heading": "Mamaearth’s\nanti-smog trucks",
+   "image": "../../assets/placeholders/truck.jpg",
+   "image_pos": "50% 25%"
+  },
+  {
+   "template": "body",
+   "text_top": "946",
+   "text": "Mamaearth has sent four anti-smog trucks\nacross Gurugram, covering 10 zones over 11\ndays. *Schools, hospitals and public spaces* are\npart of the initiative. *Our planet definitely*\n*needs this kind of activation.*",
+   "image": "../../assets/placeholders/truck.jpg",
+   "image_pos": "50% 25%",
+   "image_zoom": "1.25"
+  }
+ ]
+}

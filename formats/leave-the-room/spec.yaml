@@ -1,0 +1,113 @@
+id: leave-the-room
+name: Leave the Room (SW Faceoff)
+version: 1            # kit: "Brand kit V1, December 2026"
+status: prototype
+type: reel
+sources: {kit: ../../../phase1/evidence/brand-kits/leavetheroom/kit.pdf, kit_text: ../../../phase1/evidence/brand-kits/leavetheroom/kit-text.txt}
+last_verified: {date: 2026-12-15, against: [Dg7E2iJS39W], reel_length_s: 45, method: "18 sampled frames; no audio heard"}
+
+delivery: {size: [2160, 3840], fps: 25, max_length_s: 150, note: "kit: 'cut to about 2:30 at most'; footage stays native 25 fps", source: kit}   # kit p7, p9
+# The two lists below are carried over from the guess-the spec; the kit does not state them.
+what_the_system_can_produce: [episode rundown, item list, on-screen graphics as stills, subtitle file, edit checklist]
+what_it_cannot_produce: [the shoot, the edit, sound]
+
+colours:   # kit p4
+  exit_green: "#0FA958"     # sign fill, exit flash
+  sign_cream: "#EEF3EE"     # sign border
+  cream: "#F4F1EA"          # taglines, accents
+  room: "#050C21"           # set wall, ground
+  card_navy: "#0E1833"      # quote cards
+  highlight: "#FFD23F"      # key words
+  ink: "#FFFFFF"            # sign, card, VS and caption text
+  panel: "#141312"          # ep 01 logo boxes
+  sub_bar: "black at 58% opacity"
+  contrast: "white on exit green is 3.1:1, display sizes only, always inside the cream border"
+  source: kit
+
+graphics:   # kit p3, p5, p6, p7; pixels on the 2160x3840 frame; positions are Premiere [x, y] fractions
+  exit_sign:
+    text: "LEAVE THE ROOM"
+    fill: "#0FA958"
+    border: "14 px #EEF3EE"
+    radius: 32
+    font: Archivo 900
+    font_width: "118%"
+    size_px: 132
+    icon: "door with exit arrow, 16-unit round stroke, single ink; the only icon"
+    placement: "top centre, placed at 70%, top edge 110 px"
+    note: "text is never reworded or recoloured"
+    source: kit
+  sw_logo: {position: [0.111, 0.0625], opacity: "80%", where: top-left of every frame, source: kit}
+  quote_card: {size: [1680, 1300], fill: "#0E1833", border: white, radius: 20, font: Archivo 900, case: uppercase, key_words: "1 to 3 in #FFD23F", attribution: exit green caps, source: kit}
+  logo_card: {size: [1600, 1200], safe_area: [1440, 1000], note: "film episodes use official title logos; no name labels under logos", source: kit}
+  baseline_card: {position: "[0.5, 742/3840]", scale: 45, on: "from the baseline's mention until the 2nd item", then: "[0.30, 742/3840] for the rest of the episode", source: kit}
+  called_out_card: {position: "[0.70, 742/3840]", scale: 45, on: "from the frame the item is named until the next one is named", source: kit}
+  vs: {font: Archivo 900 italic, font_width: "125%", size_px: 64, shadow: soft dark, where: centred between the cards, on: 2nd item to end, source: kit}
+  captions: {font: Poppins 400, premiere_caption_size: 38, colour: white, shadow: soft drop shadow, y: 2541, align: centre, lines: 1, source: kit}
+  caption_bar: {y: [2486, 2596], height: 110, width: full, fill: "black 58%", note: "one clip per run of captions; gaps under 0.4 s merged", source: kit}
+  exit_flash: {colour: exit green, hold_s: 0.44, on: every exit, source: kit}
+  sign_wiggle: {hold_s: 0.44, on: every exit, source: kit}
+  title_intro: {hold_s: 1, note: "motion card opens every episode", source: kit}
+  track_order_top_first: [LTR Sub bar, Captions, LTR SW logo, LTR Image 2, LTR Image 1, LTR VS, LTR Title sign, LTR Exit flash, V1 footage]   # source: kit p7
+  grade: {exposure: 1.1, contrast: -12, highlights: 30, shadows: 33, whites: -112, saturation: 135, temperature: 0, on: V1 Lumetri, source: kit}
+
+structure:   # source: kit p2, p6, p8; the kit gives no beat times
+  - {beat: title intro, at_s: "1", note: "motion card"}
+  - {beat: host sets the baseline, note: "open with the host's exact sentence; baseline card centred"}
+  - {beat: items called out, note: "one by one; each card starts on the frame its name is said and holds until the next; baseline card moves left, VS appears from the 2nd item"}
+  - {beat: exit, note: "on the frame a player stands up: green flash, sign wiggle and leave sting start together"}
+
+rules:
+  game: "The host names a baseline, then calls out rivals one by one. A player who thinks the new item beats the baseline gets up and walks out."
+  episodes: [{ep: "01", category: Best animated film, baseline: Toy Story}, {ep: "02", category: Sitcom}, {ep: "04", category: Best meme, baseline: "Money follows my brother (Ravi Kishan)"}]
+  do: ["show the item itself: title logo or the quote in its own words", "hold each graphic from its call-out until the next item is named"]
+  dont: ["name labels under logos", "extra frames, boxes or bars around the layout", "emoji in captions", "viral SFX on an exit"]
+  zooms: {cut: hard, length_s: [1, 2], on: reactions and speakers, front_row: "180%", back_row: "200%", position: "x = 0.5 - (fx - 0.5)*k; y = 0.52 - (fy - 0.5)*k; k = scale/100"}
+  timing: {snap_s: 0.04, note: "each graphic starts on the frame its name is said; join pieces only at the end of a sentence"}
+  tracks: "every layer on its own named track ('LTR ...'); matching sounds share a track; options to compare go on separate tracks, extras muted"
+  source: kit
+
+audio:   # kit p8
+  leave_sting: {name: Off Switch Ding, sound: "marimba run down C-major, then a rising ding-ding", in_point_s: 0.80, kit_value: "1.2 s", level_db: -2, fade_in: 2 frames, fade_out_s: 0.44, count: one per exit}
+  logo_ting: every card reveal
+  viral_sfx: "punchlines and zoom starts; never on a card reveal or an exit"
+  dialogue: {peak_db: [-12, -3], limiter_db: -3}
+  music: "20 dB under speech, +6 dB in gaps"
+  original_memes: "original audio may replace the host's reading; host keyed silent under it"
+  source: kit
+
+voice: {language: "the language spoken; keep Hinglish as Hinglish", case: sentence, lines: 1, source: kit}
+
+differences_from_kit:    # seen in Dg7E2iJS39W, 18 sampled frames
+  - "The exit sign sits top-left on air. The kit says top centre."
+
+not_established:
+  - "caption_formula: the kit has no Instagram caption or cover section."
+  - "'Emoji in captions' (a don't): the kit uses 'captions' for on-screen subtitles; it is unclear if this also covers the Instagram caption."
+  - "Minimum episode length. The kit only gives a maximum of about 2:30; the sampled reel is 45 s."
+  - "Audio was not checked against the reel: no audio was heard."
+  - "Leave sting: the kit lists '1.2 s' after the in-point without saying what it measures."
+  - "Music: levels are given but no track or source. SFX file locations."
+  - "Baseline for ep 02 (shown as a dash). Ep 03 is not listed."
+  - "SW logo size and file. Exit sign rendered size beyond 'placed at 70%'."
+  - "VS coordinates, exit flash shape, sign wiggle motion, title intro design."
+  - "Number of players and how the episode ends or who wins."
+  - "Reference frames file for this folder."
+real_assets: {where: "kit Drive folder, ../../assets/drive/manifest.tsv", state: "complete for graphics and audio; previewed 15 Dec 2026, not yet downloaded"}
+assets_local:   # downloaded 15 Dec 2026; positions measured on the files (2160x3840)
+  root: ../../assets/drive/files/leavetheroom/Assects
+  sign: {file: "04_Graphics/LTR Title sign small.png", box: [421, 100, 1738, 322], colours: ["#0CA858", "#ECF0EC", white], note: "horizontally centred (frame centre 1080, sign centre 1079.5), top edge 100", source: measured}
+  sub_bar: {file: "04_Graphics/LTR Sub bar.png", box: [0, 2486, 2159, 2595], source: measured}
+  vs: {file: "04_Graphics/LTR VS.png", box: [1019, 704, 1157, 791], source: measured}
+  exit_flash: {file: "04_Graphics/LTR Exit flash.png", covers: full frame, source: measured}
+  title_card: {files: ["04_Graphics/LTR Title card intro 1s.mov", "04_Graphics/LTR Title card intro 1s v2.mov"], codec: "ProRes 4444 with alpha", size: [2160, 3840], fps: 25, duration_s: 1.0}
+  sign_wiggle: {file: "04_Graphics/LTR Title sign exit wiggle.mov", duration_s: 0.44, fps: 25}
+  sw_logo: {file: "06_Logo/SW logo.png", size: [725, 560]}
+  movie_logos: {folder: "06_Logo/Movie logos/Final for edit", count: 12, size: [1600, 1200], note: "one episode's set (Pixar and animation films); studio trademarks"}
+  audio: {folder: "03_Audio/Stock originals", count: 15, note: "3 music beds, door and footstep foley, whooshes, riser, boom; several are Adobe Stock files"}
+  correction: "Earlier today I wrote that the sign file sits top-left. That came from a cropped preview and was wrong. The file is top-centre, as the kit says. The live reel Dg7E2iJS39W shows it top-left, so the editor moves it."
+
+overlay_templates: {files: [frame], output: "transparent PNG, 1080x1920, one per slide", example: render/examples/leave-the-room-test.json, added: 2026-12-16}
+
+edit_recipe: {file: render/edits/leave-the-room.json, run: "python3 render/edit.py render/edits/leave-the-room.json", test_cut: "9 shots, average 1.38 s; placeholder footage and wording, 16 Dec 2026"}
+stand_in_sounds: {files: [assets/sfx_standins/leave_sting.wav, assets/sfx_standins/logo_ting.wav], note: "made in code from the kit's wording; the real files were not in the kit folder"}

@@ -1,0 +1,111 @@
+{
+ "note": "TEST EDIT with placeholder footage and wording. Not for publishing.",
+ "format": "original-series",
+ "shots": [
+  {
+   "src": "assets/placeholders/video/festival2.webm",
+   "in": 5,
+   "dur": 2,
+   "pan": 0.5
+  },
+  {
+   "src": "assets/placeholders/video/festival2.webm",
+   "in": 20,
+   "dur": 3,
+   "pan": 0.5
+  },
+  {
+   "src": "assets/placeholders/video/festival2.webm",
+   "in": 35,
+   "dur": 1.4,
+   "pan": 0.5,
+   "bw": true
+  },
+  {
+   "src": "assets/placeholders/video/festival2.webm",
+   "in": 50,
+   "dur": 3,
+   "pan": 0.5
+  },
+  {
+   "src": "assets/placeholders/video/festival2.webm",
+   "in": 65,
+   "dur": 2.6,
+   "pan": 0.5
+  },
+  {
+   "src": "assets/placeholders/video/festival2.webm",
+   "in": 80,
+   "dur": 2,
+   "pan": 0.5
+  }
+ ],
+ "graphics": [
+  {
+   "template": "announcements-frame",
+   "at": 0,
+   "end": 2,
+   "subtitle": "Placeholder hook"
+  },
+  {
+   "template": "announcements-frame",
+   "at": 2,
+   "end": 3,
+   "count": "30",
+   "subtitle": "First line of it"
+  },
+  {
+   "template": "announcements-frame",
+   "at": 3,
+   "end": 4,
+   "count": "29",
+   "subtitle": "then the next bit"
+  },
+  {
+   "template": "announcements-frame",
+   "at": 4,
+   "end": 5,
+   "count": "28",
+   "subtitle": "and the turn"
+  },
+  {
+   "template": "announcements-frame",
+   "at": 5,
+   "end": 6.4
+  },
+  {
+   "template": "announcements-frame",
+   "at": 6.4,
+   "end": 7.4,
+   "count": "27",
+   "subtitle": "Someone else now"
+  },
+  {
+   "template": "announcements-frame",
+   "at": 7.4,
+   "end": 8.4,
+   "count": "26",
+   "subtitle": "says one thing"
+  },
+  {
+   "template": "announcements-frame",
+   "at": 8.4,
+   "end": 9.4,
+   "count": "25",
+   "subtitle": "in caps"
+  },
+  {
+   "template": "announcements-frame",
+   "at": 9.4,
+   "end": 12,
+   "subtitle": "Reaction from the host"
+  },
+  {
+   "template": "announcements-frame",
+   "at": 12,
+   "end": 14,
+   "subtitle": "Last word"
+  }
+ ],
+ "dialogue_db": -6
+}

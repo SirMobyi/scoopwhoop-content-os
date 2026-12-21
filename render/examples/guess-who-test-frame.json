@@ -1,0 +1,14 @@
+{
+ "format": "guess-who",
+ "note": "Placeholder wording to test layout only. Not a real episode.",
+ "slides": [
+  {
+   "template": "frame",
+   "subtitle": "Kya main actor hoon?"
+  },
+  {
+   "template": "frame",
+   "info": "From this moment on, time doesn't control the game, the reveal does."
+  }
+ ]
+}

@@ -1,0 +1,512 @@
+{
+ "note": "TEST EDIT with placeholder footage and wording. Not for publishing.",
+ "format": "guess-the",
+ "media": [
+  {
+   "file": "assets/drive/files/guesswho/Assets/04_Graphics/Confetti/Confetti_Burst_3s_25fps_Alpha.mov",
+   "at": 16.0,
+   "end": 18.4
+  }
+ ],
+ "shots": [
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 21.6,
+   "dur": 0.8,
+   "zoom": 1.45,
+   "focus": [
+    0.5,
+    0
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 62.6,
+   "dur": 1,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0
+   ],
+   "drop": 150
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 64.0,
+   "dur": 1.6,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0
+   ],
+   "drop": 300
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 66.1,
+   "dur": 1.4,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0
+   ],
+   "drop": 300
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 68.2,
+   "dur": 1.6,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0
+   ],
+   "drop": 300
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 70.3,
+   "dur": 1.4,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0
+   ],
+   "drop": 300
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 72.4,
+   "dur": 1.6,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0
+   ],
+   "drop": 300
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 74.5,
+   "dur": 1.4,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0
+   ],
+   "drop": 300
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 76.6,
+   "dur": 2,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0
+   ],
+   "drop": 300
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 78.7,
+   "dur": 2,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0
+   ],
+   "drop": 300
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 80.8,
+   "dur": 1.2,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0
+   ],
+   "drop": 300
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 22,
+   "dur": 2.4,
+   "zoom": 1.5,
+   "focus": [
+    0.5,
+    0
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "template": "flash",
+   "look": "ok",
+   "at": 4.4,
+   "end": 4.48
+  },
+  {
+   "template": "flash",
+   "look": "ok a1",
+   "at": 4.48,
+   "end": 4.54
+  },
+  {
+   "template": "flash",
+   "look": "ok a2",
+   "at": 4.54,
+   "end": 4.6
+  },
+  {
+   "template": "flash",
+   "look": "ok a3",
+   "at": 4.6,
+   "end": 4.66
+  },
+  {
+   "template": "flash",
+   "look": "ok a4",
+   "at": 4.66,
+   "end": 4.72
+  },
+  {
+   "template": "flash",
+   "look": "ok",
+   "at": 7.4,
+   "end": 7.48
+  },
+  {
+   "template": "flash",
+   "look": "ok a1",
+   "at": 7.48,
+   "end": 7.54
+  },
+  {
+   "template": "flash",
+   "look": "ok a2",
+   "at": 7.54,
+   "end": 7.6
+  },
+  {
+   "template": "flash",
+   "look": "ok a3",
+   "at": 7.6,
+   "end": 7.66
+  },
+  {
+   "template": "flash",
+   "look": "ok a4",
+   "at": 7.66,
+   "end": 7.72
+  },
+  {
+   "template": "flash",
+   "look": "pass",
+   "at": 10.4,
+   "end": 10.48
+  },
+  {
+   "template": "flash",
+   "look": "pass a1",
+   "at": 10.48,
+   "end": 10.54
+  },
+  {
+   "template": "flash",
+   "look": "pass a2",
+   "at": 10.54,
+   "end": 10.6
+  },
+  {
+   "template": "flash",
+   "look": "pass a3",
+   "at": 10.6,
+   "end": 10.66
+  },
+  {
+   "template": "flash",
+   "look": "pass a4",
+   "at": 10.66,
+   "end": 10.72
+  },
+  {
+   "template": "flash",
+   "look": "wrong",
+   "at": 14.4,
+   "end": 14.6
+  },
+  {
+   "template": "clue",
+   "look": "plain",
+   "at": 0,
+   "end": 0.8
+  },
+  {
+   "template": "clue",
+   "look": "plain",
+   "time_left": "00:30",
+   "state_left": "paused",
+   "time_right": "00:30",
+   "state_right": "paused",
+   "at": 0.8,
+   "end": 1.8
+  },
+  {
+   "template": "title",
+   "topic": "MOVIE",
+   "at": 0.8,
+   "end": 1.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "SHLY",
+   "time_left": "00:30",
+   "state_left": "live",
+   "time_right": "00:30",
+   "state_right": "paused",
+   "subtitle": "",
+   "pen_left": "",
+   "at": 1.8,
+   "end": 2.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "SHLY",
+   "time_left": "00:29",
+   "state_left": "live",
+   "time_right": "00:30",
+   "state_right": "paused",
+   "subtitle": "",
+   "pen_left": "",
+   "at": 2.8,
+   "end": 3.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "SHLY",
+   "time_left": "00:28",
+   "state_left": "live",
+   "time_right": "00:30",
+   "state_right": "paused",
+   "subtitle": "Sholay",
+   "pen_left": "",
+   "at": 3.8,
+   "end": 4.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "DDLJ",
+   "time_left": "00:27",
+   "state_left": "paused",
+   "time_right": "00:30",
+   "state_right": "live",
+   "subtitle": "",
+   "pen_left": "",
+   "at": 4.8,
+   "end": 5.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "DDLJ",
+   "time_left": "00:27",
+   "state_left": "paused",
+   "time_right": "00:29",
+   "state_right": "live",
+   "subtitle": "",
+   "pen_left": "",
+   "at": 5.8,
+   "end": 6.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "DDLJ",
+   "time_left": "00:27",
+   "state_left": "paused",
+   "time_right": "00:28",
+   "state_right": "live",
+   "subtitle": "DDLJ",
+   "pen_left": "",
+   "at": 6.8,
+   "end": 7.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "LGN",
+   "time_left": "00:27",
+   "state_left": "live",
+   "time_right": "00:27",
+   "state_right": "paused",
+   "subtitle": "",
+   "pen_left": "",
+   "at": 7.8,
+   "end": 8.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "LGN",
+   "time_left": "00:26",
+   "state_left": "live",
+   "time_right": "00:27",
+   "state_right": "paused",
+   "subtitle": "",
+   "pen_left": "",
+   "at": 8.8,
+   "end": 9.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "LGN",
+   "time_left": "00:25",
+   "state_left": "live",
+   "time_right": "00:27",
+   "state_right": "paused",
+   "subtitle": "Pass.",
+   "pen_left": "-2",
+   "at": 9.8,
+   "end": 10.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "DN",
+   "time_left": "00:04",
+   "state_left": "danger_live",
+   "time_right": "00:09",
+   "state_right": "paused",
+   "subtitle": "",
+   "pen_left": "",
+   "at": 10.8,
+   "end": 11.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "DN",
+   "time_left": "00:03",
+   "state_left": "danger_live",
+   "time_right": "00:09",
+   "state_right": "paused",
+   "subtitle": "",
+   "pen_left": "",
+   "at": 11.8,
+   "end": 12.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "DN",
+   "time_left": "00:02",
+   "state_left": "danger_live",
+   "time_right": "00:09",
+   "state_right": "paused",
+   "subtitle": "",
+   "pen_left": "",
+   "at": 12.8,
+   "end": 13.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "DN",
+   "time_left": "00:01",
+   "state_left": "danger_live",
+   "time_right": "00:09",
+   "state_right": "paused",
+   "subtitle": "Don?",
+   "pen_left": "",
+   "at": 13.8,
+   "end": 14.8
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "DN",
+   "time_left": "00:00",
+   "state_left": "danger_live",
+   "time_right": "00:09",
+   "state_right": "paused",
+   "at": 14.8,
+   "end": 16.0
+  },
+  {
+   "template": "winner",
+   "look": "n1",
+   "at": 16.0,
+   "end": 16.08
+  },
+  {
+   "template": "winner",
+   "look": "n2",
+   "at": 16.08,
+   "end": 16.16
+  },
+  {
+   "template": "winner",
+   "look": "n3",
+   "at": 16.16,
+   "end": 16.24
+  },
+  {
+   "template": "winner",
+   "look": "n4",
+   "at": 16.24,
+   "end": 16.32
+  },
+  {
+   "template": "winner",
+   "look": "n5",
+   "at": 16.32,
+   "end": 16.4
+  },
+  {
+   "template": "winner",
+   "look": "",
+   "at": 16.4,
+   "end": 18.4
+  }
+ ],
+ "dialogue_db": 33,
+ "sounds": [
+  {
+   "file": "assets/drive/files/biddingwar/Assects/02 SFX/Bidding War SFX/pop.wav",
+   "at": 0.8,
+   "db": -12
+  },
+  {
+   "file": "assets/sfx_standins/ding.wav",
+   "at": 4.4,
+   "db": -10
+  },
+  {
+   "file": "assets/sfx_standins/ding.wav",
+   "at": 7.4,
+   "db": -10
+  },
+  {
+   "file": "assets/sfx_standins/bonk.wav",
+   "at": 10.4,
+   "db": -10
+  },
+  {
+   "file": "assets/sfx_standins/buzzer.wav",
+   "at": 14.4,
+   "db": -10
+  },
+  {
+   "file": "assets/drive/files/guesswho/Assets/03_SFX/SFX_03_Correct_Guess_Confetti.wav",
+   "at": 16.0,
+   "db": -9
+  }
+ ]
+}

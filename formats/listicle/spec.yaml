@@ -1,0 +1,23 @@
+id: listicle
+name: Listicle with serif cover
+version: 1
+status: prototype
+type: static
+last_verified: {date: 2026-12-15, against: [Dg5fPijGLaa], method: "cover image measured at 1080x1350 in the browser; item cards seen in Phase 1 but not measured"}
+sources: {references: [references/Dg7olwwmOBZ_Dg5fPijGLaa_covers.jpg]}
+canvas: {width: 1080, height: 1350, source: measured}
+cover:
+  headline: {lines: 2, line1_y: [982, 1080], line2_y: [1091, 1189], x: [98, 980], case: upper, colour: white, highlight: {sampled: [235, 222, 2]}, style: "condensed high-contrast serif, tight tracking", source: measured}
+  cta_bar: {x: [218, 863], y: [1218, 1279], colour: {value: "#0A4E99", sampled: [10, 78, 153]}, text: "white, title case, ends with >>", source: measured}
+  bottom_band: {value: "black from y1280 down", source: measured}
+item:   # measured on all 7 cards, 16 Dec 2026
+  name: {y_centre: "about 285", height: "up to 203px, less for long names", x: [56, 1028], colour: yellow, case: upper, depth: "sits behind the person's head on most cards", source: measured}
+  line: {y_centre: 1002, pitch: 60, lines: [1, 2], style: "yellow semi-bold italic", source: measured}
+  list: {label: "START HERE", label_y: [1125, 1146], list_y: [1164, 1188], second_line_pitch: 38, colour: white, source: measured}
+type: {headline: {family: Instrument Serif, source: assumed, see: ../../fonts.yaml}, cta: {family: Figtree, weight: 500, source: assumed, see: ../../fonts.yaml}, item_text: {family: Instrument Sans, source: assumed, see: ../../fonts.yaml}}
+copy: {headline_seen: "DISCOVERED AN ARTIST AT FRED AGAIN INDIA?", cta_seen: "Here's Where To Start Listening >>"}
+fields: {cover: {image: required, headline: "required; writer sets the line break; *asterisks* mark yellow", cta: required, top: optional, title_size: optional}, item: {image: required, cutout: "same photo, background removed; puts the name behind the head", name: required, line: required, list_label: required, list: required}}
+checks: {cover: {logo_box: [51, 146, 46, 119]}}
+not_established:
+  - "Seen once. It may be a one-off design."
+  - "Fonts."

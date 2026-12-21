@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1080x1920"><meta name="transparent"><link rel="stylesheet" href="{{base}}/render/overlay.css">
+<style>
+/* Full-width moments: `look` = sold | tiebreaker | end. Type from the kit; the vertical placement of tiebreaker and end card is not in the kit (ASSUMED: the bid zone, so the words stay off faces). */
+.ov{font-family:'Montserrat';font-weight:900;text-shadow:0 3px 20px rgba(0,0,0,.55)}.ov>div{display:none}.sk{display:inline-block;transform:skewX(-12deg)}
+.ov.sold .s,.ov.tiebreaker .k,.ov.end .e{display:block}.red{color:#FF4040}
+.s{position:absolute;left:50%;top:1500px;transform:translate(-50%,-50%) rotate(-3deg);background:#F1EEE4;border:3px solid #FF4040;border-radius:6px;color:#FF4040;font-size:108px;letter-spacing:.04em;line-height:1;padding:30px 46px;text-shadow:none;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.k,.e{position:absolute;left:0;right:0;top:1290px;text-align:center;line-height:1}.k{font-size:92px}.e{font-size:120px}
+.k small,.e small{display:block;font-weight:800;font-size:48px;margin-top:34px}.k small{letter-spacing:.06em}.e small{letter-spacing:.14em}
+</style>
+<div class="ov {{look}}"><div class="s">SOLD</div><div class="k"><span class="sk red">TIEBREAKER</span><small>{{line}}</small></div><div class="e"><span class="sk">WHO <span class="red">WON?</span></span><small>COMMENT BELOW</small></div></div>

@@ -1,0 +1,84 @@
+# What ScoopWhoop's copy actually looks like. Everything here was read off the live feed on 15 Dec 2026.
+# The Writer imitates these; it does not invent a voice. Add examples, never paraphrase them.
+captions:
+  pattern: "<one short reaction line, casual, often one emoji or an emoji run> <tags separated by ' | ', usually ending with ' |'>"
+  observed: "38 of 119 grid posts exposed a caption; all 38 follow the pattern"
+  reaction_line:
+    length_words: "1-12 typical; a longer personal paragraph appears on byline pieces"
+    registers: [deadpan reaction, fan voice, Hinglish aside, emoji only]
+  tags: "5-12 per post: people, the event, the franchise, then generic reach tags (Trending | Memes | Funny Reels | Viral)"
+  examples:    # verbatim, post code first
+    - "Dg9loU5GJFr: Thoughts on the trailer  Shah Rukh Khan | SRK | King | King Trailer | Jackie Shroff | Kareena Kapoor Khan | Rani Mukerji | Anil Kapoor | Suhana Khan | Deepika Padukone | Raghav Juyal | Arshad Warsi |"
+    - "Dg63qYbmHSM: Meta going through Monday blues  Meta Down | Instagram Down | WhatsApp Down | Facebook Down | Instagram Down Memes | Trending Memes | Mark Zuckerberg | Meta Outage | Memes |"
+    - "Dgzv-X-n41K: Rest easy, my Legend!  Don McLean | American Pie | Passing away | Vincent | Castle in the air | Country music | American Troubadour"
+    - "Dg7jTimmHQY: Indian concerts/music fests are not for beginners 😭  Rolling Loud | Rolling Loud India 2026 | Karan Aujla Rolling Loud | Metro Boomin Rolling Loud | Gunna Rolling Loud | Memes | Rolling Loud Mumbai |"
+    - "Dgnb8SSkmC1: Dhurandhar soundtrack was peak 🔥  Dhurandhar | Dhurandhar songs | Ranveer Singh | Hamza Ali Madari | Songs | Hindi Songs | Bollywood songs | ScoopWhoop Music |"
+    - "DgkDfPNGC5w: This is the cutest post you’ll see today.  Sara Ali Khan | Yalina | Dhurandhar | how the night changes | then vs now | saif Ali khan | Bollywood babies 🥰"
+    - "Dghw_RKiMLm (Showbiz): 🍨🍨🍨  Rinku Singh | Rinku Singh Wedding | Cillian Murphy | Robert Pattinson | James Bond | Elle Fanning | Gus Wenner | Kabhi Khushi Kabhie Gham |"
+    - "DgxwroSn48q (byline-style): Band Baaja Baaraat didn’t just give us a love story. It gave us a whole business plan, a wedding playlist, Ranveer Singh and chai mein dooba biscuit. What more do you want from a film?  Band Baaja Baraat | Ranveer Singh Debut | Anushka Sharma | ..."
+headlines:
+  bau_cover:
+    case: upper
+    examples:
+      - "THE GORY, ACTION PACKED & STAR-STUDDED TRAILER OF SRK & SUHANA’S “KING” DROPS"
+    traits_seen: ["states the news in one sentence", "uses & for and", "short names (SRK)", "present tense"]
+    length: "about 12-14 words in the one example read at full size; up to 3 lines"
+  byline_cover:
+    kicker_example: "If You Enjoyed Midsommar, You Must Watch The Latest Horror Movie In Town"
+    headline_example: "BOKSHI, A MOVIE REVIEW"
+    traits_seen: ["Title Case kicker makes the pitch", "headline names the thing"]
+  showbiz:
+    cover_example: "RINKU SINGH MARRIES PRIYA SAROJ IN A STAR-STUDDED WEDDING CEREMONY IN LUCKNOW."
+    story_examples:
+      - "Rinku Singh hits Shah Rukh Khan’s iconic pose while *proposing to Priya Saroj* at their sangeet ceremony."
+      - "*James Bond vs Thomas Shelby?* Cillian Murphy is reportedly being eyed as the main villain in Robert Pattinson's upcoming James Bond movie."
+    traits_seen: ["one sentence per story, 18-25 words", "hedges unconfirmed news with 'reportedly'", "one highlighted phrase or a yellow lead-in question", "a source line on every slide"]
+  news_label_reel: {examples: ["CIVIC SENSE LEFT THE CHAT", "PRISON BREAK BALLARI", "EK TOH CHORI, UPAR SE SEENA ZORI"], traits_seen: ["3-6 words", "internet idiom or Hindi proverb", "the joke is the label, the facts are in the white text under it"]}
+body_slides:
+  example: "Building on powerful *eco-feminist themes,* it explores trauma, grief, and companionship through *a matriarchal cult.* It’s about 17-yr old Anahita, haunted by her mother’s death, who joins her mysterious teacher on a trek - forcing her to confront some realities she was desperately running away from."
+  traits_seen: ["one paragraph per slide, about 45-50 words", "1-2 highlighted phrases", "plain hyphen as a dash", "conversational, second person allowed"]
+cover_corpus:      # read off 45 grid covers on 15 Dec 2026 (posts of about 8-15 Dec). Verbatim, post code first.
+  bau_yellow_headline:        # [kicker above in white] HEADLINE IN YELLOW CAPS [subline below in white]
+    - {code: DgiD_UXmFOz, headline: "RAITA DOES NOT BELONG ON BIRYANI", subline: "Let's be so fr right now..."}
+    - {code: DghOcrMmB6u, headline: "AN INDIAN COMPANY IS POWERING JAGUAR'S FORMULA E JOURNEY"}
+    - {code: DgfdgniGE8P, headline: "THE GRINCH WHO STOLE THE FUN OF WATCHING TEST CRICKET.", subline: "GG is giving me BT now"}
+    - {code: Dge-5gGmFct, headline: "HOW THIS DESIGNER FROM THE CITY OF TAJ TURNED HER LOVE & GRIEF INTO THE SILVER SCREEN", subline: "The Unique Love Story That Built 'RAAS'"}
+    - {code: Dgb6FXymED3, kicker: "The Greatest Investor of all time", headline: "WARREN BUFFETT PASSES AWAY AT 96"}
+    - {code: DgakbF4CPXr, kicker: "“Do Not Go Gentle Into The Good Night”", headline: "SIR MICHAEL CAINE PASSES AWAY"}
+    - {code: DgagicCCJz0, kicker: "Karan Johar Is Leaving", headline: "BEFORE THE KOFFEE GETS COLD", subline: "And We Can See Why"}
+    - {code: DgaS-mniC-6, kicker: "Hi, it's a good time right now to start your", headline: "NEW YEAR'S RESOLUTION."}
+    - {code: DgZ7L5jiIpO, headline: "10 TWEETS THAT CHANGED THE WORLD."}
+  bau_patterns_seen:
+    - "Length runs from 4 words to 15. Short is common: 5 of 9 are 7 words or fewer."
+    - "Kicker and headline often read as one sentence split across two styles (DgagicCCJz0, DgaS-mniC-6)."
+    - "A white subline under the headline carries the opinion or a Hinglish aside (DgfdgniGE8P)."
+    - "Obituaries: a tribute line as kicker, then NAME PASSES AWAY [AT AGE]. No joke, no subline."
+    - "A full stop at the end is optional; 3 of 9 have one."
+    - "Two covers carry a small navy chip under the subline (DgfdgniGE8P, DgagicCCJz0). It is the writer's name."
+  news_label:                  # yellow box, black caps, then white explainer and a credits line
+    - {code: DghVZqUI5HJ, label: "DESPERATE TIMES CALL FOR DESPERATE MEASURES", explainer: "On a PIA flight from Toronto to Lahore, a business class passenger was found sleeping on the floor because the seat recliner failed to work.", credit: "credits: IG | (handle unread)"}
+    - {code: DgfH-6NPN8w, label: "EK TOH CHORI, UPAR SE SEENA ZORI", explainer: "Six Indian tourists in Vietnam, allegedly threatened to assault an electric-shuttle driver after he refused their lower fare over a ₹70 dispute."}
+  meme_captions:               # white bold, sentence case, on or between stills
+    - {code: DgkUbb_mA7k, text: "God, one of whatever this kind of love is called 🥺❤️"}
+    - {code: Dgh8jhtPcBq, text: "Shang Chi after Doom Steals his Ten Rings"}
+    - {code: Dgh2ttoGG_C, text: "Pantone Said Colour Of The Year Is ‘Aqua Splash’ / And It’s Everywhere"}
+    - {code: Dghp0oYGFi3, text: "Ek Student Of The Year 3 ho jaaye"}
+    - {code: DghahzzCO1-, text: "Me and my Spotify twin in Gorakhpur, listening to ‘Afghan Jalebi’", note: "place and song in yellow"}
+    - {code: DgfsrlDn9Xy, text: "“It’s been like 5 years, she must have forgotten about him.” / Meanwhile her:", note: "second line yellow"}
+    - {code: DgfWW8ZmLzC, text: "Me and my phoolon wala kambal and not a single soul talking about a sweater"}
+    - {code: DgfL68vmO9B, text: "“Sorry, I have to be on a date on December 24th” / The date:"}
+    - {code: Dge1_RdiNwP, text: "Artists missing from my Spotify Wrapped", note: "‘Spotify Wrapped’ in yellow"}
+    - {code: DgdC75BmArG, text: "Oxford’s Word of the Year is SLOPAGANDA / when jesus decided to bless us"}
+    - {code: Dgc1-UdmPGh, text: "Love when pretty people date pretty people ❤️"}
+    - {code: DgcvJjeGFw_, text: "In another universe, Jim & Pam are in love, completely gone, living together & today got the news that Pam is cancer-free 😭💗"}
+    - {code: DgZSJ26CB5t, text: "It’s drawn bro!"}
+    - {code: DgX_PKxn7Hj, text: "Imagine being in the crowd and hearing it live 💕"}
+  meme_patterns_seen:
+    - "Setup / punchline across two stacked stills; the punchline line is often yellow."
+    - "'Me and my ...', 'Imagine ...', 'In another universe ...' openers. Hinglish mid-sentence."
+    - "Tweet-card posts (5 of 45) carry no SW copy at all: the tweet is the content."
+  mix_of_these_45: {meme_or_tweet_card: 22, bau_yellow_headline: 9, reel: 11, showbiz: 1, other: 2}
+thin_evidence:
+  - "Cover text was read from grid thumbnails about 200px wide. Small lines (chips, credit handles) were unreadable and are marked so."
+  - "Still only one BAU body slide read at full size."
+  - "Tone limits (what SW will not joke about) are not observable from the feed and are not defined here."

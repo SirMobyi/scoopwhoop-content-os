@@ -1,0 +1,37 @@
+{
+ "format": "faceoff-carousel",
+ "note": "text copied from Df4sF-zD35t to test layout only",
+ "slides": [
+  {
+   "template": "cover",
+   "title": "Dhoni vs Kohli",
+   "title_size": "116",
+   "subline": "A full comparison of their careers.",
+   "name_left": "MS Dhoni",
+   "name_right": "Virat Kohli"
+  },
+  {
+   "template": "stat",
+   "title": "*International*\nMatches",
+   "top": "228",
+   "value_left": "538",
+   "value_right": "562",
+   "title_size": "95"
+  },
+  {
+   "template": "stat",
+   "title": "IPL Runs",
+   "top": "228",
+   "value_left": "5,439",
+   "value_right": "9,336",
+   "title_size": "82"
+  },
+  {
+   "template": "closer",
+   "chip1": "Two careers.",
+   "chip2": "Two legacies.",
+   "chip3": "Plenty to debate.",
+   "question": "Who’s your pick?"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{{base}}/render/base.css">
+<style>
+/* One still or clip frame with a caption over it. Measured on 6 posts: caption centre anywhere from y760 to y1150,
+   type about 56-60px on a 62-66px pitch; an optional yellow second line directly under the white one. */
+.cap{position:absolute;left:{{side}}px;right:{{side}}px;transform:translateY(-50%);text-align:center;font-family:var(--meme);font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.9);-webkit-text-stroke:7px rgba(0,0,0,.85);paint-order:stroke fill}
+.cap.y{color:var(--yellow)}.cap:empty{display:none}.cap.italic{font-style:italic;font-weight:600}
+.cap{font-size:60px;line-height:64px}
+.cap .y{color:var(--yellow);display:block}
+.credit{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:22px;color:#ddd;text-shadow:0 1px 4px #000}.credit:empty{display:none}
+</style>
+<div class="slide"><img class="bg" src="{{image}}">
+<div class="cap {{caption_style}}" style="top:{{cap_y}}px;font-size:{{cap_size}}px">{{caption}}<span class="y">{{punchline}}</span></div><div class="credit">{{credit}}</div>
+<img class="logo" src="{{base}}/assets/logos/SW_Logo_white.svg"></div>

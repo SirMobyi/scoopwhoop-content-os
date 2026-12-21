@@ -1,0 +1,98 @@
+{
+ "note": "TEST EDIT with placeholder footage and wording. Not for publishing.",
+ "format": "core",
+ "size": [
+  1080,
+  1350
+ ],
+ "shots": [
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 24,
+   "dur": 3.6,
+   "pan": 0.5
+  },
+  {
+   "src": "black",
+   "dur": 0.6
+  },
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 13,
+   "dur": 4.0,
+   "pan": 0.8
+  },
+  {
+   "src": "black",
+   "dur": 0.6
+  },
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 32,
+   "dur": 3.8,
+   "pan": 0.5
+  },
+  {
+   "src": "black",
+   "dur": 0.6
+  },
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 46,
+   "dur": 4.2,
+   "pan": 0.6
+  }
+ ],
+ "graphics": [
+  {
+   "template": "title",
+   "look": "over reel",
+   "title": "Music Fest *Core*",
+   "at": 0,
+   "end": 3.6
+  },
+  {
+   "template": "title",
+   "look": "over reel gap",
+   "title": "Music Fest *Core*",
+   "at": 3.6,
+   "end": 4.2
+  },
+  {
+   "template": "title",
+   "look": "over reel",
+   "title": "Music Fest *Core*",
+   "at": 4.2,
+   "end": 8.2
+  },
+  {
+   "template": "title",
+   "look": "over reel gap",
+   "title": "Music Fest *Core*",
+   "at": 8.2,
+   "end": 8.8
+  },
+  {
+   "template": "title",
+   "look": "over reel",
+   "title": "Music Fest *Core*",
+   "at": 8.8,
+   "end": 12.6
+  },
+  {
+   "template": "title",
+   "look": "over reel gap",
+   "title": "Music Fest *Core*",
+   "at": 12.6,
+   "end": 13.2
+  },
+  {
+   "template": "title",
+   "look": "over reel",
+   "title": "Music Fest *Core*",
+   "at": 13.2,
+   "end": 17.4
+  }
+ ],
+ "dialogue_db": -4
+}

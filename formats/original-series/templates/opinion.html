@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1080x1920"><link rel="stylesheet" href="{{base}}/render/base.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700;900&family=Playpen+Sans:wght@600&display=block">
+<style>
+/* "What's happening in the world?" reel cover (ft. Drunk Opinion). Read off one 264px-wide cover, so positions are about +-8px. Fonts ASSUMED, see fonts.yaml.
+   The baseline climbs but the letter stems stay upright: that is a vertical skew, not a rotation. */
+html,body,.slide{height:1920px}.slide{font-family:'Libre Franklin',sans-serif}
+.logo{left:65px;top:70px;width:148px}
+.sk{position:absolute;left:0;top:0;width:1080px;transform:skewY(-6deg);transform-origin:540px 480px}
+.l{position:absolute;white-space:nowrap;font-weight:900;line-height:1;letter-spacing:-.045em;text-shadow:0 5px 14px rgba(0,0,0,.45)}
+.a{left:206px;top:240px;font-size:147px;color:#F8F4EA}.b{left:111px;top:367px;font-size:179px;color:#F3CF3B}.c{left:293px;top:586px;font-size:102px;font-weight:700;color:#F8F4EA}
+svg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.tag{position:absolute;left:344px;top:733px;width:494px;text-align:center;font-family:'Playpen Sans';font-weight:600;font-size:52px;line-height:76px;color:#1a1012;letter-spacing:-.03em;white-space:nowrap}
+.shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,8,8,.55),rgba(10,8,8,.25) 50%,rgba(10,8,8,.1))}
+</style>
+<div class="slide"><img class="bg" src="{{image}}"><div class="shade"></div><img class="bg" style="background:none" src="{{cutout}}" onerror="this.remove()"><img class="logo" src="{{base}}/assets/logos/SW_Logo_white.svg">
+<div class="sk">
+<svg viewBox="0 0 1080 1920"><g fill="none" stroke-linecap="round">
+<path d="M470 590 C580 578 700 576 800 582 M520 604 C590 596 640 594 690 596" stroke="#F3CF3B" stroke-width="10"/>
+<path d="M850 640 C700 600 540 640 545 680 C552 730 850 730 862 676 C866 640 780 618 690 616" stroke="#E9566A" stroke-width="4"/>
+<path d="M972 372 L992 326 M990 412 L1036 388 M996 450 L1042 456" stroke="#F3CF3B" stroke-width="11"/></g>
+<path d="M352 742 L700 722 L838 734 L820 750 L846 764 L826 780 L840 796 L812 806 L822 822 L560 834 L372 842 L382 828 L348 822 L366 806 L338 796 L360 780 L336 766 Z" fill="#EE5A6F" stroke="#EE5A6F" stroke-width="10" stroke-linejoin="round"/>
+<path d="M590 818 C650 808 710 806 758 808" stroke="#1a1012" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+<div class="l a">{{line1}}</div><div class="l b">{{line2}}</div><div class="l c">{{line3}}</div><div class="tag">{{tag}}</div></div></div>

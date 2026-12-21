@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1080x1920"><meta name="transparent"><link rel="stylesheet" href="{{base}}/render/overlay.css">
+<style>
+/* Guess Who frame. Uses the real kit logo; type and colours from the kit. The moving timer and confetti are the kit's own video files, not drawn here. */
+.ov{font-family:'Poppins'}
+.sub{top:1000px;transform:translateY(-50%);font-weight:700;font-size:40px;-webkit-text-stroke:10px #000;paint-order:stroke fill}
+.info{position:absolute;left:278px;width:529px;top:1052px;min-height:250px;background:#1E91FD;border-radius:14px;box-shadow:10px 12px 0 #FFD203;display:flex;align-items:center;justify-content:center;text-align:center;font-size:38px;line-height:1.25;padding:26px 34px}
+.inset{position:absolute;left:290px;top:250px;width:510px;height:340px;object-fit:cover;border-radius:16px;box-shadow:10px 12px 0 #FFD203}.inset[src=""]{display:none}
+</style>
+<div class="ov"><img style="position:absolute;left:0;top:0;width:1080px" src="{{base}}/assets/logos/SW_Logo_guesswho_overlay.png"><img class="inset" src="{{hero}}"><div class="at sub">{{subtitle}}</div><div class="info">{{info}}</div></div>

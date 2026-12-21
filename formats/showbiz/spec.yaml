@@ -1,0 +1,64 @@
+id: showbiz
+name: SW Showbiz entertainment round-up
+version: 1
+status: prototype
+last_verified: {date: 2026-12-15, against: [Dghw_RKiMLm]}
+sheet_rows: ["Showbizz (Dghw_RKiMLm)"]
+canvas: {width: 1080, height: 1350, source: measured}
+cadence: "7 posts in 35 days, roughly every 4-6 days (seen)"
+
+logo:
+  lockup: "yellow SW with marquee-bulb texture, SHOWBIZ in white beneath"
+  box: {x: [58, 160], y: [60, 150], source: measured}
+  asset: MISSING
+  note: "The template draws a yellow-tinted SW mark with the word SHOWBIZ as a stand-in. It is not the real lockup. This must be replaced with the real file before anything is published."
+
+colour:
+  highlight_yellow: {hex: "#E6DB5B", source: measured}
+  text_white: {hex: "#FFFFFF", source: measured}
+  cover_box_blue: {hex: "#2D4FB0", source: inferred, note: "read from a 480px-wide capture"}
+  source_grey: {hex: "#BDBDBD", source: inferred}
+
+type:
+  story_text:
+    family: Lexend
+    weight: 600
+    size_px: 42
+    line_height_px: 46.5
+    source: inferred
+    evidence: "Wraps identically to the reference at this size; line widths 859/794/499 vs 870/792/514 px. Readex Pro and Funnel Display fit the widths equally well."
+  cover_headline: {family: Lexend, weight: 600, size_px: 43, case: upper, source: inferred, confidence: low}
+  source_line: {family: Lexend, weight: 400, size_px: 17, source: inferred}
+
+layout:
+  cover:
+    template: templates/cover.html
+    confidence: low    # scaled up from a 480px-wide capture
+    elements: [lockup, "read-time pill (yellow dot + '2 Mins Read')", "blue headline box with yellow left and bottom edge", "fixed line: And Other News From The Entertainment Industry", source line]
+  story:
+    template: templates/story.html
+    text_box: {left: 58, right_edge_max: 935, first_line_top_y: 1052, source: measured}
+    align: left
+    max_lines: 4
+    source_line_y: 1222
+    first_phrase_rule: "Either a yellow lead-in question on its own line, or one phrase highlighted mid-sentence (both seen)"
+
+structure:
+  slides: "cover + one slide per story; 6 slides in the reference"
+  cover_may_be_video: true
+
+fields:
+  cover: {headline: required, source: required, image: required, read_time: "default '2 Mins'"}
+  story: {text: "required; *asterisks* mark the yellow phrase", source: required, image: required}
+
+checks:
+  story:
+    white_lines: [1, 4]
+    white_x: [50, 1030]
+    white_bottom: [1000, 1215]
+
+not_established:
+  - "The real SHOWBIZ lockup file."
+  - "Exact fonts."
+  - "Cover geometry at full resolution: the cover was a video and only a small still was captured."
+  - "How read time is calculated."

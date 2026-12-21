@@ -1,0 +1,32 @@
+id: core
+name: "___ Core compilation (title frame)"
+version: 1
+status: prototype
+type: reel_or_carousel
+last_verified: {date: 2026-12-16, against: [Dg7jTimmHQY, DgNhxtePcqf], method: "cover measured; both forms then played in the browser on 16 Dec 2026"}
+sources: {references: [references/Dg7jTimmHQY_Dg0I4-2vA-f_Dg7c5RFIOdx_covers.jpg]}
+frequency: "about 6 posts in 10 Nov - 15 Dec 2026 (Rolling Loud Core, Gurgaon Concert Core, Anupama Core, Rakhi Core, GTA 6 Core)"
+title: {text: "<Subject> Core", y: [1023, 1065], x: [269, 813], colour: white, weight: bold, case: title, source: measured}
+credit: {y: [1256, 1271], x: [347, 732], format_seen: "credits: IG|@handle", colour: white, source: measured}
+logo: {value: "white SW mark, top-left", source: seen}
+type: {title: {family: Geologica, weight: 700, size_px: 63, source: assumed, see: ../../fonts.yaml}}
+what_the_system_can_produce: [title wording, title frame as a PNG, credit line, caption]
+what_it_cannot_produce: [finding and clearing the clips, the edit, sound]
+fields: {title: {image: optional, title: required, credit: required, cap_y: optional}}
+checks: {title: {logo_box: [51, 146, 46, 119]}}
+automation_note: "The format strings together other people's clips. The system's part is small: the title, the credits and the caption."
+
+live_forms:      # both watched in the signed-out browser, 16 Dec 2026. This replaces the earlier guess that Core was a fast montage.
+  carousel:
+    reference: Dg7jTimmHQY
+    facts: "17 slides, each its own uncut 1080x1350 clip of 6.6 to 60 s; small white title in the same place on slides 1, 14 and 17; solid white logo; each slide carries its own credit; clips often keep their own meme caption at the top"
+    recipe: render/edits/core-slide.json
+  reel:
+    reference: DgNhxtePcqf
+    facts: "1080x1350, 66.9 s; clips of about 6 to 9 s split by a 0.6 s black gap; in the gap the title goes off and the logo stays; title at y about 1100, subject white and 'Core' yellow; logo at reduced opacity; no credit seen; ends on the opening clip"
+    recipe: render/edits/core.json
+not_established:
+  - "Title size in the reel form: read by eye from a 373px frame, set to 100 px."
+  - "Whether the other Core reels use the same gap. One measured; Anupama Core only glanced at."
+  - "Font."
+edit_recipe: {files: [render/edits/core.json, render/edits/core-slide.json], run: "python3 render/edit.py render/edits/core.json", test_cut: "4 clips with black gaps, 17.4 s (live clips run longer); placeholder footage and wording"}

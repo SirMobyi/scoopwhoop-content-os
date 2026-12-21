@@ -1,0 +1,102 @@
+id: guess-who
+name: Guess Who (SW Faceoff)
+version: 1            # the kit is v1, December 2026, "built from five published reels"
+status: prototype
+type: reel
+sources: {kit: ../../../phase1/evidence/brand-kits/guesswho/kit.pdf, kit_text: ../../../phase1/evidence/brand-kits/guesswho/kit-text.txt}
+last_verified: {date: 2026-12-15, against: [DgkPThhT_DJ], reel_length_s: 139, method: "18 sampled frames; no audio heard"}
+
+delivery: {size: [1080, 1920], fps: 25, length_s: [105, 140], codec: "H.264 high, AAC 48 kHz stereo", source: kit}   # kit p2, p9
+# The two lists below are carried over from the guess-the spec; the kit does not state them.
+what_the_system_can_produce: [episode rundown, on-screen graphics as stills, subtitle file, caption, edit checklist]
+what_it_cannot_produce: [the shoot, the edit, sound]
+
+colours:   # kit p3; graphic colours were sampled from published reels
+  faceoff_blue: "#0062FF"      # timer plate, main graphic colour
+  signal_yellow: "#FFD203"     # timer offset, burst strokes, card and inset shadows
+  wordmark_yellow: "#E8DB1F"   # the Guess Who title only
+  card_sky: "#1E91FD"          # info and overtime cards
+  white: "#FFFFFF"             # all text, SW logo, subtitle fill
+  ink: "#171B1F"               # wordmark shadow
+  studio_navy: "#1B2840"       # set wall mid-tone, range #161E2C to #3D4D69
+  rosewood: "#A87A72"          # leather chairs, approximate
+  confetti: ["#FF4B1F", "#4FD1E8", yellow, white]
+  rules: ["no gradients, glows or soft drop shadows on graphics", "no new accent colours; red, cyan and orange only in confetti", "do not warm the grade; the wall stays blue"]
+  source: kit
+
+graphics:   # kit p4-5; pixels on 1080x1920; the kit marks most sizes "about"
+  sw_logo: {look: "white heavy italic SW with a grey shadow, master file, never rebuilt in type", x: [60, 210], y: [60, 175], on: every frame, source: kit}
+  wordmark: {font: Orbitronio, look: "blocky caps, oversized G and W each circled by an orbit ring", colour: "#E8DB1F", shadow: "hard, #171B1F, down-right", width_px: 860, y: [300, 450], align: centre, on: "cold open only; off on the frame the timer appears", source: kit}
+  timer:
+    plate: {size: [500, 200], colour: "#0062FF", shape: "parallelogram tilted about 2 degrees", y: [1100, 1340], align: centre}
+    offset_plate: {colour: "#FFD203", offset: "10 px right, 12 px down"}
+    bursts: "three yellow burst strokes, top left"
+    digits: {font: Poppins ExtraBold 800, size_px: 150, colour: white, figures: tabular, format: "M:SS"}
+    motion: "last digit pops in from about 45% scale each second"
+    source: kit
+  subtitles: {font: Poppins Bold 700, size_px: 40, colour: white, outline: "5 px black, no box", y: 1000, align: centre, note: "just above the timer, on singles and wides", source: kit}
+  info_card: {font: Poppins Regular 400, size_px: 38, colour: white, line_height: 1.25, fill: "#1E91FD", radius: 14, shadow: yellow offset, at: in the timer's place, hold_s: [4, 6], source: kit}
+  answer_inset: {x: [290, 800], y: [250, 590], radius: 16, shadow: yellow offset, hold_s: [1, 1.5], note: "clean photo of the answer; never on screen with the wordmark", source: kit}
+  forehead_card: {look: printed photo in a black headband, framing: "guesser singles keep the whole card clear of the top edge", source: kit}
+  pixelation: {where: forehead card in the cold open, block_px: 24, source: kit}
+  confetti: {where: full-frame overlay on the correct guess, hold_s: [2, 3], motion: falling from the top, source: kit}
+  safe_zone: {note: "nothing important in the bottom 17% or the right edge (Instagram interface)", source: kit}   # kit p11
+
+structure:   # source: kit p2, "drawn to scale for a 2:00 reel"
+  - {beat: cold open, at_s: "0-8", note: "best line or laugh, wordmark on top, forehead card pixelated"}
+  - {beat: card goes on, at_s: "1-2", note: "clue-giver puts the photo in the guesser's headband; optional answer inset"}
+  - {beat: countdown, at_s: "90", note: "timer appears at 1:30 on the first question and stays on every shot"}
+  - {beat: overtime, at_s: "only if 0:00", note: "timer swaps for the card: 'From this moment on, time doesn't control the game, the reveal does.'"}
+  - {beat: the guess, at_s: "2-3", note: "correct name triggers confetti and the win sting; guesser pulls the card down"}
+  - {beat: after, at_s: "10-17", note: "post-game roast; end on a laugh, 1 s fade to black"}
+
+rules:   # kit p2, p7, p8
+  game: {players: 2, clock: "1:30", questions: yes-or-no only, note: "one player wears a celebrity photo on the forehead; the other answers only what is asked"}
+  timer: ["appears at 1:30 on the first question, not before", "one tick per second of edited footage; never jumps on a cut", "on every shot through to 0:00, same place", "at 0:00 it holds briefly, then swaps for the overtime card if nobody has guessed", "a correct guess freezes it; confetti plays and the timer leaves"]
+  reveal: "pick one per episode: flash the answer inset as the card goes on, or no inset and the card stays visible; the cold open stays pixelated either way"
+  cutting: {avg_shot_s: [1.3, 1.9], max_shot_s: "about 4 during the countdown unless someone is laughing", shots: [wide two-shot, guesser single, clue-giver single], note: "cut to whoever is talking; cut on the last word of a question; remove thinking pauses, dead air and repeated questions"}
+  cover: {layouts: 3, note: "single or wide; SW logo and wordmark always, one subtitle line, no timer; keep inside the centre 1080x1350", examples: [DgSYhQcPU0m, Dgc18BjyJlF, DgkPThhT_DJ]}
+  source: kit
+
+audio:   # kit p9
+  music: none
+  dialogue: {range_db: [-12, -6], note: "both lav mics live throughout; ride levels so a laugh never buries the answer"}
+  sfx_max_db: -6
+  sfx: {wordmark_in: title hit, card_on: "whoosh or pop, also on the inset", timer: "pop at 1:30; optional ticks for the last 10 s", wrong_guess: buzzer or comic sting, time_up: buzzer with the overtime card, correct_guess: win sting with the confetti}
+  source: kit
+
+voice: {language: "Hinglish as spoken, Roman script", words_per_card: [2, 6], profanity: "censor after the first letter or two", note: "every spoken line from both players; keep question marks; spell celebrity names correctly", source: kit}
+caption_formula: "Short hook -> pipe-separated search phrases, no hashtags"   # source: kit p10
+caption_example: "Guess who??? How did they do? | guess who | who am I game | 21 questions | ... | scoopwhoop faceoff"   # kit p10; the kit's example also has three laughing emoji
+
+differences_from_kit: []   # DgkPThhT_DJ, 18 sampled frames: frames match the kit; no differences found
+
+not_established:
+  - "Audio rules were not checked against the reel: no audio was heard."
+  - "Font file for Orbitronio and where to get it. The kit only says Poppins is on Google Fonts."
+  - "Location of the master wordmark file and the SW logo master file."
+  - "Exact sizes: the kit gives wordmark width, timer plate, digit, subtitle and info-card sizes as 'about'."
+  - "Set colours: the kit says they shift with the lighting and are grade targets; rosewood is approximate."
+  - "Width of the right-edge Instagram safe area (only the bottom 17% is given as a number)."
+  - "Frame rate history: the kit notes one reel went out at 24 fps; the rule is 25."
+  - "The kit says published reels peak at 0 dBFS and clip, so they do not meet its own -12 to -6 dB rule."
+  - "Grade values: only a description (deep blue-navy wall, warm skin, rosewood chairs, soft halo top left of wides)."
+  - "Specific SFX files, and which of the two reveal options is the default."
+  - "Reference frames file for this spec folder."
+real_assets: {where: "kit Drive folder, ../../assets/drive/manifest.tsv", state: "complete for graphics, fonts and SFX; previewed 15 Dec 2026, not yet downloaded"}
+assets_local:   # downloaded 15 Dec 2026 from the kit Drive folder; positions measured on the files themselves (1080x1920)
+  root: ../../assets/drive/files/guesswho/Assets
+  wordmark_overlay: {file: 01_Logos/GuessWho_Wordmark_Overlay_1080x1920.png, box: [115, 292, 966, 435], colours: ["#E8D81C", "#14181C"], source: measured}
+  sw_logo_overlay: {file: 01_Logos/SW_Logo_Overlay_1080x1920.png, box: [64, 61, 215, 178], source: measured}
+  timer_stills: {files: [04_Graphics/Timer/Timer_1-30_1080x1920.png, 04_Graphics/Timer/Timer_0-00_1080x1920.png, 04_Graphics/Timer/Timer_Plate_Blank_1080x1920.png], box: [272, 1099, 801, 1340], colours: ["#0060FC", "#FCD000", white], source: measured}
+  timer_countdown: {file: 04_Graphics/Timer/Timer_Countdown_1-30_to_0-00_25fps_Alpha.mov, size: [1080, 1920], fps: 25, duration_s: 92, alpha: true, source: measured}
+  info_card: {files: [04_Graphics/Info_Card/InfoCard_Blank_1080x1920.png, 04_Graphics/Info_Card/InfoCard_Overtime_1080x1920.png], box: [278, 1052, 817, 1319], colours: ["#1C90FC", "#FCD000"], source: measured}
+  subtitle_sample: {file: 04_Graphics/Subtitles/Subtitle_StyleSample_1080x1920.png, text_box: [260, 963, 821, 1011], source: measured}
+  confetti: {file: 04_Graphics/Confetti/Confetti_Burst_3s_25fps_Alpha.mov, duration_s: 3, fps: 25, alpha: true}
+  sfx: {intro_sting_s: 2.86, timer_start_hit_s: 1.0, correct_guess_confetti_s: 2.7, folder: 03_SFX}
+  fonts: {folder: 02_Fonts, files: [Orbitronio.ttf, Poppins Regular/Medium/SemiBold/Bold/ExtraBold], licence_note: "Poppins is OFL. Orbitronio ships with a freeware readme and no commercial terms."}
+  kit_vs_file: "Kit text says timer y 1100-1340 and wordmark y 300-450; the files measure 1099-1340 and 292-435. The files win."
+
+overlay_templates: {files: [frame], output: "transparent PNG, 1080x1920, one per slide", example: render/examples/guess-who-test-frame.json, added: 2026-12-16}
+
+edit_recipe: {file: render/edits/guess-who.json, run: "python3 render/edit.py render/edits/guess-who.json", test_cut: "12 shots, average 1.67 s; placeholder footage and wording, 16 Dec 2026"}

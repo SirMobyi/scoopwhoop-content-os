@@ -1,0 +1,25 @@
+id: paneer
+name: Paneer of the Week
+version: 1
+status: prototype
+type: static
+last_verified: {date: 2026-12-15, against: [Dg7olwwmOBZ], method: "cover image measured at 1080x1350 in the browser; inner slides seen in Phase 1 but not measured"}
+sources: {references: [references/Dg7olwwmOBZ_Dg5fPijGLaa_covers.jpg]}
+canvas: {width: 1080, height: 1350, source: measured}
+what_it_is: "weekly round-up of marketing campaigns (seen)"
+cover:
+  title: {text: "PANEER / OF THE WEEK", fixed: true, line1: {y: [725, 955], x: [53, 656]}, line2: {y: [981, 1103], x: [53, 636]}, colour: {value: "#E8DD00", sampled: [232, 221, 0]}, style: "tall condensed caps, black outline and a hard black offset shadow", source: measured}
+  blurb_box: {x: [62, 855], y: [1162, 1287], colour: {sampled: [70, 118, 173], note: "translucent blue"}, corner: rounded, border: "thin light edge", text: "white, 2 lines, about 34px", source: measured}
+  logo: {value: "white SW mark, top-left", source: seen}
+inner:   # measured on the live slides, 16 Dec 2026
+  order_seen: "cover, then body / body / heading / body / ... ; some slides are clips, not stills"
+  body: {left_x: 66, line_pitch: 58, first_line_top: [926, 1019], bottom: [1174, 1226], right_max: 1003, colour: "white with 1-2 yellow phrases", source: measured}
+  heading: {lines_y: [[991, 1053], [1080, 1142]], left_x: [52, 56], colour: yellow, case: upper, words_seen: "MAMAEARTH'S / ANTI-SMOG TRUCKS", source: measured}
+type: {title: {family: "Bebas Neue at 88% width", source: assumed, see: ../../fonts.yaml}, blurb: {family: Funnel Sans, weight: 400, source: assumed, see: ../../fonts.yaml}, heading: {family: Geist, weight: 800, size_px: 84, line_height_px: 89, source: assumed, see: ../../fonts.yaml}, body: {family: Instrument Sans, weight: 500, size_px: 43, line_height_px: 58, source: assumed, see: ../../fonts.yaml}}
+copy: {blurb_seen: "From men's bikinis to Himesh Reshammiya, things got a bit crazy this week...", pattern: "From <odd thing> to <famous name>, ... this week..."}
+fields: {cover: {image: required, blurb: required}, body: {image: required, text: required, text_top: optional}, heading: {image: "a still, or empty to lay over a clip", heading: required, text_top: optional}}
+checks: {cover: {logo_box: [51, 146, 46, 119]}}
+not_established:
+  - "When a campaign gets a heading slide and when it does not. One heading was readable on the one post measured; clips were not read."
+  - "Whether the cover title ever changes size or position. One cover measured."
+  - "Fonts."

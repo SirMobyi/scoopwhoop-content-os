@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1080x1920"><meta name="transparent"><link rel="stylesheet" href="{{base}}/render/overlay.css">
+<style>
+/* Answer flash, from the kit: colour at the edges, clear over the middle 55%. look = ok | pass | wrong, plus a1..a4 for the steps of the ease-out. */
+.g{position:absolute;inset:0;opacity:.8}.ok .g{--c:#3EBE52}.pass .g{--c:#F3D11C}.wrong .g{--c:#FC1F22;opacity:.95}
+.g{box-shadow:inset 0 0 230px 70px var(--c)}
+.a1 .g{opacity:.6}.a2 .g{opacity:.4}.a3 .g{opacity:.22}.a4 .g{opacity:.08}
+</style><div class="ov {{look}}"><section class="g"></section></div>

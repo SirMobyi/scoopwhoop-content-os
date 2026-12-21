@@ -1,0 +1,36 @@
+# N7 and N4: reel covers for the original series. Read off one 264px-wide cover each (15 Dec 2026), so positions are about +-8px.
+id: original-series
+status: "covers and episode graphics built; one or two episodes watched per series"
+references: [../core/references/Dg7jTimmHQY_Dg0I4-2vA-f_Dg7c5RFIOdx_covers.jpg]
+canvas: [1080, 1920]
+templates:
+  opinion: {series: "What's happening in the world? ft. Drunk Opinion", fields: {image: required, cutout: optional, line1: required, line2: required, line3: required, tag: required}, motion_note: "baseline climbs about 6 degrees as a vertical skew; stems stay upright"}
+  announcements: {series: Public Announcements, fields: {image: "crumpled brown paper", cutout: "host, background removed", pos: "host height in px", line1: required, line2: required, part: required}}
+colours: {cream: "#F8F4EA", gold: "#F3CF3B", brush: "#EE5A6F", disc: "#4580DC", title_yellow: "#F3EE4B", title_shadow: "#58A6F2", source: "read from a small screenshot, approximate"}
+type: {opinion: "Libre Franklin 900 and 700", tag: Playpen Sans 600, announcements: Rammetto One 400, source: assumed, see: ../../fonts.yaml}
+example: render/examples/ph-series.json
+episodes:       # watched in the signed-out browser, 16 Dec 2026
+  opinion:
+    references: [Dg0I4-2vA-f, Dgwl-mZI__d]
+    template: opinion-frame
+    recipe: render/edits/original-opinion.json
+    edit: "a cut about every 1 to 3 s; black-and-white inserts of 1.5 to 3 s while someone thinks, colour back when they talk; ends on the SW disc on black"
+    captions: "white bold, sentence case, 2 to 5 words, centred at y 1240"
+    question_card: "browser window with green bar, cream body, yellow and orange offset layers, about x 213 to 850, y 889 to 1273"
+    alternate_cover: {template: opinion-alt, reference: Dgwl-mZI__d, note: "two white italic lines around a large yellow-green word with a swoosh ring"}
+    seen_not_built: ["speed blur", "red-outlined colour cut-out of the host over a black-and-white freeze", "black censor box", "photo insets"]
+  announcements:
+    reference: Dg7c5RFIOdx
+    template: announcements-frame
+    recipe: render/edits/original-announcements.json
+    edit: "blue SW disc top-left throughout; caps captions with a blue edge at y 1418; a box counting down from 30 only while someone speaks on the SW box; black-and-white cutaways"
+    seen_not_built: ["yellow sticker word at y 1130", "meme cut-outs", "colour-bar glitch at the end"]
+    cut_rate: "not counted"
+  casual_jams:
+    reference: DgaZ4qRvdcD
+    template: jams
+    canvas: [1920, 1080]
+    recipe: render/edits/original-jams.json
+    edit: "466 s multi-camera singing session; title over the first shot; SW disc top-right and SW Cafe mark lower-left; song name and film lower third; 'Releasing next week' card at the end"
+    note: "SW Cafe is the presenting brand ('SW Cafe presents Casual Jams'). No separate Cafe format was found. The Cafe mark here is REDRAWN: the real file is needed."
+not_built: ["anything listed as seen_not_built"]

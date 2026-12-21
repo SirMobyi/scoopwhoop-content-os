@@ -1,0 +1,226 @@
+{
+ "note": "TEST EDIT with placeholder footage and wording. Not for publishing.",
+ "format": "guess-who",
+ "shots": [
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 21.6,
+   "dur": 1.4,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ],
+   "pixelate": [
+    408,
+    320,
+    400,
+    288
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 39.5,
+   "dur": 1.2,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ],
+   "pixelate": [
+    408,
+    320,
+    400,
+    288
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 62.6,
+   "dur": 1.6,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 64.4,
+   "dur": 2.0,
+   "zoom": 1.45,
+   "focus": [
+    0.5,
+    0.41
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 69.8,
+   "dur": 1.4,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 72,
+   "dur": 1.8,
+   "zoom": 1.9,
+   "focus": [
+    0.5,
+    0.43
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 75,
+   "dur": 1.6,
+   "zoom": 1.45,
+   "focus": [
+    0.5,
+    0.41
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 78.0,
+   "dur": 2.0,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 82,
+   "dur": 1.4,
+   "zoom": 1.45,
+   "focus": [
+    0.5,
+    0.41
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 86.5,
+   "dur": 1.6,
+   "zoom": 1.9,
+   "focus": [
+    0.5,
+    0.43
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 94.2,
+   "dur": 1.6,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 96,
+   "dur": 3.6,
+   "zoom": 1.45,
+   "focus": [
+    0.5,
+    0.41
+   ]
+  }
+ ],
+ "media": [
+  {
+   "file": "assets/drive/files/guesswho/Assets/01_Logos/GuessWho_Wordmark_Overlay_1080x1920.png",
+   "at": 0,
+   "end": 2.6
+  },
+  {
+   "file": "assets/drive/files/guesswho/Assets/04_Graphics/Timer/Timer_Countdown_1-30_to_0-00_25fps_Alpha.mov",
+   "at": 2.6,
+   "end": 17.6
+  },
+  {
+   "file": "assets/drive/files/guesswho/Assets/04_Graphics/Timer/Timer_Countdown_1-30_to_0-00_25fps_Alpha.mov",
+   "at": 17.6,
+   "end": 18.1,
+   "in": 15.4,
+   "freeze": true
+  },
+  {
+   "file": "assets/drive/files/guesswho/Assets/04_Graphics/Confetti/Confetti_Burst_3s_25fps_Alpha.mov",
+   "at": 17.6,
+   "end": 20.6
+  }
+ ],
+ "graphics": [
+  {
+   "template": "frame",
+   "at": 0,
+   "end": 21.2
+  },
+  {
+   "template": "frame",
+   "subtitle": "Placeholder hook",
+   "at": 0.4,
+   "end": 2.4
+  },
+  {
+   "template": "frame",
+   "subtitle": "Actor hai?",
+   "at": 2.8,
+   "end": 4.1
+  },
+  {
+   "template": "frame",
+   "subtitle": "Actor nahi hai",
+   "at": 4.4,
+   "end": 6.0
+  },
+  {
+   "template": "frame",
+   "subtitle": "Zinda hai?",
+   "at": 9.5,
+   "end": 10.8
+  },
+  {
+   "template": "frame",
+   "subtitle": "Zinda nahi hai",
+   "at": 11.2,
+   "end": 12.8
+  },
+  {
+   "template": "frame",
+   "subtitle": "Fictional character?",
+   "at": 16.1,
+   "end": 17.5
+  }
+ ],
+ "sounds": [
+  {
+   "file": "assets/drive/files/guesswho/Assets/03_SFX/SFX_01_Intro_Sting.wav",
+   "at": 0,
+   "db": -8,
+   "dur": 2.6,
+   "fade": 0.5
+  },
+  {
+   "file": "assets/drive/files/guesswho/Assets/03_SFX/SFX_02_Timer_Start_Hit.wav",
+   "at": 2.6,
+   "db": -8
+  },
+  {
+   "file": "assets/drive/files/guesswho/Assets/03_SFX/SFX_03_Correct_Guess_Confetti.wav",
+   "at": 17.6,
+   "db": -6
+  }
+ ],
+ "fade_out": 1.0,
+ "dialogue_db": 33
+}

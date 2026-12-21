@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{{base}}/render/base.css">
+<style>
+/* SW Faceoff stat carousel. Sizes, positions, colours, logo and paper are from the team's own Canva file ("Faceoff 1", read 22 Dec 2026); the closer slide is still measured from the live post. */
+.slide{background:#E9DC01;color:#0b0b0b;font-family:var(--fo-stat)}
+.lock{position:absolute;left:0;top:35px;width:179px}.shade{position:absolute;left:-94px;top:-259px;width:1202px;height:519px}
+.hl{color:#057CFC}
+.subj{position:absolute;bottom:0;height:870px;width:556px;object-fit:contain;object-position:bottom;background:rgba(0,0,0,.08)}
+.subj:not([src=""]){background:none;filter:drop-shadow(4px 0px 0 #fff) drop-shadow(-4px 0px 0 #fff) drop-shadow(0px 4px 0 #fff) drop-shadow(0px -4px 0 #fff) drop-shadow(0 6px 16px rgba(0,0,0,.28))}
+.subj.l{left:0}.subj.r{right:0}
+.vs{position:absolute;left:0;right:0;top:749px;text-align:center;font-family:var(--fo-title);font-weight:400;font-size:76px;line-height:72px}
+.pill{position:absolute;background:#E9DC01;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center}
+.pill:empty{display:none}
+
+.title{position:absolute;left:40px;right:40px;top:241px;text-align:center;font-family:var(--fo-title);font-weight:400;font-size:{{title_size}}px;line-height:.947;color:#057CFC;text-transform:uppercase;}
+.sub{position:absolute;left:40px;right:40px;top:372px;text-align:center;font-family:var(--fo-sub);font-weight:700;font-size:55px;line-height:52px}
+.pill{height:78px;padding:0 26px;font-family:var(--fo-sub);font-weight:700;font-size:43px}
+.pill.l{left:27px;top:983px}.pill.r{right:20px;top:883px}
+.paper{position:absolute;left:-25px;top:-23px;width:1105px;height:1474px}
+</style>
+<div class="slide"><img class="shade" src="{{base}}/assets/canva-faceoff/shape_800x345.png"><img class="paper" src="{{base}}/assets/canva-faceoff/paper.png"><img class="lock" src="{{base}}/assets/canva-faceoff/logo_150.png">
+<div class="title">{{title}}</div><div class="sub">{{subline}}</div>
+<img class="subj l" src="{{image_left}}"><img class="subj r" src="{{image_right}}"><div class="vs">VS</div>
+<div class="pill l">{{name_left}}</div><div class="pill r">{{name_right}}</div></div>

@@ -1,0 +1,30 @@
+{
+ "format": "original-series",
+ "note": "PLACEHOLDER PHOTOS. Layout test only.",
+ "slides": [
+  {
+   "template": "opinion",
+   "image": "../../assets/placeholders/nightstreet.jpg",
+   "line1": "What’s",
+   "line2": "happening",
+   "line3": "in the world?",
+   "tag": "ft. Drunk Opinion"
+  },
+  {
+   "template": "announcements",
+   "image": "../../assets/placeholders/paper.jpg",
+   "cutout": "../../assets/placeholders/prateek_crop.png",
+   "pos": "1500",
+   "line1": "Public",
+   "line2": "Announcements",
+   "part": "Pt.01"
+  },
+  {
+   "template": "opinion-alt",
+   "line1": "Placeholder aur",
+   "line2": "Topic",
+   "line3": "go hand in hand",
+   "image": "../../assets/placeholders/stage.jpg"
+  }
+ ]
+}

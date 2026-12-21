@@ -1,0 +1,360 @@
+{
+ "note": "TEST EDIT with placeholder footage and wording. Not for publishing.",
+ "format": "bidding-war",
+ "shots": [
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 62.6,
+   "dur": 1.2,
+   "zoom": 1.5,
+   "focus": [
+    0.5,
+    0
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 70,
+   "dur": 1.2,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 20,
+   "dur": 0.64,
+   "zoom": 2.2,
+   "focus": [
+    0.38,
+    0.29
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 23,
+   "dur": 0.64,
+   "zoom": 2.2,
+   "focus": [
+    0.62,
+    0.29
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 26,
+   "dur": 0.64,
+   "zoom": 2.2,
+   "focus": [
+    0.38,
+    0.29
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 29,
+   "dur": 0.64,
+   "zoom": 2.2,
+   "focus": [
+    0.62,
+    0.29
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 32,
+   "dur": 0.64,
+   "zoom": 2.2,
+   "focus": [
+    0.38,
+    0.29
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 82,
+   "dur": 0.8,
+   "zoom": 1.5,
+   "focus": [
+    0.5,
+    0
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 84,
+   "dur": 1.6,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 86.5,
+   "dur": 1.0,
+   "zoom": 2.2,
+   "focus": [
+    0.62,
+    0.29
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 40,
+   "dur": 1.6,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.389
+   ],
+   "push": 3
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 94.2,
+   "dur": 1.2,
+   "zoom": 1.5,
+   "focus": [
+    0.5,
+    0
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 96,
+   "dur": 1.2,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹20",
+   "budget_right": "NAME B: ₹16",
+   "team_left": "",
+   "team_right": "",
+   "at": 0,
+   "end": 1.2,
+   "subtitle": "next naam sunno"
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹20",
+   "budget_right": "NAME B: ₹16",
+   "team_left": "",
+   "team_right": "1. Pick one",
+   "at": 1.2,
+   "end": 2.4,
+   "hero": "../../assets/placeholders/prateek.jpg",
+   "hero_name": "HERO NAME",
+   "hero_box": "inset(0% 26% 49% 21%)",
+   "subtitle": "yeh lo"
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹20",
+   "budget_right": "NAME B: ₹16",
+   "team_left": "",
+   "team_right": "",
+   "at": 2.4,
+   "end": 3.04,
+   "hero_name": "HERO NAME",
+   "bid": "₹1"
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹20",
+   "budget_right": "NAME B: ₹16",
+   "team_left": "",
+   "team_right": "",
+   "at": 3.04,
+   "end": 3.68,
+   "hero_name": "HERO NAME",
+   "bid": "₹2"
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹20",
+   "budget_right": "NAME B: ₹16",
+   "team_left": "",
+   "team_right": "",
+   "at": 3.68,
+   "end": 4.32,
+   "hero_name": "HERO NAME",
+   "bid": "₹3"
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹20",
+   "budget_right": "NAME B: ₹16",
+   "team_left": "",
+   "team_right": "",
+   "at": 4.32,
+   "end": 4.96,
+   "hero_name": "HERO NAME",
+   "bid": "₹4"
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹20",
+   "budget_right": "NAME B: ₹16",
+   "team_left": "",
+   "team_right": "",
+   "at": 4.96,
+   "end": 5.6,
+   "hero_name": "HERO NAME",
+   "bid": "₹5"
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹20",
+   "budget_right": "NAME B: ₹16",
+   "team_left": "",
+   "team_right": "",
+   "at": 5.6,
+   "end": 6.3999999999999995,
+   "hero_name": "HERO NAME",
+   "bid": "₹5"
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹15",
+   "budget_right": "NAME B: ₹16",
+   "team_left": "1. Hero name",
+   "team_right": "1. Pick one",
+   "at": 6.3999999999999995,
+   "end": 8.0,
+   "spend_left": "–₹5"
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹15",
+   "budget_right": "NAME B: ₹16",
+   "team_left": "",
+   "team_right": "",
+   "at": 8.0,
+   "end": 9.0,
+   "subtitle": "sahi kharida"
+  },
+  {
+   "template": "moment",
+   "look": "sold",
+   "at": 6.3999999999999995,
+   "end": 8.0,
+   "motion": "stamp",
+   "pivot": [
+    540,
+    1390
+   ]
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹2",
+   "budget_right": "NAME B: ₹2",
+   "team_left": "",
+   "team_right": "",
+   "at": 9.0,
+   "end": 10.6
+  },
+  {
+   "template": "moment",
+   "look": "tiebreaker",
+   "line": "₹2 vs ₹2 · ONE SPOT LEFT",
+   "at": 9.0,
+   "end": 10.6,
+   "motion": "pop",
+   "pivot": [
+    540,
+    1400
+   ]
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹0",
+   "budget_right": "NAME B: ₹1",
+   "team_left": "",
+   "team_right": "",
+   "at": 10.6,
+   "end": 11.8
+  },
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "NAME A: ₹0",
+   "budget_right": "NAME B: ₹1",
+   "team_left": "1. Hero name",
+   "team_right": "1. Pick one",
+   "at": 11.8,
+   "end": 13.0
+  },
+  {
+   "template": "moment",
+   "look": "end",
+   "at": 10.6,
+   "end": 13.0,
+   "motion": "pop",
+   "pivot": [
+    540,
+    1400
+   ]
+  }
+ ],
+ "dialogue_db": 33,
+ "sounds": [
+  {
+   "file": "assets/drive/files/biddingwar/Assects/02 SFX/processed/title_swoosh.wav",
+   "at": 1.0,
+   "db": -15
+  },
+  {
+   "file": "assets/drive/files/biddingwar/Assects/02 SFX/processed/bid_1.wav",
+   "at": 2.4,
+   "db": -10
+  },
+  {
+   "file": "assets/drive/files/biddingwar/Assects/02 SFX/processed/bid_2.wav",
+   "at": 3.04,
+   "db": -10
+  },
+  {
+   "file": "assets/drive/files/biddingwar/Assects/02 SFX/processed/bid_3.wav",
+   "at": 3.68,
+   "db": -10
+  },
+  {
+   "file": "assets/drive/files/biddingwar/Assects/02 SFX/processed/bid_4.wav",
+   "at": 4.32,
+   "db": -10
+  },
+  {
+   "file": "assets/drive/files/biddingwar/Assects/02 SFX/processed/bid_5.wav",
+   "at": 4.96,
+   "db": -10
+  },
+  {
+   "file": "assets/drive/files/biddingwar/Assects/02 SFX/generated/sold_C_gameshow.wav",
+   "at": 6.4,
+   "db": -15
+  }
+ ]
+}

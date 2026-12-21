@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1080x1920"><meta name="transparent"><link rel="stylesheet" href="{{base}}/render/overlay.css">
+<style>
+/* Clue + both clocks. Timer sizes and colours: kit. `look: tv` draws the rounded screen seen in DgvFzwMy9xn; its box is read off a 133px-wide
+   frame, so about +-10px. `look: plain` is the kit's square, borderless panel (its size is not stated; the same box is used). */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,700;1,800&display=block");
+.box{position:absolute;left:162px;width:756px;top:244px;height:536px;background:#6A9FD6;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:700;font-size:66px;color:#FCF000;text-transform:uppercase;text-align:center;line-height:1.05;padding:0 60px}
+.tv{border:44px solid #24282c;border-radius:60px;box-shadow:inset 0 0 0 5px #8b9299,0 0 0 4px #0f1113}
+.t{position:absolute;top:1130px;width:330px;height:96px;border-radius:18px;border:3px solid #0C0C0C;box-shadow:6px 8px 0 #0C0C0C;display:flex;align-items:center;justify-content:center;gap:18px;font-family:'Poppins';font-weight:800;font-style:italic;font-size:64px;letter-spacing:1px;color:#0C0C0C;line-height:1;font-variant-numeric:tabular-nums}
+.l{left:170px}.r{left:580px}
+.live{background:#FCC624;transform:scale(1.04)}.paused{background:#F6EAD8}.danger_live{background:#F88A62;transform:scale(1.04)}.danger_paused{background:#F6C6AE}
+.live:after,.danger_live:after{content:'';border-left:24px solid #0C0C0C;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.paused:after,.danger_paused:after{content:'';width:20px;height:28px;border-left:7px solid #0C0C0C;border-right:7px solid #0C0C0C}
+.pen{position:absolute;top:1106px;width:84px;height:50px;background:#FC663C;border:3px solid #0C0C0C;border-radius:8px;border-width:2px;box-shadow:3px 4px 0 #0C0C0C;transform:rotate(-4deg);font:italic 800 30px/46px Poppins;color:#0C0C0C;text-align:center}
+.tab{position:absolute;left:25px;top:-18px;width:110px;height:30px;border-radius:8px;background:#0C0C0C;color:#fff;font:italic 700 18px/30px Poppins;letter-spacing:.5px;text-align:center}.live .tab,.danger_live .tab{color:#FCC624}.t:not(.live):not(.paused):not(.danger_live):not(.danger_paused){display:none} /* position of the -2 tag is not in the kit: top corner of the pill, assumed */
+.sub{top:1298px;font-family:'Poppins';font-weight:600;font-size:44px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+</style>
+<div class="ov"><img style="position:absolute;left:72px;top:88px;width:135px" src="{{base}}/assets/logos/SW_Logo_white.svg"><div class="box {{look}}">{{clue}}</div><div class="t l {{state_left}}"><span class="tab">PLAYER 1</span>{{time_left}}</div><div class="t r {{state_right}}"><span class="tab">PLAYER 2</span>{{time_right}}</div><div class="pen" style="left:440px">{{pen_left}}</div><div class="pen" style="left:850px">{{pen_right}}</div><div class="at sub">{{subtitle}}</div></div>

@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1080x1920"><meta name="transparent"><link rel="stylesheet" href="{{base}}/render/overlay.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&family=Anton&display=block">
+<style>
+/* Drunk Opinion episode graphics. Caption, question card and end card measured on Dgwl-mZI__d (1080x1920 frames), +-4px. Fonts ASSUMED. */
+.sub{top:1240px;transform:translateY(-50%);font-family:'Open Sans';font-weight:700;font-size:48px;text-shadow:2px 3px 5px rgba(0,0,0,.8)}
+.card{position:absolute;left:213px;top:889px;width:637px;height:384px;background:#F9F0E3;border:3px solid #1d1a18;border-radius:20px;box-shadow:14px 14px 0 0 #F7DC4B,14px 14px 0 3px #1d1a18,28px 28px 0 0 #EE7B35,28px 28px 0 3px #1d1a18;overflow:visible;color:#463f3d;font:400 48px/57px 'Anton';text-align:center;display:flex;align-items:center;justify-content:center;padding-top:57px;white-space:nowrap}
+.card:before{content:'';position:absolute;left:-3px;right:-3px;top:-3px;height:57px;background:#3F8F5F;border:3px solid #1d1a18;border-radius:20px 20px 0 0;box-sizing:border-box}
+.card:after{content:'';position:absolute;left:18px;top:13px;width:26px;height:26px;border-radius:50%;background:#F9F0E3;box-shadow:40px 0 0 #F9F0E3,80px 0 0 #F9F0E3}
+.endc{display:none}.end .endc{display:flex;position:absolute;inset:0;background:#000}.endc i{margin:auto;width:428px;height:428px;border-radius:50%;background:#4878CC;display:flex}.endc img{width:210px;margin:auto}.end .logo2{display:none}
+</style>
+<div class="ov {{look}}"><img class="logo2" style="position:absolute;left:56px;top:106px;width:124px" src="{{base}}/assets/logos/SW_Logo_white.svg"><div class="card">{{question}}</div><div class="at sub">{{subtitle}}</div><section class="endc"><i><img src="{{base}}/assets/logos/SW_Logo_yellow.svg"></i></section></div>

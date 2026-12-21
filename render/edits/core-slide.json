@@ -1,0 +1,28 @@
+{
+ "note": "TEST EDIT with placeholder footage and wording. Not for publishing.",
+ "format": "core",
+ "size": [
+  1080,
+  1350
+ ],
+ "shots": [
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 19,
+   "dur": 7,
+   "pan": 0.5
+  }
+ ],
+ "graphics": [
+  {
+   "template": "title",
+   "look": "over",
+   "title": "Music Fest Core",
+   "credit": "credits: IG|@placeholder",
+   "cap_y": "1044",
+   "at": 0,
+   "end": 8
+  }
+ ],
+ "dialogue_db": -4
+}

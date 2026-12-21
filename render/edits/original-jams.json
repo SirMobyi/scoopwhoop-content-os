@@ -1,0 +1,82 @@
+{
+ "note": "TEST EDIT with placeholder footage and wording. Not for publishing.",
+ "format": "original-series",
+ "size": [
+  1920,
+  1080
+ ],
+ "shots": [
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 24,
+   "dur": 3
+  },
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 13,
+   "dur": 3
+  },
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 32,
+   "dur": 3.4
+  },
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 46,
+   "dur": 3
+  },
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 2,
+   "dur": 2.6
+  },
+  {
+   "src": "assets/placeholders/video/festival.webm",
+   "in": 56,
+   "dur": 3
+  }
+ ],
+ "graphics": [
+  {
+   "template": "jams",
+   "at": 0,
+   "end": 3,
+   "look": "opening"
+  },
+  {
+   "template": "jams",
+   "at": 3,
+   "end": 6
+  },
+  {
+   "template": "jams",
+   "at": 6,
+   "end": 10,
+   "look": "song-on",
+   "song": "Song name here",
+   "film": "Film name, 2007"
+  },
+  {
+   "template": "jams",
+   "at": 10,
+   "end": 12.4
+  },
+  {
+   "template": "jams",
+   "at": 12.4,
+   "end": 15,
+   "look": "song-on",
+   "song": "Second song",
+   "film": "Another film, 2008"
+  },
+  {
+   "template": "jams",
+   "at": 15,
+   "end": 18,
+   "look": "next",
+   "photo": "../../assets/placeholders/stage.jpg"
+  }
+ ],
+ "dialogue_db": -4
+}

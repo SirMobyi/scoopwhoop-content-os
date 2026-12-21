@@ -1,0 +1,20 @@
+{
+ "format": "leave-the-room",
+ "note": "Placeholder wording to test layout only. Not a real episode.",
+ "slides": [
+  {
+   "template": "frame",
+   "look": "mid",
+   "baseline": "Money follows\n*my brother*",
+   "baseline_by": "Ravi Kishan",
+   "subtitle": "toh baseline yeh hai"
+  },
+  {
+   "template": "frame",
+   "baseline": "Money follows\n*my brother*",
+   "baseline_by": "Ravi Kishan",
+   "item": "Next *item*\ngoes here",
+   "subtitle": "agla item"
+  }
+ ]
+}

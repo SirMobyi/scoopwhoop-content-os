@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScoopWhoop Content OS</title>
+<meta name="claude:search" content="A dashboard for the ScoopWhoop Content OS skill with five views. Start a piece: pick an Instagram format from preview cards, fill in direction and copy a ready brief for Claude. Ideas: researched story ideas with sources, to approve or reject. Generate ideas runs a web search and lists ideas with source links. In progress: drafts with previews and open doubts. Tracker: a shared sheet with one row per piece from idea to posted. Formats: a checklist of sixteen formats with five stages, template previews and test clips.">
+<style>
+/*BASECSS*/
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+  <img class="logo" src="sw-logo.svg" alt="ScoopWhoop">
+  <div style="display:flex;flex-direction:column;gap:12px;min-width:0;flex:1 1 320px">
+    <h1>Content <span>OS</span></h1>
+    <p class="lede">Start a piece, call the ideas, check the drafts. Claude does the making on the edit machine. <span class="hl">Nothing is posted from here.</span></p>
+  </div>
+</header>
+<div class="band" id="band"></div>
+<p class="said" id="said-live" role="status"></p>
+<p class="warn" id="live-note" hidden><b>Read-only here</b>Saving, the tracker sheet and on-page search need the page opened on claude.ai while signed in. Buttons copy a message for Claude instead.</p>
+<nav class="tabs" aria-label="Views">
+  <a href="#start">Start a piece</a><a href="#ideas">Ideas <small id="n-ideas"></small></a><a href="#pieces">In progress <small id="n-pieces"></small></a><a href="#tracker">Tracker <small id="n-tracker"></small></a><a href="#formats">Formats</a>
+</nav>
+
+<div class="view" id="v-start">
+  <div class="panel">
+    <h3><i>1</i>Pick a format</h3>
+    <p class="sub">Not sure? Choose “Let Claude suggest” and it will offer the two or three that fit what you hand over.</p>
+    <div class="picks" id="picks" role="radiogroup" aria-label="Format"></div>
+  </div>
+  <div class="panel">
+    <h3><i>2</i>Give direction</h3>
+    <div class="grid2">
+      <label class="f" for="d-material">What you are handing over<small>Files, folder or link, and what is in them</small><textarea id="d-material" placeholder="e.g. Drive folder with two camera clips and one clean audio file from Tuesday's shoot"></textarea></label>
+      <label class="f" for="d-angle">Angle or story<small>What the piece is about, in a line or two</small><textarea id="d-angle"></textarea></label>
+      <label class="f" for="d-must">Must be in, must be left out<textarea id="d-must" placeholder="e.g. keep the eggs lot, drop the long recap"></textarea></label>
+      <label class="f" for="d-names">Names and on-screen wording<small>People, scores, prices, titles. Anything Claude cannot see for itself</small><textarea id="d-names"></textarea></label>
+      <label class="f" for="d-length">Length<small>Reels: seconds. Stills: number of slides</small><input type="text" id="d-length" placeholder="e.g. 60 to 90 seconds"></label>
+      <label class="f" for="d-tone">Tone<input type="text" id="d-tone" placeholder="e.g. playful, fast"></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="d-ov"> Openverse sound effects or music allowed</label>
+      <label><input type="checkbox" id="d-ph"> Web placeholder photos allowed for a test</label>
+      <label><input type="checkbox" id="d-test"> This is a test, not for posting</label>
+    </div>
+  </div>
+  <div class="panel">
+    <h3><i>3</i>Hand it to Claude</h3>
+    <p class="sub">Copy the brief and paste it into Claude on the edit machine, with your files attached or linked. Claude asks about anything left blank that it needs.</p>
+    <textarea id="brief" readonly aria-label="Brief for Claude"></textarea>
+    <div class="btnrow"><button class="btn" id="copy-brief">Copy brief</button><button class="btn alt" id="clear-brief">Clear the form</button><span class="said" id="said-brief" role="status"></span></div>
+  </div>
+  <div class="panel">
+    <h3>Or ask for ideas first</h3>
+    <div class="grid2">
+      <label class="f" for="r-topic">Topic or beat<small>Leave blank for “what is worth posting today”</small><input type="text" id="r-topic" placeholder="e.g. Bollywood releases this week"></label>
+      <label class="f" for="r-count">How many ideas<input type="text" id="r-count" placeholder="5"></label>
+    </div>
+    <textarea id="rbrief" readonly aria-label="Research request for Claude"></textarea>
+    <div class="btnrow"><button class="btn" id="copy-rbrief">Copy research request</button><span class="said" id="said-rbrief" role="status"></span></div>
+  </div>
+</div>
+
+<div class="view" id="v-ideas">
+  <div class="panel">
+    <h3>Generate ideas</h3>
+    <div class="genrow">
+      <label class="f" for="g-topic">Topic or beat<small>Leave blank for what is worth posting today</small><input type="text" id="g-topic" placeholder="e.g. cricket this week"></label>
+      <button class="btn" id="gen-go">Generate ideas</button>
+    </div>
+    <span class="said" id="said-gen" role="status"></span>
+    <ol id="gen-list" class="glist"></ol>
+    <p class="meta" id="gen-note" hidden>Found by a web search run from this page and not yet checked. Claude opens and verifies the sources before anything is written.</p>
+  </div>
+  <h2>Researched ideas</h2>
+  <p class="sub">Ideas Claude has researched into the folder, with the claims each rests on. Approve, reject or delete; Claude picks the decision up on its next run.</p>
+  <div id="ideas" class="stack"></div>
+  <p class="meta" id="restore" hidden><span id="restore-n"></span> <button class="btn alt sm" id="restore-all">Restore all</button></p>
+</div>
+
+<div class="view" id="v-pieces">
+  <p class="sub">Drafts and test cuts made through the skill. Previews may use placeholder photos or wording; read the doubts before treating one as ready.</p>
+  <div id="pieces" class="stack"></div>
+</div>
+
+<div class="view" id="v-tracker">
+  <p class="sub">One row per piece, from idea to posted. Everyone with access sees the same sheet; a change saves when you leave the cell.</p>
+  <div class="btnrow"><button class="btn" id="sheet-add">Add a row</button><button class="btn alt" id="sheet-copy">Copy for Sheets</button><span class="said" id="said-sheet" role="status"></span></div>
+  <div class="sheetwrap"><table id="sheet"><thead><tr><th>Piece</th><th>Format</th><th>Stage</th><th>Owner</th><th>Due</th><th>Link</th><th>Notes</th><th><span class="vh">Delete</span></th></tr></thead><tbody id="sheet-body"></tbody></table></div>
+  <p class="empty" id="sheet-empty" hidden>No rows yet. Add one, or send an idea or draft here from its card.</p>
+</div>
+
+<div class="view" id="v-formats">
+  <p class="lede">Sixteen formats found on @scoopwhoop and @sw.faceoff; two are benched for now. Each row shows its template with placeholder content. A format is struck off when it clears all five stages below.</p>
+  <div class="summary" id="summary"></div>
+  <section>
+    <h2>The five stages</h2>
+    <ol class="steps">
+      <li><b>Spec</b>Layout, type, colour and copy rules written down, each value tagged measured, seen, kit or inferred.</li>
+      <li><b>Build</b>Statics: a template that renders 1080×1350. Reels: a rundown and graphics package for the editor.</li>
+      <li><b>Measured</b>The layout check passes against a real reference post.</li>
+      <li><b>Review</b>An independent review scores 90 or more with every gate passed. Half-filled means the template was scored with placeholders. Only real photos and assets can pass.</li>
+      <li><b>Live</b>One post made through the system and approved by a person.</li>
+    </ol>
+    <div class="legend"><span><i></i> not started</span><span><i class="s1"></i> partly done</span><span><i class="s2"></i> done</span><span><span class="tag assumed">Font assumed</span>closest Google font to the live posts, not confirmed by the design team</span><span><span class="tag brand">Brand font</span>Just Sans or Cook Conthic from the brand book, checked against live posts</span></div>
+  </section>
+  <div id="cats" style="display:flex;flex-direction:column;gap:28px"></div>
+</div>
+
+<dialog id="zoom"><img alt=""><button>Close</button></dialog>
+<footer>Built on {{DATE}} from the Content OS folder by <code>tracker/build.py</code>. Template scores are by a reviewer agent that did not build them.<!--CREDITS--></footer>
+</main>
+<script>
+/*CATS*/
+const DATA=/*DATA*/;
+// Text from idea and item files started on the web, so it is escaped with esc() everywhere it is placed in markup, and links are limited to http(s).
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const put=(node,markup)=>{node.replaceChildren(document.createRange().createContextualFragment(markup))};
+const every=CATS.flatMap(c=>c.f), all=every.filter(f=>!f.b);
+
+/* ---- views: one per hash ---- */
+const VIEWS=['start','ideas','pieces','tracker','formats'];
+function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'start';
+ for(const n of VIEWS){$('v-'+n).classList.toggle('on',n===v)}
+ document.querySelectorAll('nav.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',show); show();
+
+/* ---- start a piece ---- */
+const thumb=f=>'previews/'+(f.p?f.p[0]:f.v[0][0])+'.jpg';
+put($('picks'),`<label class="pick any"><input type="radio" name="fmt" id="fmt-any" value="" checked><span><span class="cap">Let Claude suggest<em>It looks at what you hand over and offers the formats that fit</em></span></span></label>`+
+ all.map(f=>`<label class="pick"><input type="radio" name="fmt" id="fmt-${esc(f.id)}" value="${esc(f.id)}"><span><img loading="lazy" src="${thumb(f)}" alt=""><span class="cap">${f.n}<em>${f.v?'Reel':'Stills'} · ${esc(f.id)}</em></span></span></label>`).join(''));
+const val=i=>$(i).value.trim();
+function brief(){
+ const id=(document.querySelector('input[name=fmt]:checked')||{}).value, f=all.find(x=>x.id===id), L=[];
+ L.push('Use the scoopwhoop-content-os skill to make a content piece.');
+ L.push('Format: '+(f?`${f.n.replace(/&[a-z]+;|[“”]/g,'')} (${f.id})`:'not chosen. Look at the material and offer the two or three that fit.'));
+ const add=(k,v)=>v&&L.push(k+': '+v);
+ add('Material',val('d-material')); add('Angle',val('d-angle')); add('Must be in or out',val('d-must')); add('Names and on-screen wording',val('d-names')); add('Length',val('d-length')); add('Tone',val('d-tone'));
+ L.push('Openverse sound: '+($('d-ov').checked?'allowed':'not allowed, kit and team files only'));
+ L.push('Web placeholder photos: '+($('d-ph').checked?'allowed for a test':'not allowed'));
+ if($('d-test').checked)L.push('This is a test, not for posting.');
+ const blank=[['d-material','the material'],['d-angle','the angle'],['d-names','names and on-screen facts'],['d-length','length']].filter(([i])=>!val(i)).map(x=>x[1]);
+ if(blank.length)L.push('Not given: '+blank.join(', ')+'. Ask me before you start if you need them.');
+ L.push('Show me the result with the open doubts. Do not post anything.');
+ $('brief').value=L.join('\n');
+ const t=val('r-topic'), n=parseInt(val('r-count'))||5;
+ $('rbrief').value=`Use the scoopwhoop-content-os skill to research ${t?'this topic: '+t:'what is worth posting today'}.\nGive me ${n} ideas, each with its sources, why now, and the format you suggest. Mark anything you could not confirm. Stop for my approval before writing or making anything.`;
+}
+$('v-start').addEventListener('input',brief); $('v-start').addEventListener('change',brief); brief();
+async function copy(text,said){let ok=true;try{await navigator.clipboard.writeText(text)}catch(e){ok=false}
+ $(said).textContent=ok?'Copied. Paste it into Claude.':'Could not copy. Select the text and copy it by hand.';setTimeout(()=>$(said).textContent='',5000)}
+$('copy-brief').onclick=()=>{$('brief').select();copy($('brief').value,'said-brief')};
+$('copy-rbrief').onclick=()=>{$('rbrief').select();copy($('rbrief').value,'said-rbrief')};
+$('clear-brief').onclick=()=>{for(const i of ['d-material','d-angle','d-must','d-names','d-length','d-tone'])$(i).value='';for(const i of ['d-ov','d-ph','d-test'])$(i).checked=false;$('fmt-any').checked=true;brief()};
+
+/* ---- ideas ---- */
+const order={proposed:0,approved:1,rejected:2}, ideas=[...DATA.ideas].sort((a,b)=>(order[a.status]??3)-(order[b.status]??3)||b.id.localeCompare(a.id));
+const list=(t,a)=>a&&a.length?`<details><summary>${t} (${a.length})</summary><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'';
+const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'';
+const pkey=p=>'piece_'+p.path.replace(/[^a-z0-9]+/gi,'_');
+put($('ideas'),ideas.map((d,k)=>`<article class="card${d.status==='proposed'?' need':''}" data-key="idea_${esc(d.id)}">
+ <div class="btnrow"><span class="st ${esc(d.status)}">${esc(d.status)}</span><span class="meta">${esc(d.found_on)} · suggested format: ${esc(d.suggested_format)}</span></div>
+ <h3>${esc(d.topic)}</h3>
+ <p>${esc(d.why_now)}</p>
+ ${d.sources_opened?'':'<p class="warn"><b>Not ready</b>Sources were not opened and read, only search summaries. Not ready to write.</p>'}
+ ${d.rejected_because?`<p class="warn"><b>Rejected</b>${esc(d.rejected_because)}</p>`:''}
+ ${list('Claims and sources',d.claims.map(c=>`${esc(c.text)} <span class="meta">(${esc(c.certainty)}${c.outlet?', '+(safeUrl(c.url)?`<a href="${esc(c.url)}" rel="noopener">${esc(c.outlet)}</a>`:esc(c.outlet)):''})</span>`))}
+ ${list('Left out on purpose',d.excluded.map(esc))}${list('Cautions',d.cautions.map(esc))}
+ <div class="btnrow"><span class="calls btnrow"${d.status==='proposed'?'':' hidden'}><button class="btn sm" data-idea="${k}" data-call="approved">Approve</button><button class="btn alt sm" data-idea="${k}" data-call="rejected">Reject</button></span><button class="btn alt sm" data-track="${esc(d.topic)}" data-stage="${d.status==='approved'?'Approved':'Idea'}">To tracker</button><button class="btn alt sm" data-del="idea_${esc(d.id)}" data-label="idea ${esc(d.id)}">Delete</button><span class="said" id="said-i${k}" role="status"></span></div>
+</article>`).join('')||'<p class="empty">No ideas yet. Ask for some from the Start view.</p>');
+/* ---- in progress ---- */
+put($('pieces'),DATA.pieces.map(p=>`<article class="card${p.doubts.length?' need':''}" data-key="${pkey(p)}">
+ <div class="btnrow"><span class="st ${esc(p.status)}">${esc(p.status)}</span><span class="meta">${esc(p.format)} · ${esc(p.kind)}${p.detail?' · '+esc(p.detail):''}</span></div>
+ <h3>${esc(p.title)}</h3>
+ <div class="strip" tabindex="0" aria-label="${esc(p.title)} previews">${p.video?`<figure><video controls playsinline preload="none" poster="previews/${esc(p.video)}.jpg" src="previews/${esc(p.video)}.mp4"></video></figure>`:''}${p.slides.map((n,i)=>`<button data-z="previews/${esc(n)}"><img loading="lazy" src="previews/${esc(n)}" alt="${esc(p.title)}, slide ${i+1}"></button>`).join('')}</div>
+ ${p.caption?`<p class="meta"><b>Caption:</b> ${esc(p.caption)}</p>`:''}
+ ${p.doubts.length?`<div class="warn"><b>Open doubts</b><ul>${p.doubts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<p class="meta">No doubts recorded.</p>'}
+ <div class="btnrow"><span class="meta">File: <code>${esc(p.path)}</code></span><button class="btn alt sm" data-track="${esc(p.title)}" data-stage="Draft">To tracker</button><button class="btn alt sm" data-del="${pkey(p)}" data-label="the draft ${esc(p.path)}">Delete</button></div>
+</article>`).join('')||'<p class="empty">Nothing in progress.</p>');
+
+/* ---- formats (the tracker). CATS is written by hand in tracker/formats.js and carries its own markup. ---- */
+const mastered=all.filter(f=>f.m).length, started=all.filter(f=>!f.m&&f.s.some(v=>v)).length;
+put($('summary'),
+ `<div class="tile"><b>${started}</b><span>in progress</span></div>`+
+ `<div class="tile"><b>${all.length-mastered-started}</b><span>not started</span></div>`+
+ `<div class="tile"><b>${all.filter(f=>f.fs==='assumed').length}</b><span>using assumed fonts</span></div>`+
+ `<div class="tile"><b>${every.length-all.length}</b><span>benched, not counted</span></div>`);
+const strip=f=>!(f.p||f.v)?'':`<div class="prev"><p>Template preview. Placeholder photos, footage and wording, not for publishing.${f.p?' Tap a slide to enlarge it.':''}</p><div class="strip" tabindex="0" aria-label="${f.n} previews">${(f.v||[]).map(([n,c])=>`<figure><video controls playsinline preload="none" poster="previews/${n}.jpg" src="previews/${n}.mp4" aria-label="${f.n}: ${c}"></video><figcaption>${c}</figcaption></figure>`).join('')}${(f.p||[]).map((n,i)=>`<button data-z="previews/${n}.jpg"><img loading="lazy" src="previews/${n}.jpg" alt="${f.n}, template slide ${i+1}"></button>`).join('')}</div></div>`;
+put($('cats'),CATS.map(c=>{
+ const live=c.f.filter(f=>!f.b), done=live.filter(f=>f.m).length;
+ const rows=c.f.map(f=>`<div class="row${f.m?' mastered':''}${f.b?' benched':''}"><div class="id">${f.id}</div><div class="name">${f.n}${f.b?' <span class="tag bench">Benched</span>':''}<span class="where">${f.w}</span></div><div class="pips" aria-label="stages">${f.s.map((v,i)=>`<i class="s${f.m?2:v}" title="${['Spec','Build','Measured','Review','Live'][i]}: ${['not started','partly done','done'][f.m?2:v]}"></i>`).join('')}</div><div class="note">${f.q?`<span class="q">Template score <b>${f.q}</b>/100</span>`:''}${f.m?'Mastered. ':''}${f.x}${f.ff?`<span class="font"><span class="tag ${f.fs}">${({assumed:'Font assumed',brand:'Brand font',part:'Brand font in part',known:'Font known'})[f.fs]}</span>${f.ff}</span>`:''}</div>${strip(f)}</div>`).join('');
+ return `<section><h2>${c.t} <span style="color:var(--muted)">· ${done} of ${live.length}</span></h2><p class="sub">${c.d}</p><div class="rows"><div class="row head"><div>ID</div><div>Format</div><div>Spec → Live</div><div>Where it stands</div></div>${rows}</div></section>`}).join(''));
+const z=$('zoom');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){const i=z.querySelector('img');i.src=b.dataset.z;i.alt=b.querySelector('img').alt;z.showModal()}});
+z.addEventListener('click',()=>z.close());
+</script>
+<script type="module">
+/*LIVE*/
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#v-start input,#v-start textarea,#g-topic').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

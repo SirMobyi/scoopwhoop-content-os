@@ -1,0 +1,114 @@
+id: bidding-war
+name: Bidding War (SW Faceoff)
+version: 1            # kit: "Built from episodes 02-05, December 2026"
+status: prototype
+type: reel
+sources: {kit: ../../../phase1/evidence/brand-kits/biddingwar/kit.pdf, kit_text: ../../../phase1/evidence/brand-kits/biddingwar/kit-text.txt}
+last_verified: {date: 2026-12-15, against: [Dgpv-8jz1PW], reel_length_s: 153, method: "18 sampled frames; no audio heard"}
+
+delivery: {size: [2160, 3840], fps: 25, reference_frame: [1080, 1920], note: "all sizes below are px on 1080x1920; double them on the 2160x3840 Premiere timeline", source: kit}
+# The two lists below are carried over from the guess-the spec; the kit does not state them.
+what_the_system_can_produce: [episode rundown, lot list with prices and buyers, on-screen graphics as stills, subtitle file, edit checklist]
+what_it_cannot_produce: [the shoot, the edit, sound]
+
+colours:   # kit sections Brand book > Colour and Colour
+  player_left: "#F7CB2D"     # whoever sits on the left of frame: budget, team list, team label
+  player_right: "#F6B8E4"    # whoever sits on the right of frame
+  bid_green: "#3BE36B"       # live bid and FREE PICK
+  war_red: "#FF4040"         # WAR, spend, SOLD, TIEBREAKER, WON?
+  white: "#FFFFFF"           # title, edition, hero names, subtitles, SW logo
+  sold_cream: "#F1EEE4"      # SOLD card fill only
+  stage_ink: "#0E1420"       # brand pages and covers, not overlays
+  ink_muted: "#9AA6BC"       # brand pages only, never on footage
+  set_blue: "#4676F2"        # wall light; never a graphic colour
+  sofa_gold: "#D9A12E"       # sofa; reference only
+  rules: ["colour follows the seat, not the person", "green and red never share a moment", "no strokes and no background boxes behind text"]
+  source: kit
+
+graphics:   # kit sections Type, Layout, Graphic components; baselines are y from the top
+  shadow_overlay: {value: "0 3px 20px rgba(0,0,0,0.55)", on: every overlay text, source: kit}
+  shadow_card: {value: "0 8px 22px rgba(0,0,0,0.5)", on: hero card and SOLD card, source: kit}
+  sw_logo: {file: assets/Logos/sw-logo-white.png, x: 58, y: 98, width: 124, colour: white, opacity: "100%", note: "top-left of every frame; no shadow, outline, box or animation; top track", source: kit}
+  title: {text: "BIDDING WAR", font: Montserrat Black 900 faux italic, size_px: 104, tracking_em: -0.019, colours: "BIDDING white, WAR war-red", baseline_y: 291, align: centre, on: whole episode, source: kit}
+  edition: {font: Montserrat Bold 700, size_px: 22, tracking_em: 0.42, colour: white, case: all caps, baseline_y: 341, source: kit}
+  budget: {text: "NAME: ₹N", font: Montserrat ExtraBold 800, size_px: 38, tracking_em: 0.02, baseline_y: 416, left_x: 79, right_x: 1015, colour: player colour, source: kit}
+  spend: {text: "–₹N (en dash)", style: same as budget, colour: war-red, gap_px: 32, hold_s: 1.6, source: kit}
+  team_list: {font: Montserrat Bold 700, size_px: 27, tracking_em: 0.02, line_height: 1.3, first_baseline_y: 467, numbering: "1. to 5.", case: title, on: wide shots only, source: kit}
+  hero_card: {crop: "4:5, face at about 40% of card width", border: "7px white", radius: 22, shadow: shadow_card, on: "from the spoken name until the first bid", position: "centred, above the bid zone", source: kit}
+  live_bid: {text: "₹N", font: Montserrat Black 900, size_px: 130, colour: bid-green, baseline_y: 1427, align: centre, source: kit}
+  hero_name: {font: Montserrat ExtraBold 800, size_px: 64, tracking_em: 0.06, colour: white, case: caps, baseline_y: 1565, on: "from the spoken name until SOLD", source: kit}
+  sold_stamp: {card: "cream #F1EEE4, 3px war-red border, 6px corners, rotated -3 degrees", text: {font: Montserrat Black 900, size_px: 108, tracking_em: 0.04, colour: war-red}, note: "card only, no buyer or price on it; not used on free picks", source: kit}
+  free_pick: {text: "FREE PICK → NAME", font: Montserrat ExtraBold 800, size_px: 40, tracking_em: 0.18, colour: bid-green, source: kit}
+  tiebreaker: {text: TIEBREAKER, font: Montserrat Black faux italic, size_px: 92, colour: war-red, under_line: {text: "₹2 vs ₹2 · ONE SPOT LEFT", font: Montserrat ExtraBold, size_px: 48, tracking_em: 0.06, colour: white}, source: kit}
+  team_label: {text: "NAME'S TEAM", font: Montserrat ExtraBold 800, size_px: 40, tracking_em: 0.12, colour: player colour, source: kit}
+  end_card: {text: "WHO WON?", font: Montserrat Black 900 faux italic, size_px: 120, colours: "WHO white, WON? war-red", under_line: {text: COMMENT BELOW, font: Montserrat ExtraBold, size_px: 48, tracking_em: 0.14, colour: white}, hold_s: [2, 3], source: kit}
+  subtitles: {font: Poppins Bold 700, size_px: 52, line_height: 1.2, colour: white, baseline_y: 1822, align: centre, lines: 1, source: kit}
+  timing: {min_graphic_s: 0.2, snap_window_s: 0.2, swoosh_lead_s: 0.16, source: kit}
+
+structure:   # source: kit, "The format in one line" and "Graphics timeline (per lot)"; the kit gives no beat times
+  - {beat: cold open, note: "a hook line from later, or the rules line split across 4 crops in 5 s"}
+  - {beat: lot named, note: "hero card and name come in on the host's spoken name, not the lead-in"}
+  - {beat: bidding, note: "card leaves at the first bid; live bid steps up with each bid, one bid per shot, 0.4-0.9 s"}
+  - {beat: sold, note: "cream card stamps over the bid; name leaves; spend flashes beside the buyer's budget for 1.6 s"}
+  - {beat: repeat, note: "until both teams are full; a free lot gets card, name and FREE PICK instead of SOLD"}
+  - {beat: team reveal, note: "group image of each team with NAME'S TEAM labels in player colours"}
+  - {beat: end card, note: "WHO WON? and COMMENT BELOW, last 2-3 s; may share the screen with the team reveal"}
+
+rules:
+  game: {players: 2, host: 1, purse_each: "₹20", bid_step: "one rupee at a time", team_size: 5, note: "each episode has an edition theme; ends by asking the audience who built the better team"}
+  money_format: "₹N, no space, no decimals; spend is –₹N with an en dash"
+  crops: {wide: 100, right_single: 250, left_single: 250, host_close: 300, host_medium: 250, note: "five fixed crops from one 4K wide camera; one keyframed push-in per episode, 100 to 300 over about 2 s, on the host"}
+  pace: "about 1 cut per second in the first minute, 1 per 1.7 s mid-episode, 1 per 3 s in the closing banter"
+  cut_out: "score recaps, 'who has how much left', admin and dead lots; keep events in the order they happened"
+  images: "hero photos come only from the editor; never pull or generate likenesses; use a silhouette if none is supplied"
+  benchmarks: {ep_02: {length: "2:50", shots: 108}, ep_05: {length: "2:32", shots: 93}}
+  source: kit
+
+audio:   # kit section Sound and grade
+  bid_ding: {track: A3, file: "bid_1 ... bid_7", level_db: -10, note: "desk bell, +2 semitones per rupee; restarts on each new lot"}
+  sold_sting: {track: A4, file: sold_C_gameshow.wav, level_db: -15, note: "every SOLD card, not on free picks"}
+  hero_swoosh: {track: A5, file: title_swoosh.wav, level_db: -15, lead_s: [0.12, 0.28]}
+  gags: {track: "A6+, one track per gag", level_db: [-12, -10], source_library: "editor's Viral SFX library"}
+  dialogue: {peak_dbfs: [-12, -6], limiter: "Hard Limiter at about -6 dB, True Peak on", loudness: "about -14 LUFS integrated"}
+  tried_and_cut: [gavel, crowd, ka-ching, tension tick, risers, drum-roll intros, fanfares]
+  source: kit
+
+voice: {scoreboard: "ALL CAPS, short, no full sentences", team_lists: title case, subtitles: "Roman Hinglish as spoken, sentence case, 2-5 words a chunk; fix only spelling of names and English words", source: kit}
+
+differences_from_kit:    # seen in Dgpv-8jz1PW, 18 sampled frames
+  - "A lightning-bolt wipe transition is used on air. The kit does not document it. Otherwise frames match the kit."
+
+not_established:
+  - "caption_formula: the kit has no Instagram caption or cover section."
+  - "Target episode length and export codec. Only two benchmark lengths are given (2:50, 2:32)."
+  - "Audio was not checked against the reel: no audio was heard."
+  - "Tiebreaker rule: the kit specifies the graphic only, not how a tie is played."
+  - "Ding ladder stops at bid_7; the kit does not say what plays above ₹7."
+  - "Team lists: 'wide (scale 100) shots' in one place, 'scale <=110' in another."
+  - "Track V2: one section reserves it for an adjustment layer; the ep 05 track stack puts the title there."
+  - "Hero card style: background kept (ep 05) or cut-out with white outline (ep 02); no default stated."
+  - "Grade: two Lumetri versions (ep 02 and a softer ep 05); no default stated. Crop positions shift with seating."
+  - "Subtitles sit lower than the usual safe zone by the editor's choice; the kit says to check platform UI before posting."
+  - "Title block positions are 110 px lower than ep 02-05 ('from ep 06 on'); the kit was built from ep 02-05."
+  - "Hero card position and size on the 1080 frame are not given as numbers. Reference frames file for this folder."
+real_assets: {where: "kit Drive folder, ../../assets/drive/manifest.tsv", state: "16 Premiere .mogrt templates, SOLD card PNG, 13 SFX; not yet downloaded", fonts: "Montserrat (title = Black, faux italic) and Poppins Regular 38px on 2160x3840, per Fonts used.txt", sfx_mix: "bid_1..7 at -10 dB on A3; sold sting -15 dB on A4; title swoosh -15 dB on A5; crickets gag -10 dB", missing: "no logo folder"}
+assets_local:   # downloaded 15 Dec 2026
+  root: ../../assets/drive/files/biddingwar/Assects
+  sold_card: {file: "04 Graphics/Cards/card_min (SOLD card).png", size: [2160, 3840], box: [578, 2816, 1583, 3194], source: measured}
+  mogrts: {folder: "04 Graphics/Text templates (one per element)", count: 15, plus: "04 Graphics/BW Subtitle Bar.mogrt", note: "Premiere templates; each is a zip with project.prgraphic, definition.json and a thumbnail. Not opened in Premiere yet."}
+  sfx: {folder: "02 SFX", count: 13, mix_note: "02 SFX/SFX use.txt"}
+
+overlay_templates: {files: [board, moment], output: "transparent PNG, 1080x1920, one per slide", example: render/examples/bidding-war-test.json, added: 2026-12-16}
+
+edit_recipe: {file: render/edits/bidding-war.json, run: "python3 render/edit.py render/edits/bidding-war.json", test_cut: "13 shots, average 1.00 s; placeholder footage and wording, 16 Dec 2026"}
+
+real_footage_cut:   # added 2026-12-22, first cut from a real shoot (chakna episode)
+  recipe: {builder: render/build_bw_chakna.py, file: render/edits/bw-chakna-test.json, out: out/reels/bw-chakna-test.mp4, length_s: 94.64, shots: 54}
+  steps:
+    - "Sync: cross-correlate the camera sound of the log clip with the clean recording (100 Hz envelopes). This shoot: log clip time = sound time + 71.867 s, no drift. measured"
+    - "Grade: render/grade_segments.sh cuts the used sections, applies assets/luts/bw_slog3.cube (S-Log3 to Rec.709, made by render/make_lut.py) and lays the clean sound under them. The LUT is my own, not the team's. assumed"
+    - "Transcript: faster-whisper large-v3 run on this machine; word times place cuts, subtitles, bids and the SOLD stamp."
+    - "Who bid: read off mouths in the graded picture. Where it is not clear the bid stays on the host or the wide (kit rule)."
+    - "render/edit.py scales zoomed crops straight from the 4K source, so 250-300% crops stay sharp."
+  crops_this_seating: {wide: 100, host_close: "300 at (0.46, 0.40)", host_medium_for_card: "220 at (0.46, 0.475)", left_single: "250 at (0.30, 0.56)", right_single: "250 at (0.68, 0.56)"}
+  open: [right-hand player's name, kaju bidders and buyer, final budgets at the reveal, edition wording, team's own grade]

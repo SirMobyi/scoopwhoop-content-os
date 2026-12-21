@@ -1,0 +1,22 @@
+# Working data and anything that is not ours to hand out stays off GitHub.
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+out/
+trash/
+ideas/*.yaml
+items/*/
+stage2-*.jpg
+# brand and third-party files: fonts, logos, kit graphics and sounds, footage, reference screenshots, placeholder photos
+assets/*
+!assets/luts/
+!assets/README.md
+formats/*/references/
+formats/*/assets/
+render/examples/photos/
+# generated dashboard and its brand files
+tracker/index.html
+tracker/previews/
+tracker/fonts/
+tracker/sw-logo.svg

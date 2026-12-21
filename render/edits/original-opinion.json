@@ -1,0 +1,130 @@
+{
+ "note": "TEST EDIT with placeholder footage and wording. Not for publishing.",
+ "format": "original-series",
+ "shots": [
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 62.6,
+   "dur": 2.2,
+   "zoom": 1.45,
+   "focus": [
+    0.5,
+    0.41
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 64.8,
+   "dur": 1.6,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ],
+   "bw": true
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 70,
+   "dur": 3,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 73,
+   "dur": 2.2,
+   "zoom": 1.45,
+   "focus": [
+    0.5,
+    0.41
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 75.2,
+   "dur": 1.8,
+   "zoom": 1.9,
+   "focus": [
+    0.5,
+    0.43
+   ],
+   "bw": true
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 78,
+   "dur": 2.8,
+   "zoom": 1,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "in": 82,
+   "dur": 2.2,
+   "zoom": 1.45,
+   "focus": [
+    0.5,
+    0.41
+   ]
+  },
+  {
+   "src": "black",
+   "dur": 1.2
+  }
+ ],
+ "graphics": [
+  {
+   "template": "opinion-frame",
+   "at": 0,
+   "end": 2.2,
+   "subtitle": "Placeholder hook line"
+  },
+  {
+   "template": "opinion-frame",
+   "at": 2.2,
+   "end": 3.8
+  },
+  {
+   "template": "opinion-frame",
+   "at": 3.8,
+   "end": 6.2,
+   "question": "Placeholder question runs\nover three lines, the way\nthe live cards do?"
+  },
+  {
+   "template": "opinion-frame",
+   "at": 6.2,
+   "end": 9,
+   "subtitle": "and the answer starts here"
+  },
+  {
+   "template": "opinion-frame",
+   "at": 9,
+   "end": 10.8
+  },
+  {
+   "template": "opinion-frame",
+   "at": 10.8,
+   "end": 13.2,
+   "subtitle": "then the punchline."
+  },
+  {
+   "template": "opinion-frame",
+   "at": 13.2,
+   "end": 15.8
+  },
+  {
+   "template": "opinion-frame",
+   "at": 15.8,
+   "end": 17,
+   "look": "end"
+  }
+ ],
+ "dialogue_db": 33
+}

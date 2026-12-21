@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1080x1920"><link rel="stylesheet" href="{{base}}/render/base.css">
+<style>
+/* Top block of a news-label reel: logo, yellow label, white explainer, credit. The clip below is added in the edit. */
+html,body,.slide{height:1920px}
+.slide{background:#000;font-family:var(--label-text)}
+.logo{left:60px;top:{{logo_top}}px;width:99px}
+.col{position:absolute;left:73px;top:{{top}}px;display:flex;flex-direction:column;align-items:flex-start}
+.label{background:var(--yellow);color:#0b0b0b;font-family:var(--label);font-weight:700;letter-spacing:.012em;font-size:{{label_size}}px;line-height:.97;padding:9px {{label_pad}}px 9px 9px;text-transform:uppercase;white-space:nowrap}
+.text{margin:32px 0 0 6px;width:960px;font-weight:400;font-size:46px;line-height:48px;letter-spacing:.022em}
+.credit{margin:24px 0 0 11px;font-size:32px;line-height:32px;letter-spacing:.022em;color:#e8e8e8}
+.credit:empty{display:none}
+html:has(.over),body:has(.over),html:has(.strip),body:has(.strip){background:transparent}.slide.over{background:linear-gradient(rgba(0,0,0,.74),rgba(0,0,0,.66) 34%,rgba(0,0,0,0) 62%)} /* DghVZqUI5HJ: dark at the top, clear over the lower half */
+.slide.strip{background:transparent} /* DgfH-6NPN8w: clip sits in a strip under the text, on black */
+</style>
+<div class="slide {{look}}"><img class="logo" src="{{base}}/assets/logos/SW_Logo_white.svg">
+<div class="col"><div class="label">{{label}}</div><div class="text">{{text}}</div><div class="credit">{{credit}}</div></div></div>

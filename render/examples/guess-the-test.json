@@ -1,0 +1,29 @@
+{
+ "format": "guess-the",
+ "note": "Placeholder wording to test layout only. Not a real episode.",
+ "slides": [
+  {
+   "template": "title",
+   "topic": "Movie"
+  },
+  {
+   "template": "clue",
+   "look": "tv",
+   "clue": "DHRNDHR",
+   "time_left": "00:30",
+   "state_left": "paused",
+   "time_right": "00:28",
+   "state_right": "live",
+   "subtitle": "Dhurandhar"
+  },
+  {
+   "template": "clue",
+   "look": "plain",
+   "clue": "KBRSNGH",
+   "time_left": "00:01",
+   "state_left": "danger_live",
+   "time_right": "00:06",
+   "state_right": "paused"
+  }
+ ]
+}

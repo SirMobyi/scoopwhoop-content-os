@@ -1,0 +1,48 @@
+id: meme-stacked
+name: Meme carousel (three layouts; folder name kept from the first draft)
+version: 1
+status: prototype
+confidence: medium
+last_verified: {date: 2026-12-15, against: [DgkUbb_mA7k, Dgc1-UdmPGh, DgfL68vmO9B, DgfsrlDn9Xy, Dghp0oYGFi3, DghahzzCO1-, DgfWW8ZmLzC, Dge1_RdiNwP, DgX_PKxn7Hj, DgZSJ26CB5t, DgcvJjeGFw_, DghG92kmHl9], method: "grid cover images measured in the browser; inner slides not opened"}
+sheet_rows: []      # not in the formats sheet
+canvas: {width: 1080, height: 1350, source: measured}
+share_of_feed: "memes of all layouts are roughly 45-50% of posts; this is the most common layout (estimate from covers)"
+
+logo: {file: assets/logos/SW_Logo_white.svg, box: {x: [51, 146], y: [46, 119]}, source: seen}
+
+layouts:
+  stacked:      # template templates/stacked.html
+    join_y: {range: [594, 678], source: measured, n: 5}
+    caption: {position: "centred on or just above the join", lines: [2, 3], band_height: 35, line_pitch: [49, 54], colour: white, source: measured}
+    punchline: {colour: yellow, position: "about 190-200px below the join", seen_on: [DgfL68vmO9B, DgfsrlDn9Xy], source: measured}
+    fields: {image_top: required, image_bottom: required, caption: required, punchline: optional, split: optional, cap_y: optional, punch_y: optional}
+  single:       # template templates/single.html
+    caption: {centre_y: [760, 1150], lines: [1, 4], band_height: [41, 57], line_pitch: [60, 75], colour: white, source: measured, n: 6}
+    punchline: {colour: yellow, position: "the line directly under the white caption, or a few words inside it", source: seen}
+    fields: {image: required, caption: required, punchline: optional, credit: optional, cap_y: optional}
+  tweet:        # template templates/tweet.html
+    background: {value: black, content_y: [59, 1277], source: measured, n: 4}
+    parts: {logo: top-left, avatar: "circle, about 100px", name: bold white, handle: grey, mark: "X.com top-right", text: "about 37px on a 53px pitch", image: "rounded corners, fills to the bottom", source: "seen, read off one screenshot at about +-6px"}
+    fields: {name: required, handle: required, text: required, avatar: required, image: optional}
+    seen_but_not_built: "quote-tweet cards with a nested tweet (DgcHin4GL-M, DgZhrZzCNaM)"
+type:
+  caption: {family: Geologica, weight: 700, source: assumed, see: ../../fonts.yaml, note: "Close on most posts. DgZSJ26CB5t ('It's drawn bro!') uses a plainer face, so more than one font is in use."}
+  outline: {value: "soft dark shadow on some posts, a harder black outline on others", source: seen}
+  tweet: {family: Inter, source: inferred, note: "stand-in for X's own typeface"}
+
+checks:
+  stacked: {logo_box: [51, 146, 46, 119]}
+  single: {logo_box: [51, 146, 46, 119]}
+  tweet: {logo_box: [51, 146, 46, 119]}
+
+automation_note: >
+  The layout is trivial and hand-placed. The value is in the joke and the choice of stills, and stills
+  come from films and shows ScoopWhoop does not own. The system lays out a meme a person has chosen:
+  the person supplies the images, the caption position, and for tweet cards the tweet itself.
+  The Writer may draft caption options, but should not originate a meme post on its own.
+
+not_established:
+  - "Caption font(s). At least two faces are in use."
+  - "Inner slides of meme carousels: only covers were measured."
+  - "Header-above-image layout (Dgh8jhtPcBq, DgdC75BmArG) and quote-tweet cards are seen but not built."
+  - "Whether memes are in scope at all. Open question for the project owner."

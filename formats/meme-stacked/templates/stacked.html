@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{{base}}/render/base.css">
+<style>
+/* Two stills, one above the other. Measured on 5 posts (15 Dec 2026): the join sits at y594-678 and the white caption
+   straddles or sits just above it; a yellow punchline, when used, sits about 190px below the join. All hand-placed. */
+.p{position:absolute;left:0;width:1080px;overflow:hidden}
+.p img{width:100%;height:100%;object-fit:cover;background:#5a5a5a}
+#a{top:0;height:{{split}}px}#b{top:{{split}}px;height:calc({{bottom}}px - {{split}}px);filter:brightness(.92)}
+.cap{position:absolute;left:{{side}}px;right:{{side}}px;transform:translateY(-50%);text-align:center;font-family:var(--meme);font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.9);-webkit-text-stroke:7px rgba(0,0,0,.85);paint-order:stroke fill}
+.cap.y{color:var(--yellow)}.cap:empty{display:none}.cap.italic{font-style:italic;font-weight:600}
+.cap{font-size:52px;line-height:55px}
+</style>
+<div class="slide"><div class="p" id="a"><img src="{{image_top}}"></div><div class="p" id="b"><img src="{{image_bottom}}"></div>
+<div class="cap {{caption_style}}" style="top:{{cap_y}}px;font-size:{{cap_size}}px">{{caption}}</div><div class="cap y" style="top:{{punch_y}}px">{{punchline}}</div>
+<img class="logo" src="{{base}}/assets/logos/SW_Logo_white.svg"></div>

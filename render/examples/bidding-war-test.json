@@ -1,0 +1,31 @@
+{
+ "format": "bidding-war",
+ "note": "Placeholder wording to test layout only. Not a real episode.",
+ "slides": [
+  {
+   "template": "board",
+   "edition": "Edition name",
+   "budget_left": "Name A: ₹20",
+   "budget_right": "Name B: ₹16",
+   "spend_right": "–₹4",
+   "bid": "₹4",
+   "hero_name": "Hero name",
+   "team_left": "1. Pick one\n2. Pick two",
+   "team_right": "1. Pick one",
+   "subtitle": "chaar rupaye"
+  },
+  {
+   "template": "moment",
+   "look": "sold"
+  },
+  {
+   "template": "moment",
+   "look": "tiebreaker",
+   "line": "₹2 vs ₹2 · ONE SPOT LEFT"
+  },
+  {
+   "template": "moment",
+   "look": "end"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1080x1920"><meta name="transparent"><link rel="stylesheet" href="{{base}}/render/overlay.css">
+<style>
+/* Leave the Room frame at 1080x1920 (kit numbers halved; export at 2x for the 4K timeline). Logo position and opacity are the kit's; its width (130) is ASSUMED. Sign, bar and VS are the real kit files. */
+.ov{font-family:'Archivo';font-weight:900}
+.full{position:absolute;inset:0;width:1080px;height:1920px}
+.card{position:absolute;top:371px;transform:translate(-50%,-50%) scale(.45);width:840px;height:650px;background:#0E1833;border:6px solid #fff;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-transform:uppercase;font-size:84px;line-height:1.08;padding:40px}
+.card .hl{color:#FFD23F}.card:has(.q:empty){display:none}.by{color:#0FA958;font-size:44px;margin-top:34px}.by:empty{display:none}
+.q:not(:empty):before{content:"“";display:block;font-size:150px;line-height:.75;height:74px;color:#FFD23F}
+.l{left:324px}.r{left:756px}.mid .l{left:540px}.mid .r,.mid .vs{display:none}
+.sub{top:1270px;transform:translateY(-50%);font-family:'Poppins';font-weight:400;font-size:38px;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+/* the bar only runs while there is a caption; look:intro leaves just the logo, under the 1 s title card */
+.ov:has(.sub:empty) .bar{display:none}.ov.intro>*:not(:first-child){display:none}.exit .sign{display:none} /* exit: the wiggling sign video takes over */
+</style>
+<div class="ov {{look}}"><img style="position:absolute;left:120px;top:120px;width:130px;transform:translate(-50%,-50%);opacity:.8" src="{{base}}/assets/logos/SW_Logo_white.svg"><img class="full sign" src="{{base}}/formats/leave-the-room/assets/kit/sign.png"><div class="card l"><div class="q">{{baseline}}</div><div class="by">{{baseline_by}}</div></div><div class="card r"><div class="q">{{item}}</div><div class="by">{{item_by}}</div></div><img class="full vs" src="{{base}}/formats/leave-the-room/assets/kit/vs.png"><img class="full bar" src="{{base}}/formats/leave-the-room/assets/kit/bar.png"><div class="at sub">{{subtitle}}</div></div>

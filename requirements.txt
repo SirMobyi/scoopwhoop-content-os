@@ -1,0 +1,5 @@
+pyyaml
+pillow
+numpy
+scipy
+faster-whisper

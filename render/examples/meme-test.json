@@ -1,0 +1,39 @@
+{
+ "format": "meme-stacked",
+ "note": "text copied from live posts to test layout only",
+ "slides": [
+  {
+   "template": "stacked",
+   "caption": "God, one of\nwhatever this kind of\nlove is called 🥺❤️",
+   "split": "678",
+   "cap_y": "661"
+  },
+  {
+   "template": "stacked",
+   "caption": "“It’s been like 5 years, she must\nhave forgotten about him.”",
+   "punchline": "Meanwhile her:",
+   "split": "667",
+   "cap_y": "674",
+   "punch_y": "874",
+   "caption_style": "italic",
+   "cap_size": "48"
+  },
+  {
+   "template": "single",
+   "caption": "Me and my phoolon wala\nkambal and not a single soul\ntalking about a sweater",
+   "cap_y": "798"
+  },
+  {
+   "template": "single",
+   "caption": "Artists missing from my",
+   "punchline": "Spotify Wrapped",
+   "cap_y": "1090"
+  },
+  {
+   "template": "tweet",
+   "name": "R⁷",
+   "handle": "@whimsypisces_",
+   "text": "karan johar make dostana 2 with with them I’m\nso serious rn"
+  }
+ ]
+}

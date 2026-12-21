@@ -1,0 +1,44 @@
+# Every font in use: BRAND (brand book, measured), KNOWN (named in a kit) or ASSUMED (closest Google font, 16 Dec 2026).
+# ASSUMED = compared with real post type by qa/font_match.py: each word's shape overlap (1.0 = identical) and width at equal height (1.0 = identical).
+# Scores come from 800px screenshots, so even a correct font would not reach 1.0. To replace one: change the variable in render/base.css, re-render, re-measure.
+# BRAND = the brand book's own fonts (SW Brand Book, received 22 Dec 2026; files in assets/fonts). Each was scored against live posts with
+# qa/font_match.py --brand, same method as below (shape 1.0 = identical, width 1.0 = identical; 800px screenshots cap the score below 1).
+brand:
+  - {format: S1 BAU + S2 byline, role: headline, font: Cook Conthic, shape: 0.88-0.89, width: 1.00, was: "Bebas Neue 0.72-0.80", css: --display, note: "letter-spacing still per post: 0 on Dg9loU5GJFr, -0.035em on the byline covers"}
+  - {format: S1 BAU + N2 + N3, role: body text, font: Just Sans Regular/Medium, shape: 0.79, width: 1.04, was: "Instrument Sans 0.75-0.85", css: --body, note: "book names it; score is level with the old stand-in, width 4% wide"}
+  - {format: S1 BAU, role: subline, font: Just Sans Medium, shape: 0.89, width: 1.01, css: --body}
+  - {format: S2 byline, role: bold kicker, font: Just Sans Bold, shape: 0.91, width: 1.03, was: "Figtree 0.87", css: --kicker}
+  - {format: N1 memes + N6 Core, role: caption and title, font: Just Sans Bold, shape: 0.92, width: 0.99, was: "Geologica 0.87", css: --meme}
+  - {format: N5 news label, role: yellow label, font: Just Sans Bold, shape: 0.91, width: 0.98, was: "Schibsted Grotesk 0.84", css: --label}
+  - {format: S4 Faceoff, role: subline and name pills, font: Just Sans Bold, shape: 0.88, width: 0.99, was: "Rubik 0.85", css: --fo-sub}
+  - {format: S4 Faceoff, role: stat title, font: Just Sans Bold, shape: 0.85, width: 0.92, was: "Montserrat 0.76-0.84", css: --fo-stat, note: "8% narrow: the live title may be a wider cut"}
+  - {format: N2 Paneer, role: inner heading and cover blurb, font: Just Sans Bold / Medium, shape: 0.75 (blurb), width: 1.02, css: "--heading, --blurb"}
+  - {format: N3 listicle, role: blue bar, font: Just Sans Regular, shape: 0.73, width: 1.01, css: --kicker}
+brand_fonts_that_did_not_match:   # kept on the old stand-in; the live posts use something else here
+  - {format: N5 news label, role: explainer, tried: Just Sans Regular, shape: 0.56, width: 1.15, kept: Instrument Sans}
+  - {format: N3 listicle, role: serif headline, tried: both, shape: 0.49-0.51, kept: Instrument Serif}
+  - {format: N2 Paneer, role: cover title, tried: Cook Conthic, shape: 0.53-0.54, width: 0.98, note: "now set in Cook Conthic anyway, squeezed as before; score is unreliable because the letters touch. Check by eye"}
+brand_book_not_yet_applied: "The book's layout rules (blue impact box with yellow hard shadow, corner brackets, dotted lines, reel hook in Cook Conthic 230-240px, reel caption Just Sans Bold 50-60px, Venice Blue #0A4E9A) describe looks the measured live posts do not all use. Templates still follow the live posts. Colour: yellow moved from #E8DD00 to the book's #E9DC01."
+logos: {faceoff: "assets/logos/SW_Faceoff.png is the real mark (blue circle, yellow SW). Live Faceoff carousels show a white-and-black corner version, which was not in the folder, so the carousel keeps its stand-in", showbiz: "assets/logos/SW_Showbiz.png and SW_Showbiz_gradient.png received; Showbiz stays benched"}
+assumed:
+  - {format: N2 Paneer, role: cover title, font: "Bebas Neue 400 squeezed to 88%", confidence: medium, css: --display, note: "matched by eye against the live cover; the overlap score is unreliable here because the letters touch"}
+  - {format: N3 listicle, role: serif headline and names, font: Instrument Serif 400, shape: 0.65, width: 1.05, confidence: low, css: --serif, note: "the live serif is heavier; a thin stroke is added to the names"}
+  - {format: N5 news label, role: explainer and credit, font: Instrument Sans 400 spaced +0.022em, confidence: medium, css: --label-text, note: "chosen by eye: the top scorer, SUSE, has a serifed I that the live text does not"}
+  - {format: V2 Guess the ___, role: pixel title, font: Silkscreen 700, confidence: low, note: "the kit's own web fallback for Minecrafter, whose licence is unresolved; visibly thinner than the live title"}
+  - {format: V2 Guess the ___, role: clue text, font: Poppins 700, confidence: low, note: "not matched; the reference frames are too small"}
+  - {format: N7 What's happening, role: title, font: Libre Franklin 900, confidence: medium, note: "by eye, side by side with the live cover"}
+  - {format: N7 What's happening, role: brush tag, font: Playpen Sans 600, confidence: medium, note: by eye}
+  - {format: N4 Public Announcements, role: title, font: Rammetto One 400, confidence: medium, note: "by eye, best of nine tried"}
+  - {format: N7 Drunk Opinion episode, role: captions, font: Open Sans 700, confidence: medium, note: by eye}
+  - {format: N7 Drunk Opinion episode, role: question card, font: Anton 400, confidence: medium, note: by eye}
+  - {format: N7 Drunk Opinion alternate cover, role: title, font: "Libre Franklin 800 italic", confidence: low, note: by eye}
+  - {format: N7 Casual Jams, role: "title, song, film, card", font: "Kaushan Script, Poiret One, Josefin Sans 700, League Spartan 700", confidence: low, note: "by eye from third-size frames"}
+  - {format: N4 Public Announcements episode, role: captions and countdown, font: Montserrat 900, confidence: medium, note: by eye}
+  - {format: V2 Guess the ___, role: WINNER letters, font: Montserrat 900, confidence: low, note: "the kit describes colour and build, not the font"}
+known_from_kits:
+  - {format: S4 Faceoff, fonts: [Lilita One (title, VS, numbers), Just Sans Bold (subline, name pills), Just Sans ExBold (stat title)], source: "the team's Canva file 'Faceoff 1', read 22 Dec 2026", note: "Just Sans ExBold was not in the folder, so the stat title renders in Bold. Send JUST Sans ExBold.otf to close this"}
+  - {format: V1 Guess Who, fonts: [Orbitronio (wordmark is an image), Poppins]}
+  - {format: V3 Bidding War, fonts: [Montserrat, Poppins]}
+  - {format: V4 Leave the Room, fonts: [Archivo, Poppins]}
+untouched: {format: S3 Showbiz, note: "left alone on request; still Lexend and the older colours"}
+canva_bau_templates: "The team's Canva file 'SW Templates' (5 pages, read 22 Dec 2026) sets BAU in Bebas Neue Bold and Open Sans. Live posts measure closer to the brand book fonts (headline: Cook Conthic 0.89 vs Bebas Neue 0.72; body lines: Just Sans 0.79-0.91 vs Open Sans 0.59-0.71), so templates use the brand book fonts. Its layout values are in formats/bau-carousel/spec.yaml under canva_file."

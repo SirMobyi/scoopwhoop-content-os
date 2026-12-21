@@ -1,0 +1,30 @@
+{
+ "note": "TEST EDIT with placeholder footage and wording. Not for publishing.",
+ "format": "news-label",
+ "shots": [
+  {
+   "src": "assets/placeholders/video/cabin.webm",
+   "in": 56.5,
+   "dur": 9,
+   "box": [
+    0,
+    739,
+    1080,
+    588
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "template": "label",
+   "label": "Two-line label\ngoes right here",
+   "label_pad": "30",
+   "text": "Placeholder explainer that runs four lines\nlong, so the spacing over a moving clip\ncan be checked against the two live posts\nwe measured.",
+   "credit": "credits: IG |@placeholder",
+   "look": "strip",
+   "at": 0,
+   "end": 9
+  }
+ ],
+ "dialogue_db": -6
+}

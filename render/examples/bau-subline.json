@@ -1,0 +1,28 @@
+{
+ "format": "bau-carousel",
+ "slides": [
+  {
+   "template": "cover",
+   "headline": "The Grinch who stole the fun\nof watching Test cricket.",
+   "subline": "GG is giving me BT now",
+   "byline": "Mith Panchal",
+   "chip": "small",
+   "side": "0",
+   "headline_size": "123",
+   "headline_tracking": "-0.035"
+  },
+  {
+   "template": "cover",
+   "kicker": "Karan Johar Is Leaving",
+   "kicker_style": "big",
+   "headline": "Before the Koffee gets cold",
+   "subline": "And We Can See Why",
+   "byline": "Maedhika",
+   "chip": "small",
+   "side": "20",
+   "headline_size": "123",
+   "headline_tracking": "-0.035",
+   "subline_style": "big"
+  }
+ ]
+}

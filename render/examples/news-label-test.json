@@ -1,0 +1,22 @@
+{
+ "format": "news-label",
+ "slides": [
+  {
+   "template": "label",
+   "label": "Ek toh chori, upar se\nseena zori",
+   "text": "Six Indian tourists in Vietnam, allegedly\nthreatened to assault an electric-shuttle\ndriver after he refused their lower fare\nover a ₹70 dispute.",
+   "credit": "credits: IG/ @indian.in.vietnam",
+   "label_pad": "92"
+  },
+  {
+   "template": "label",
+   "label": "Desperate times call for\ndesperate measures",
+   "label_size": "63.5",
+   "top": "277",
+   "logo_top": "56",
+   "text": "On a PIA flight from Toronto to Lahore, a\nbusiness class passenger was found\nsleeping on the floor because the seat\nrecliner failed to work.",
+   "credit": "credits: IG |@aui_mortgage_agent",
+   "label_pad": "8"
+  }
+ ]
+}

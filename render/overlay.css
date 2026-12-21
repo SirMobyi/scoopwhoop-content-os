@@ -1,0 +1,7 @@
+/* Transparent 1080x1920 graphics for reels. Drop the PNG on its own track above the footage. */
+@import url('base.css');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900&family=Poppins:wght@400;600;700;800&family=Archivo:ital,wdth,wght@0,100..125,900;1,100..125,900&display=block');
+html,body{background:transparent!important;width:1080px;height:1920px}
+.ov{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff}
+.ov>div:empty{display:none!important}
+.at{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1}

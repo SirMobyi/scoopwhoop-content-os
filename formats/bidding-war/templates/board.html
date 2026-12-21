@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1080x1920"><meta name="transparent"><link rel="stylesheet" href="{{base}}/render/overlay.css">
+<style>
+/* hero_box = inset(top right bottom left): crop so the face fills about 40% of the card width (kit). */
+/* Bidding War scoreboard. Every size, colour and baseline is from the kit (formats/bidding-war/spec.yaml); fonts are the kit's own. Leave a field empty to hide it. */
+.ov{font-family:'Montserrat';text-shadow:0 3px 20px rgba(0,0,0,.55)}
+.b{position:absolute;white-space:nowrap;line-height:1;margin-top:-.8585em} /* Montserrat's baseline sits .8585em below the top of a line-height:1 box, so `top` below is the kit's baseline */
+.c{left:0;right:0;text-align:center}.red{color:#FF4040}.g{color:#3BE36B}.L{color:#F7CB2D}.R{color:#F6B8E4}
+.ti{top:291px;font-weight:900;font-size:104px;letter-spacing:-.019em}.ti span{display:inline-block;transform:skewX(-12deg)}
+.ed{top:341px;font-weight:700;font-size:22px;letter-spacing:.42em;text-transform:uppercase}
+.bu{top:416px;font-weight:800;font-size:38px;letter-spacing:.02em;text-transform:uppercase}.bu i{font-style:normal;color:#FF4040;margin:0 32px}.bu i:empty{display:none}
+.tl{position:absolute;top:440px;font-weight:700;font-size:27px;line-height:1.3;letter-spacing:.02em}
+.lb{top:1427px;font-weight:900;font-size:130px}.hn{top:1565px;font-weight:800;font-size:64px;letter-spacing:.06em;text-transform:uppercase}
+.fp{top:1427px;font-weight:800;font-size:40px;letter-spacing:.18em;text-transform:uppercase}
+.hero{position:absolute;left:340px;top:720px;width:400px;height:500px;object-fit:cover;border:7px solid #fff;border-radius:22px;box-shadow:0 8px 22px rgba(0,0,0,.5)}.hero[src=""]{display:none}
+.sub{top:1822px;font-family:'Poppins';font-weight:700;font-size:52px;margin-top:-.85em}
+</style>
+<div class="ov"><img style="position:absolute;left:58px;top:98px;width:124px" src="{{base}}/assets/logos/SW_Logo_white.svg"><div class="b c ti"><span>BIDDING <span class="red" style="transform:none">WAR</span></span></div><div class="b c ed">{{edition}}</div>
+<div class="b bu L" style="left:79px">{{budget_left}}<i>{{spend_left}}</i></div><div class="b bu R" style="right:65px"><i>{{spend_right}}</i>{{budget_right}}</div>
+<div class="tl L" style="left:79px">{{team_left}}</div><div class="tl R" style="right:65px;text-align:right">{{team_right}}</div>
+<img class="hero" src="{{hero}}" style="object-view-box:{{hero_box}}"><div class="b c lb g">{{bid}}</div><div class="b c fp g">{{free_pick}}</div><div class="b c hn">{{hero_name}}</div><div class="b c sub">{{subtitle}}</div></div>

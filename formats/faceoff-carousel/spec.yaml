@@ -1,0 +1,56 @@
+id: faceoff-carousel
+name: SW Faceoff stat carousel
+version: 1
+status: prototype
+type: static
+account: "@sw.faceoff"
+last_verified: {date: 2026-12-15, against: [Df4sF-zD35t], method: "all 10 slides opened; slides 1, 2 and 8 measured at 1080x1350 in the browser; the rest read from thumbnails"}
+sources: {references: [references/Df4sF-zD35t_s1-s2.jpg, references/Df4sF-zD35t_s3-s10.jpg]}
+canvas: {width: 1080, height: 1350, source: measured}
+frequency: "one post in the account's 32 (9 Nov 2026)"
+
+structure:      # seen on Df4sF-zD35t
+  - {slide: 1, template: cover, content: "A VS B title, one-line promise, a name pill on each subject"}
+  - {slides: "2-9", template: stat, content: "one stat per slide: a two-line title, one value pill per subject"}
+  - {slide: 10, template: closer, content: "three short blue chips, then a black 'Who's your pick?' pill"}
+colours:
+  background: {value: "#E4D614", note: "textured yellow, darker toward the top edge; sampled [228,214,20] and [219,206,13]", source: measured}
+  blue: {value: "#067CFA", source: measured}
+  pill: {value: "#E9DC02", source: measured}
+  ink: {value: near-black, source: seen}
+layout:
+  lockup: {what: "SW FACEOFF, tilted, top-left", x: [33, 163], y: [38, 141], source: "seen, from thumbnail", asset: MISSING}
+  cover_title: {y: [255, 334], x: [116, 966], colour: blue, case: upper, source: measured}
+  cover_subline: {y: [377, 428], x: [78, 1000], colour: ink, weight: bold, source: measured}
+  stat_title: {line1_y: [240, 304], line2_y: [328, 394], note: "one line is blue and one is ink; which one varies by slide", case: upper, source: measured}
+  subjects: {what: "two cut-out photos with a white outline, back to back, same pair on every slide", y_from: 480, source: seen}
+  vs: {centre: [540, 785], source: "seen, from thumbnail"}
+  name_pills: {left: {x: [33, 280], y: [982, 1058]}, right: {x: [782, 1058], y: [885, 961]}, source: "seen, from thumbnail"}
+  value_pills: {left: {x: [27, 293], y: [963, 1091]}, right: {x: [809, 1075], y: [858, 983]}, source: "seen, from thumbnail"}
+  source_box: {what: "small cream box with the source, bottom centre", seen_on: "net worth slide only", source: seen}
+type:
+  cover_title: {family: Lilita One, weight: 400, source: assumed, see: ../../fonts.yaml}
+  stat_title: {family: Montserrat, weight: 800, source: assumed, see: ../../fonts.yaml}
+  values: {family: Lilita One, weight: 400, source: assumed, see: ../../fonts.yaml}
+copy: {stat_titles_seen: [International Matches, International Runs, International Centuries, ODI Batting Average, ICC White-Ball Trophies As Captain, IPL Titles Won, IPL Runs, Estimated Net Worth], closer_seen: ["TWO CAREERS.", "TWO LEGACIES.", "PLENTY TO DEBATE.", "Who's your pick?"]}
+fields:
+  cover: {title: required, subline: required, name_left: required, name_right: required, image_left: required, image_right: required, title_size: optional}
+  stat: {title: "required; *asterisks* mark the blue line", value_left: required, value_right: required, source: "required for any figure that is an estimate", top: optional, title_size: optional}
+  closer: {chip1: required, chip2: required, chip3: required, question: required}
+editorial_rule: "Every value is a statistic about a real person. Each needs a claim with a source and a date in the idea file, as for any other post."
+checks: {cover: {logo_box: null}, stat: {logo_box: null}, closer: {logo_box: null}}
+not_established:
+  - "The SW FACEOFF lockup file. The template draws a text stand-in, which fails the placeholder gate."
+  - "Fonts. All three are stand-ins."
+  - "The paper texture on the background."
+  - "How the cut-outs are made and outlined. A person supplies them."
+  - "Only one post of this format exists, so nothing here is confirmed as a rule."
+
+# From the team's Canva file "Faceoff 1" (12 pages; pages 1-3 read 22 Dec 2026). Values at 1080 x 1350. Tag: canva.
+canva_file:
+  background: "#E9DC01, paper overlay PNG at x-25 y-23 1105x1474, top shade PNG at x-94 y-259 1202x519"
+  logo: {x: 0, y: 35, w: 179, h: 119, file: assets/canva-faceoff/logo_150.png, note: "only a 150px copy could be read without signing in; ask for the full-size file"}
+  blue: "#057CFC"
+  cover: {title: "Lilita One 116px, line box top 241", subline: "Just Sans Bold 55px, top 372", vs: "Lilita One 76px, top 749", pill_left: [27, 983, 257, 78], pill_right: [781, 883, 279, 78], pill_text: "Just Sans Bold 43px"}
+  stat: {title: "Just Sans ExBold 95px, 89px lines, top 228, first line blue", pill_left: [27, 960, 269, 136], pill_right: [811, 854, 269, 136], numbers: "Lilita One 80px", cutouts: "one 1080x1350 image at y353"}
+  not_read: "pages 4-12, including the closing slide"

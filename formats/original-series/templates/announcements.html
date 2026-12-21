@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1080x1920"><link rel="stylesheet" href="{{base}}/render/base.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rammetto+One&display=block">
+<style>
+/* "Public Announcements" reel cover. Read off one 264px-wide cover, positions about +-8px. Font ASSUMED, see fonts.yaml.
+   Needs: a crumpled-paper photo (image) and the host with the background removed (cutout). The white sticker edge is drawn here. */
+html,body,.slide{height:1920px}.slide{font-family:'Rammetto One',sans-serif}
+.disc{position:absolute;left:78px;top:82px;width:168px;height:168px;border-radius:50%;background:#4580DC}
+.disc img{position:absolute;left:44px;top:52px;width:80px}
+.t{position:absolute;white-space:nowrap;line-height:1;text-transform:uppercase;color:#fff;text-shadow:2px 2px 0 #58A6F2,4px 4px 0 #58A6F2,6px 5px 0 #58A6F2,8px 7px 0 #58A6F2}
+.a{left:318px;top:224px;font-size:104px}.b{left:128px;top:322px;font-size:77px;color:#F3EE4B}.c{left:134px;top:416px;font-size:52px}
+.host{position:absolute;left:50%;bottom:-4px;height:{{pos}}px;transform:translateX(-50%);filter:drop-shadow(9px 0 0 #fff) drop-shadow(-9px 0 0 #fff) drop-shadow(0 -9px 0 #fff) drop-shadow(0 4px 0 #fff)}
+</style>
+<div class="slide"><img class="bg" src="{{image}}"><div class="disc"><img src="{{base}}/assets/logos/SW_Logo_yellow.svg"></div>
+<div class="t a">{{line1}}</div><div class="t b">{{line2}}</div><div class="t c">{{part}}</div><img class="host" src="{{cutout}}"></div>

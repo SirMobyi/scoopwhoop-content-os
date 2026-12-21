@@ -1,0 +1,45 @@
+{
+ "format": "faceoff-carousel",
+ "note": "PLACEHOLDER PHOTOS (assets/placeholders/SOURCES.tsv). Layout test only, not for publishing.",
+ "slides": [
+  {
+   "template": "cover",
+   "title": "Name vs Name",
+   "title_size": "116",
+   "subline": "A full comparison of their careers.",
+   "name_left": "First Name",
+   "name_right": "Second Name",
+   "image_left": "../../assets/placeholders/prateek_waist.png",
+   "image_right": "../../assets/placeholders/karan_waist.png"
+  },
+  {
+   "template": "stat",
+   "title": "*Placeholder*\nStat",
+   "top": "228",
+   "value_left": "000",
+   "value_right": "000",
+   "image_left": "../../assets/placeholders/prateek_waist.png",
+   "image_right": "../../assets/placeholders/karan_waist.png",
+   "title_size": "95"
+  },
+  {
+   "template": "stat",
+   "title": "One-line stat",
+   "top": "228",
+   "value_left": "000",
+   "value_right": "000",
+   "title_size": "82",
+   "image_left": "../../assets/placeholders/prateek_waist.png",
+   "image_right": "../../assets/placeholders/karan_waist.png"
+  },
+  {
+   "template": "closer",
+   "chip1": "Two careers.",
+   "chip2": "Two legacies.",
+   "chip3": "Plenty to debate.",
+   "question": "Who’s your pick?",
+   "image_left": "../../assets/placeholders/prateek_waist.png",
+   "image_right": "../../assets/placeholders/karan_waist.png"
+  }
+ ]
+}

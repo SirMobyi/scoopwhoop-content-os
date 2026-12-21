@@ -1,0 +1,25 @@
+/* Shared by every static template. Canvas is 1080x1350 (4:5), verified from Instagram's served image size. */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lexend:wght@300;400;500;600;700&family=Inter:wght@400;500;700&family=Montserrat:wght@700;800&family=Instrument+Serif&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Figtree:wght@500;600;800&family=Schibsted+Grotesk:wght@700;800&family=Geologica:wght@600;700;800&family=Lilita+One&family=Rubik:wght@500;600;700&family=Geist:wght@700;800&family=Funnel+Sans:wght@400;500&family=Silkscreen:wght@400;700&family=Poppins:wght@400;600;700&display=block');
+/* The brand book's own fonts (SW Brand Book, received 22 Dec 2026). Files in assets/fonts. */
+@font-face{font-family:'JUST Sans';font-weight:100 250;src:url('../assets/fonts/JUSTSansExLight.otf')}
+@font-face{font-family:'JUST Sans';font-weight:251 350;src:url('../assets/fonts/JUSTSansLight.otf')}
+@font-face{font-family:'JUST Sans';font-weight:351 450;src:url('../assets/fonts/JUSTSansRegular.otf')}
+@font-face{font-family:'JUST Sans';font-weight:451 550;src:url('../assets/fonts/JUSTSansMedium.otf')}
+@font-face{font-family:'JUST Sans';font-weight:551 650;src:url('../assets/fonts/JUSTSansSemiBold.otf')}
+@font-face{font-family:'JUST Sans';font-weight:651 900;src:url('../assets/fonts/JUSTSansBold.otf')}
+@font-face{font-family:'CookConthic';src:url('../assets/fonts/CookConthic.otf')}
+:root{ --yellow:#E9DC01; --white:#FFFFFF; --navy:#08264A; --showbiz-blue:#2D4FB0; --grey:#BDBDBD;
+       --display:'CookConthic','Bebas Neue',sans-serif; --body:'JUST Sans','Instrument Sans',sans-serif; --showbiz:'Lexend',sans-serif;
+       /* Brand fonts where they measured as well or better against live posts; the rest are still ASSUMED, see fonts.yaml. */
+       --kicker:'JUST Sans',sans-serif; --label:'JUST Sans',sans-serif; --label-text:'Instrument Sans',sans-serif; --meme:'JUST Sans',sans-serif;
+       --fo-title:'Lilita One',sans-serif; --fo-sub:'JUST Sans',sans-serif; --fo-stat:'JUST Sans',sans-serif;
+       --heading:'JUST Sans',sans-serif; --blurb:'JUST Sans',sans-serif; --serif:'Instrument Serif',serif; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:var(--body);color:var(--white)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#5a5a5a}
+.grad{position:absolute;inset:0}
+.logo{position:absolute;left:49px;top:43px;width:104px;height:auto}
+.hl{color:var(--yellow)}
+/* Showbiz (its templates carry .lockup) keeps the older screen-sampled colours until that format is reopened. */
+.slide:has(.lockup){--yellow:#E6DC4D;--navy:#10284E}

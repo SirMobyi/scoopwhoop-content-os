@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="canvas" content="1920x1080"><meta name="transparent"><link rel="stylesheet" href="{{base}}/render/overlay.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poiret+One&family=Josefin+Sans:wght@700&family=League+Spartan:wght@700&display=block">
+<style>
+/* "SW Cafe presents Casual Jams", landscape. Measured on DgaZ4qRvdcD at a third of full size, so +-6px. The SW Cafe mark is REDRAWN, not the real file. Fonts ASSUMED.
+   look: opening (title), song (lower third), next (Releasing next week card), or empty for just the corner marks. */
+html,body,.ov{width:1920px;height:1080px}
+.disc{position:absolute;left:1691px;top:86px;width:140px;height:140px;border-radius:50%;background:#4878CC;display:flex}.disc img{width:69px;margin:auto}
+.cafe{position:absolute;left:135px;top:884px;width:124px;height:124px;border:3px solid #fff;border-radius:50%;box-sizing:border-box;opacity:.9}.cafe img{position:absolute;left:37px;top:16px;width:46px}.cafe b{position:absolute;left:0;right:0;top:54px;text-align:center;font:400 42px/1 'Kaushan Script'}
+.song{position:absolute;left:290px;top:898px;font:400 50px/1 'Poiret One';-webkit-text-stroke:2px #fff;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.9)}.film{position:absolute;left:290px;top:952px;font:700 36px/1 'Josefin Sans';letter-spacing:.2em;color:#F5C73B;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 5px rgba(0,0,0,.7)}
+.bar{position:absolute;left:0;top:880px;width:1000px;height:132px;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,0));display:none}.song-on .bar{display:block}
+.title{display:none;position:absolute;left:202px;top:800px;font:400 150px/1 'Kaushan Script';white-space:nowrap;opacity:.95;text-shadow:0 3px 22px rgba(0,0,0,.75)}.pre{display:none;position:absolute;left:446px;top:800px;font:700 32px/1 'Josefin Sans';letter-spacing:.06em}
+.opening .title,.opening .pre{display:block}.opening .cafe{left:274px;top:650px}.opening .pre{text-shadow:0 2px 10px rgba(0,0,0,.9)}.opening .disc{display:none}
+.next-card{display:none;position:absolute;inset:0;background:radial-gradient(circle at 12% 40%,#ecebc9 0 8%,transparent 9%),radial-gradient(circle at 88% 70%,#e3e2b8 0 11%,transparent 12%),linear-gradient(135deg,#dddcb0,#c3c48d)}.next .next-card{display:block}
+.next-card h1{position:absolute;left:0;right:0;top:82px;margin:0;text-align:center;font:700 76px/1 'League Spartan';color:#15150f}.next-card img{position:absolute;left:211px;top:168px;width:1514px;height:870px;box-sizing:border-box;border:29px solid #fff;object-fit:cover;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+</style>
+<div class="ov {{look}}"><section class="bar"></section><section class="disc"><img src="{{base}}/assets/logos/SW_Logo_yellow.svg"></section><section class="cafe"><img src="{{base}}/assets/logos/SW_Logo_white.svg"><b>Cafe</b></section><div class="song">{{song}}</div><div class="film">{{film}}</div><section class="pre">presents</section><section class="title">Casual Jams</section><section class="next-card"><h1>RELEASING NEXT WEEK</h1><img src="{{photo}}"></section></div>

@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{{base}}/render/base.css">
+<style>
+.grad{background:linear-gradient(to bottom,rgba(0,0,0,0) 40%,rgba(0,0,0,.42) 58%,rgba(0,0,0,.8) 74%,rgba(0,0,0,.92) 100%)}
+.stack{position:absolute;left:{{side}}px;right:{{side}}px;bottom:{{bottom}}px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-weight:500;font-size:34px;line-height:46px;margin-bottom:34px}
+.headline{width:100%;font-family:var(--display);color:var(--yellow);text-transform:uppercase;letter-spacing:{{headline_tracking}}em;word-spacing:calc({{headline_tracking}}em * -1.6)}
+.chip{margin-top:60px;background:var(--navy);padding:0 48px;height:44px;line-height:44px;font-weight:600;font-size:27px}
+/* Measured on DgfdgniGE8P and DgagicCCJz0 (15 Dec 2026): white subline 37-41px under the headline; small writer chip y1208-1247. */
+.kicker.big{font-family:var(--kicker);font-weight:800;font-size:56px;line-height:60px;margin-bottom:16px}
+.subline{margin-top:16px;font-weight:500;font-size:42px;line-height:48px}
+.subline.big{font-family:var(--kicker);font-weight:800;font-size:55px;line-height:58px;margin-top:14px}
+.chip.small{margin-top:76px;height:40px;line-height:40px;padding:0 26px;border-radius:7px;font-weight:400;font-size:19px}
+.kicker:empty,.chip:empty,.subline:empty{display:none}
+</style>
+<div class="slide"><img class="bg" src="{{image}}"><div class="grad"></div><img class="logo" src="{{base}}/assets/logos/SW_Logo_white.svg">
+<div class="stack"><div class="kicker {{kicker_style}}">{{kicker}}</div><div class="headline" id="h">{{headline}}</div><div class="subline {{subline_style}}">{{subline}}</div><div class="chip {{chip}}">{{byline}}</div></div></div>
+<script>
+// Headline size is hand-set per post on the live feed (26 covers measured: font size ~84-134px, line-height ~0.875x).
+// Default: the largest size in that range that fits 3 lines within the text box. Pass headline_size to pin it.
+const h=document.getElementById('h'), pinned=parseInt('{{headline_size}}');
+const lead=parseFloat('{{headline_leading}}')||0.875;
+const set=s=>{h.style.fontSize=s+'px';h.style.lineHeight=Math.round(s*lead)+'px'};
+const fit=()=>{if(pinned){h.style.whiteSpace='nowrap';h.style.width='max-content';let s=pinned;set(s);while(h.offsetWidth>1038&&s>84)set(--s);return}   // pinned = the writer's line breaks hold; shrink rather than re-wrap
+ for(let s=132;s>=84;s-=1){set(s);if(h.offsetHeight<=Math.round(s*0.875)*3+2&&h.scrollWidth<=h.clientWidth)break;}};
+// Must run after the display font loads, or the fit is computed against a wider fallback face.
+document.fonts.load('100px "Bebas Neue"').then(fit,fit);
+</script>

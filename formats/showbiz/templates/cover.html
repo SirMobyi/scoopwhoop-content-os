@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{{base}}/render/base.css">
+<style>
+/* Positions scaled up from a 480px-wide capture: lower confidence than the story template. */
+.grad{background:linear-gradient(to bottom,rgba(0,0,0,0) 55%,rgba(0,0,0,.85) 80%,#000 92%)}
+.lockup{position:absolute;left:62px;top:66px;width:96px;text-align:center}
+.lockup img{width:96px;filter:sepia(1) saturate(6) hue-rotate(5deg) brightness(1.05)}
+.lockup span{display:block;font-family:var(--display);font-size:25px;line-height:22px}
+.slide{font-family:var(--showbiz)}
+.pill{position:absolute;left:40px;top:786px;height:62px;border-radius:31px;background:rgba(45,79,176,.55);border:1.5px solid rgba(255,255,255,.55);padding:0 26px 0 66px;font-weight:700;font-size:24px;line-height:24px;display:flex;flex-direction:column;justify-content:center}
+.pill:before{content:"";position:absolute;left:10px;top:9px;width:44px;height:44px;border-radius:50%;background:url({{base}}/assets/icons/clock.svg) center/cover}
+.pill small{font-weight:500;font-size:17px}
+.box{position:absolute;left:40px;top:878px;width:978px;background:var(--showbiz-blue);border-left:7px solid var(--yellow);border-bottom:7px solid var(--yellow);padding:22px 26px;font-weight:500;font-size:46px;line-height:56px;text-transform:uppercase}
+.sub{position:absolute;left:40px;top:1140px;font-weight:500;font-size:29px;color:var(--yellow)}
+.source{position:absolute;left:40px;top:1216px;font-weight:300;font-size:18px;color:#9a9a9a}
+</style>
+<div class="slide"><img class="bg" src="{{image}}"><div class="grad"></div>
+<div class="lockup"><img src="{{base}}/assets/logos/SW_Logo_white.svg"><span>SHOWBIZ</span></div>
+<div class="pill">{{read_time}}<small>Read</small></div><div class="box">{{headline}}</div>
+<div class="sub">And Other News From The Entertainment Industry</div><div class="source">{{source}}</div></div>

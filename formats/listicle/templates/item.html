@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{{base}}/render/base.css">
+<style>
+/* One card per item. Measured on all 7 cards of Dg5fPijGLaa: 'START HERE' y1125-1146 and the list y1164-1188 never move;
+   the quote centres on y1002 (one or two lines, pitch 60); the name is up to 203px tall and shrinks so long names stay inside x56-1028.
+   The name sits BEHIND the person's head on most cards: pass the same photo with its background removed as `cutout`. */
+.grad{background:linear-gradient(to bottom,rgba(0,0,0,0) 50%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.9) 88%,#000 100%)}
+.name{position:absolute;left:0;right:0;top:{{name_y}}px;text-align:center;color:var(--yellow);font-family:var(--serif);text-transform:uppercase;white-space:nowrap;line-height:1}
+.name span{-webkit-text-stroke:2.5px var(--yellow);display:inline-block;letter-spacing:-.07em;margin-right:.07em}
+.q{position:absolute;left:100px;right:100px;top:1002px;transform:translateY(-50%);text-align:center;color:var(--yellow);font-style:italic;font-weight:600;font-size:47px;line-height:60px;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.s{position:absolute;left:90px;right:90px;top:1117px;text-align:center;text-transform:uppercase;font-size:30px;line-height:38px;font-weight:500}.s b{font-weight:700;display:block}
+/* `shift` moves the person down so the head only clips the lower edge of the name, as on the live cards; the photo's own top-left corner, enlarged and blurred, fills the gap above. */
+.sh{transform:translateY({{shift}}px)}.soft{filter:blur(14px);transform:scale(3.4);transform-origin:0 0;object-position:0 0}.fade{-webkit-mask:linear-gradient(to bottom,transparent 0,#000 150px)}
+.bg[src=""]{visibility:hidden}
+</style>
+<div class="slide"><img class="bg soft" src="{{image}}"><img class="bg sh fade" src="{{image}}"><div class="name"><span id="n">{{name}}</span></div><img class="bg sh" style="background:none" src="{{cutout}}"><div class="grad"></div>
+<img class="logo" src="{{base}}/assets/logos/SW_Logo_white.svg">
+<div class="q">{{line}}</div><div class="s">{{list_label}}<b>{{list}}</b></div></div>
+<script>
+const n=document.getElementById('n');
+const fit=()=>{let s=262;n.style.fontSize=s+'px';if(n.offsetWidth>950)s=Math.floor(s*950/n.offsetWidth);n.style.fontSize=s+'px';n.parentNode.style.transform='translateY(-50%)'};
+document.fonts.load('100px "Instrument Serif"').then(fit,fit);
+</script>

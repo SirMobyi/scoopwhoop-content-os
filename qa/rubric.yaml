@@ -1,0 +1,34 @@
+# 100-point check for a static slide. Pass = 90 or more AND every gate true.
+# Part A is computed by qa/layout_check.py. Parts B and C are judged by the QA agent against the
+# format's reference images, and confirmed by a person at the approval gate.
+pass_mark: 90
+max_fix_rounds: 3          # after three failed rounds the item goes to a person, not round again
+gates:                     # any false = fail, whatever the score
+  - canvas is 1080x1350
+  - the specified fonts loaded (out/<item>/render.log lists them per slide)
+  - logo present in its box
+  - every factual claim in the copy traces to a listed source
+  - "no text or logo lands on a face (qa/photo_check.swift reports FAIL or WARN)"
+  - no placeholder asset in the slide (the stand-in Showbiz lockup, or a stand-in photo)
+A_measured:                # 45
+  canvas_size: 5
+  logo_position: 8
+  line_count_within_limit: 6
+  type_size_in_range: 8
+  inside_side_margins: 6
+  vertical_placement: 6
+  colour_match: 6
+B_judged_against_reference: # 35
+  text_legible_over_image: 8
+  image_crop_and_subject: 8
+  hierarchy_matches_reference: 7
+  highlight_use_matches_format: 5
+  would_pass_as_published: 7
+C_editorial:               # 20
+  headline_matches_house_style: 6
+  facts_sourced: 6
+  credit_or_source_line_present: 4     # only where the format's spec has a required source field; otherwise drop it and rescale
+  caption_follows_format: 4
+replication_mode: >
+  When reproducing a specific published post with the same copy, layout_check.py --reference also
+  reports how far each text line sits from the original, in pixels. Target: mean offset under 8px.

@@ -1,0 +1,60 @@
+id: guess-the
+name: Guess the ___ (SW Faceoff)
+version: 2            # the kit is v1 (teal set); the December episodes differ
+status: prototype
+type: reel
+sources: {kit: ../../../phase1/evidence/brand-kits/guessthe/kit.pdf, frames: references/DgvFzwMy9xn_frames.jpg}
+last_verified: {date: 2026-12-15, against: [DgvFzwMy9xn], method: "18 sampled frames; no audio heard"}
+sheet_rows: ["guess the ___ (kit folder 1Zyq-km536NnG0-NBkWP0dK-tSwSBUwVN)"]
+
+delivery: {size: [1080, 1920], fps: 25, length_s: [55, 70], source: kit}
+what_the_system_can_produce: [episode rundown, clue list, on-screen graphics as stills, subtitle file, caption, edit checklist]
+what_it_cannot_produce: [the shoot, the edit, sound]   # the edit is done in Premiere by a person
+
+graphics:
+  sw_mark: {colour: white, size: [135, 100], at: [72, 88], source: kit}
+  title_card: {font: Minecrafter, size_px: 88, topic_size_px: 150, colour: "#FCF000", shadow: "ink #0C0C0C, 6px right, 6px down, no blur", source: kit, web_fallback: Silkscreen}
+  timer_pill:
+    size: [330, 96]
+    radius: 18
+    stroke: "3px #0C0C0C"
+    shadow: "6px right, 8px down, no blur"
+    gap: 80
+    top_y: 1130
+    digits: {font: Poppins, size_px: 64}
+    states: {live: "#FCC624 at 104% scale", paused: "#F6EAD8", danger_live: "#F88A62", danger_paused: "#F6C6AE"}
+    danger_below_s: 5
+    source: kit
+  pass_tag: {text: "-2", size: [84, 50], colour: "#FC663C", source: kit}
+  flashes: {correct: "#3EBE52", wrong: "#FC1F22", pass: "#F3D11C", source: kit}
+  subtitles: {font: Poppins SemiBold, size_px: 44, colour: white, position: under desk edge, source: kit}
+
+structure:   # source: kit, confirmed in sampled frames unless noted
+  - {beat: cold open, at_s: "0-8", note: "banter, subtitles only"}
+  - {beat: title card, at_s: "~1", note: "GUESS THE / TOPIC; timers appear at 00:30 / 00:30"}
+  - {beat: rounds, at_s: "40-55", note: "10-14 clues, one every 3-4s; pass costs 2s"}
+  - {beat: out, at_s: "~2", note: "a clock hits 00:00"}
+  - {beat: winner, at_s: "~2", note: "3D WINNER letters; NOT seen in the sampled frames"}
+  - {beat: tag, at_s: "3-6", note: "loser's excuse; no end card"}
+
+rules: {start_clock_s: 30, pass_penalty_s: 2, source: kit}
+voice: {language: Hinglish as spoken, answers: Title Case, source: kit}
+caption_formula: "Challenge line -> question to the viewer -> pipe-separated tags"   # source: kit
+
+differences_from_kit:    # seen in DgvFzwMy9xn, 9 Dec 2026
+  - "Wall is lavender-blue, not teal #7EC0C0."
+  - "The clue sits inside a TV-style bezel with rounded corners; the kit says square corners, no border."
+  - "A Sprite can is on the desk in most shots. The kit does not mention it."
+history: "Four looks in five weeks: pale room (11-13 Nov), grey wall (14-23 Nov), teal (24-26 Nov), lavender-blue (Dec)."
+
+not_established:
+  - "Assets: the kit's assets folder was empty."
+  - "Minecrafter font file (not on Google Fonts)."
+  - "Sound design and music."
+  - "Which look is current policy: the kit, or the December episodes."
+
+overlay_templates: {files: [title, clue], output: "transparent PNG, 1080x1920, one per slide", example: render/examples/guess-the-test.json, added: 2026-12-16}
+
+edit_recipe: {file: render/edits/guess-the.json, run: "python3 render/edit.py render/edits/guess-the.json", test_cut: "12 shots, average 1.5 s; edge-glow flashes, player tabs, -2 tag, winner card; placeholder footage and wording, 16 Dec 2026"}
+footage_note: "The TV covers y 240-780. Faces must sit below that, so the wide needs a lot of wall above the players; a seated close-up cannot be cropped to fit."
+stand_ins: {sounds: [assets/sfx_standins/ding.wav, assets/sfx_standins/buzzer.wav, assets/sfx_standins/bonk.wav], winner: "kit colour and build; font and position assumed", title_font: "Silkscreen until the Minecrafter file and licence arrive", not_built: ["title glitch frames", "-2 tag scale-in", "buzzer hits", "music loop"]}

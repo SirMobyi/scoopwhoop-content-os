@@ -1,0 +1,13 @@
+{
+ "format": "core",
+ "note": "PLACEHOLDER PHOTOS (assets/placeholders/SOURCES.tsv). Layout test only, not for publishing.",
+ "slides": [
+  {
+   "template": "title",
+   "title": "Music Fest Core",
+   "credit": "credits: IG|@placeholder",
+   "cap_y": "1046",
+   "image": "../../assets/placeholders/stage.jpg"
+  }
+ ]
+}

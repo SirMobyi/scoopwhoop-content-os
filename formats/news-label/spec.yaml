@@ -1,0 +1,56 @@
+id: news-label
+name: News-label reel (top block)
+version: 1
+status: prototype
+type: reel
+sources: {references: [references/DgfH-6NPN8w_DghVZqUI5HJ_top.jpg]}
+last_verified: {date: 2026-12-15, against: [DgfH-6NPN8w, DghVZqUI5HJ], method: "reel cover images (1206x2144) measured in the browser, scaled to 1080x1920; both reels played 16 Dec 2026"}
+frequency: "about 18 posts in 10 Nov - 15 Dec 2026"
+
+delivery: {size: [1080, 1920], source: measured}
+what_the_system_can_produce: [label wording, explainer text, credit line, the top block as a PNG for the editor, caption]
+what_it_cannot_produce: [the clip, the edit, sound]
+
+layout:      # 1080x1920 space. A = DgfH-6NPN8w, B = DghVZqUI5HJ
+  background: {value: "black behind the text block in A; in B the block sits over a darkened clip", source: seen}
+  logo: {x: [60, 159], y_top: {A: 80, B: 56}, colour: white, source: measured}
+  label_box:
+    left: {value: 73, source: measured}
+    top: {A: 267, B: 277, source: measured}
+    height_two_lines: {A: 150, B: 126, source: measured}
+    right: {A: 971, B: 997, note: "one rectangle, as wide as the longest line", source: measured}
+    colour: {value: "#E2D505", note: "read from a compressed video frame: A [226,213,5], B [227,213,11]. Within video-compression error of the brand yellow #E8DD00.", source: measured}
+  label_text: {case: upper, colour: near-black, weight: bold, lines: 2, size_px: {A: 69, B: 60, source: inferred}, note: "size is hand-set per post, like the carousel headlines"}
+  explainer: {left: 79, line_pitch: 46.6, lines: 4, gap_under_box: {A: 39, B: 31}, colour: white, weight: regular, size_px: {value: 44, source: inferred}, source: measured}
+  credit: {left: 84, top: {A: 669}, colour: light grey, size_px: {value: 25, source: inferred}, format_seen: ["credits: IG/ @handle", "credits: IG |@handle"], source: measured}
+fonts:
+  family: {value: "label Schibsted Grotesk 700; explainer and credit Instrument Sans 400", source: assumed, see: ../../fonts.yaml, note: "sizes are set to match live line widths"}
+
+copy:        # examples in voice/observed.yaml -> cover_corpus.news_label
+  label: "2 lines, 5-7 words, an idiom or Hindi proverb that judges the story. The writer sets the line break."
+  explainer: "one or two sentences, about 22-26 words, plain news voice; 'allegedly' where the claim is unproven"
+  credit: required
+
+checks:
+  label:
+    canvas: [1080, 1920]
+    box_left: [68, 78]
+    box_right_max: 1030
+    box_height: [118, 158]
+    text_lines: [2, 5]
+    text_left: [74, 84]
+    line_pitch: [45, 49]
+    gap_box_to_text: [28, 44]
+
+live_looks:      # both reels played in the browser, 16 Dec 2026
+  motion: {value: "none: the block is on, unchanged, from first frame to last; one uncut clip", source: measured}
+  strip: {reference: DgfH-6NPN8w, length_s: 105, clip_box: [0, 739, 1080, 588], background: black, look: strip, recipe: render/edits/news-label.json, source: measured}
+  over: {reference: DghVZqUI5HJ, length_s: 20.4, clip: "full frame, dark at the top and clear over the lower half", look: over, recipe: render/edits/news-label-over.json, gradient_stops: assumed}
+  other_variants_seen: ["sentence-case label with an emoji", "smaller label", "credit as 'Source: @handle'", "a 'No way we got [highlight]' one-liner over black"]
+
+not_established:
+  - "The actual font and how the label is made (Instagram's own text tool, or an editor)."
+  - "The other variants listed above are seen, not measured or built."
+  - "Only two posts measured out of about 18."
+
+edit_recipe: {files: [render/edits/news-label.json, render/edits/news-label-over.json], run: "python3 render/edit.py render/edits/news-label.json", test_cut: "one uncut 9 s clip per look; placeholder footage and wording, 16 Dec 2026"}

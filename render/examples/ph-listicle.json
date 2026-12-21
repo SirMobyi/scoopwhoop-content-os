@@ -1,0 +1,44 @@
+{
+ "format": "listicle",
+ "note": "PLACEHOLDER PHOTOS (assets/placeholders/SOURCES.tsv). Layout test only, not for publishing.",
+ "slides": [
+  {
+   "template": "cover",
+   "headline": "Discovered an artist\nat *Fred Again* India?",
+   "cta": "Here’s Where To Start Listening >>",
+   "top": "981",
+   "title_size": "128",
+   "image": "../../assets/placeholders/stage.jpg"
+  },
+  {
+   "template": "item",
+   "name": "Hanumankind",
+   "line": "One-line take goes here",
+   "list_label": "Start here",
+   "list": "Song one, Song two, Song three",
+   "image": "../../assets/placeholders/hanumankind2.jpg",
+   "cutout": "../../assets/placeholders/hanumankind2_cut.png",
+   "shift": "250"
+  },
+  {
+   "template": "item",
+   "name": "Prateek Kuhad",
+   "line": "One-line take goes here",
+   "list_label": "Start here",
+   "list": "Song one, Song two, Song three",
+   "image": "../../assets/placeholders/prateek.jpg",
+   "cutout": "../../assets/placeholders/prateek_cut.png",
+   "shift": "270"
+  },
+  {
+   "template": "item",
+   "name": "Karan",
+   "line": "A two-line take goes here to check\nhow it wraps.",
+   "list_label": "Start here",
+   "list": "Song one, Song two, Song three",
+   "image": "../../assets/placeholders/karan.jpg",
+   "cutout": "../../assets/placeholders/karan_cut.png",
+   "shift": "200"
+  }
+ ]
+}

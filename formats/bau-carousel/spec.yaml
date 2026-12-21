@@ -1,0 +1,92 @@
+# Every value carries where it came from:
+#   measured = taken from pixels of a published post   seen = observed, not measured
+#   kit = from a brand kit file                        inferred = my best match, NOT confirmed by ScoopWhoop
+id: bau-carousel
+name: Yellow-headline carousel (BAU and byline pieces)
+version: 1
+status: prototype
+last_verified: {date: 2026-12-15, against: [Dg9loU5GJFr, DgnQAX3GFgI], plus: "26 covers measured from the grid, 10 Nov - 15 Dec 2026"}
+sheet_rows: ["BAU pieces (DgmrvIHGJVE)", "byline pieces (DgnQAX3GFgI)"]
+canvas: {width: 1080, height: 1350, source: measured}   # Instagram serves these slides at exactly 1080x1350
+share_of_feed: "roughly 25-30% of posts (estimate from covers)"
+
+logo:
+  file: assets/logos/SW_Logo_white.svg     # from the Guess Who kit's SW_Logo.svg: light fill changed #E9E7EC -> #FFFFFF and the black offset path removed, to match the flat white mark on published slides
+  box: {x: [51, 146], y: [46, 119], source: measured}
+  note: "Same position on every slide checked. Whether the static team uses this exact file is not confirmed."
+
+colour:
+  headline_yellow: {hex: "#E8DD00", source: measured, note: "read from the pixels of DgfdgniGE8P, 16 Dec 2026. The earlier #E6DC4D was the same colour seen through a wide-gamut display."}
+  text_white: {hex: "#FFFFFF", source: measured}
+  byline_chip_navy: {hex: "#08264A", source: measured}
+  highlight: {hex: "#E8DD00", source: seen, note: "body slides pick out 1-2 phrases in the headline yellow"}
+
+type:
+  headline:
+    family: Bebas Neue
+    source: inferred
+    evidence: "Width-to-cap-height of three reference lines is within 2.5% of Bebas Neue (12.21/14.32/10.58 vs 11.93/14.20/10.45). 25 other condensed faces tested were further off, except Big Shoulders Display 800 and Anton, which are also within 3%."
+    open_question: "The single-line Bokshi headline is about 9% narrower than Bebas Neue at the same height. Either a different cut or a manual squeeze."
+    case: upper
+    size_px: {range: [84, 134], default: "largest up to 132 that fits 3 lines", source: measured}
+    line_height: {ratio: 0.875, observed_range: [0.78, 1.05], source: measured}
+    align: centre
+  body:    {family: Instrument Sans, weight: 500, size_px: 34.7, line_height_px: 46, source: assumed, see: ../../fonts.yaml}
+  kicker:  {family: Instrument Sans, weight: 500, size_px: 34, line_height_px: 46, case: title, source: assumed, see: ../../fonts.yaml, big_variant: "Figtree 800, 56px"}
+  byline:  {family: Instrument Sans, weight: 600, size_px: 27, source: assumed, see: ../../fonts.yaml}
+
+layout:
+  cover:
+    template: templates/cover.html
+    stack_bottom_up: [byline chip (optional), headline, kicker (optional)]
+    headline_bottom_y: {range: [1028, 1242], median: 1138, source: measured, note: "set by hand per post, to suit the photo"}
+    side_margin_px: {min: 40, typical: 90, source: measured}
+    max_lines: 3
+    byline_chip: {height: 43, y: [1199, 1241], padding_x: 48, source: measured}
+    gradient: {description: "transparent above ~y 510, black by ~y 1240", source: measured, note: "fitted to row brightness of two posts"}
+  body:
+    template: templates/body.html
+    text_box: {left: 55, right_edge_max: 975, bottom_y: 1222, source: measured}
+    align: left
+    max_lines: 7
+  image_only: {description: "full-bleed photo or two stacked stills, logo only", template: null, source: seen}
+
+structure:
+  slides: "cover, then body slides and image-only slides in any mix; 2-13 slides seen"
+  cover_variants: [headline only, "kicker + headline + byline chip (byline pieces)"]
+
+fields:
+  cover: {headline: required, kicker: optional, byline: optional, image: required, headline_size: optional override, headline_leading: optional override, bottom: optional override}
+  body:  {text: "required; wrap a phrase in *asterisks* to highlight it", image: required}
+
+checks:           # read by qa/layout_check.py
+  cover:
+    logo_box: [51, 146, 46, 119]
+    yellow_lines: [1, 3]
+    yellow_line_height: [50, 112]
+    yellow_x: [40, 1040]
+    yellow_bottom: [1020, 1250]
+    yellow_rgb: [232, 221, 0]
+  body:
+    logo_box: [51, 146, 46, 119]
+    white_lines: [1, 7]
+    white_x: [50, 1030]
+    white_bottom: [900, 1240]
+
+not_established:
+  - "Exact font files. One line from the design team settles it."
+  - "Source template (PSD / Figma / Canva)."
+  - "Rules for when a kicker or byline chip is used, beyond 'byline pieces carry the chip'."
+  - "Image sourcing and credit rules."
+
+cover_variants_added_2026_12_15:     # measured on DgfdgniGE8P and DgagicCCJz0; reference: references/DgfdgniGE8P_DgagicCCJz0_subline-chip.jpg
+  subline: {what: "white line under the headline", gap_under_headline: [37, 41], cap_to_descender_height: [37, 46], weight: "medium to bold, varies", source: measured, template_field: subline}
+  small_writer_chip: {box_y: [1208, 1247], width: "115-181, hugs the name", text: "writer's name, about 19px", corner: rounded, source: measured, template_field: "byline + chip: small"}
+  big_kicker: {what: "bold kicker that reads into the headline", y: [916, 965], source: measured, template_field: "kicker_style: big"}
+  headline_width_finding: "On DgfdgniGE8P the headline runs x21-1059 at cap height 85. Bebas Neue needs about 12% more width for the same cap height, so the template renders these two headlines at 100-104px where the originals are about 121px. On the King cover Bebas was within 2.5%. Either the designers condense the type per post or more than one face is in use. Not resolved."
+
+# From the team's Canva file "SW Templates" (5 pages, 4 read 22 Dec 2026). Values at 1080 x 1350. Tag: canva. NOT applied: the templates follow measured live posts, and this file's fonts (Bebas Neue Bold, Open Sans) score lower against live posts than the brand book fonts.
+canva_file:
+  cover: {kicker: "Open Sans SemiBold 37px white, top 792", headline: "Bebas Neue Bold 175px, 135px lines, tracking -0.045em, #E1D502, top 876, centred, box 899 wide", subline: "Open Sans SemiBold 37px white, top 1142", chip: "Open Sans Bold 33px, top 1249"}
+  body: {text: "Open Sans SemiBold, line height 1.13, white with #E9DC01 highlights, x49 y958 w923"}
+  showbiz_page: {duration_tag: "'2 Mins' Open Sans SemiBold 25px at y971", header: "Open Sans Bold in a #0A4E9A box at x45 y1065 625x109", subhead: "Open Sans SemiBold 44px, y1188", line: "Open Sans SemiBold 33px #E9DC01, y1267", logo: "199x124 image at x0 y922, shown 286x178"}

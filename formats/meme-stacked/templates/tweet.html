@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{{base}}/render/base.css">
+<style>
+/* A post from X rebuilt on black. Positions read from one screenshot of DghG92kmHl9 (about +-6px), not from pixel measurement.
+   The tweet is someone else's words: a person must supply it and the handle exactly as posted. */
+.slide{background:#000;font-family:'Inter',sans-serif}
+.card{position:absolute;left:138px;right:110px;top:169px;bottom:76px;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;height:100px}
+.av{width:100px;height:100px;border-radius:50%;object-fit:cover;background:#444;flex:none}
+.who{margin-left:18px;flex:1}.name{font-weight:700;font-size:33px;line-height:40px}.handle{font-size:30px;line-height:38px;color:#71767b}
+.x{font-weight:700;font-size:36px;align-self:flex-start;margin-top:14px}
+.text{margin:42px 0 44px;font-size:37px;line-height:53px;color:#e7e9ea}
+.pic{flex:1;min-height:0;border-radius:26px;overflow:hidden;background:#3a3a3a}.pic img{width:100%;height:100%;object-fit:cover}
+</style>
+<div class="slide"><img class="logo" src="{{base}}/assets/logos/SW_Logo_white.svg">
+<div class="card"><div class="head"><img class="av" src="{{avatar}}"><div class="who"><div class="name">{{name}}</div><div class="handle">{{handle}}</div></div><div class="x" style="display:flex;align-items:center;gap:3px"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>.com</div></div>
+<div class="text">{{text}}</div><div class="pic"><img src="{{image}}"></div></div></div>

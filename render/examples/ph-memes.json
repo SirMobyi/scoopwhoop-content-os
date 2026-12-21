@@ -1,0 +1,48 @@
+{
+ "format": "meme-stacked",
+ "note": "PLACEHOLDER PHOTOS (assets/placeholders/SOURCES.tsv). Layout test only, not for publishing.",
+ "slides": [
+  {
+   "template": "stacked",
+   "caption": "God, one of\nwhatever this kind of\nlove is called 🥺❤️",
+   "split": "678",
+   "cap_y": "661",
+   "image_top": "../../assets/placeholders/cat1.jpg",
+   "image_bottom": "../../assets/placeholders/cat2.jpg"
+  },
+  {
+   "template": "stacked",
+   "caption": "“It’s been like 5 years, she must\nhave forgotten about him.”",
+   "punchline": "Meanwhile her:",
+   "split": "667",
+   "cap_y": "674",
+   "punch_y": "874",
+   "caption_style": "italic",
+   "cap_size": "48",
+   "image_top": "../../assets/placeholders/catlaptop.jpg",
+   "image_bottom": "../../assets/placeholders/cat2.jpg",
+   "top_shade": "0.5"
+  },
+  {
+   "template": "single",
+   "caption": "Me and my phoolon wala\nkambal and not a single soul\ntalking about a sweater",
+   "cap_y": "1010",
+   "image": "../../assets/placeholders/dog.jpg"
+  },
+  {
+   "template": "single",
+   "caption": "Artists missing from my",
+   "punchline": "Spotify Wrapped",
+   "cap_y": "1090",
+   "image": "../../assets/placeholders/stage.jpg"
+  },
+  {
+   "template": "tweet",
+   "name": "Placeholder",
+   "handle": "@placeholder",
+   "text": "Placeholder tweet text goes here and runs\nonto a second line",
+   "image": "../../assets/placeholders/catlaptop.jpg",
+   "avatar": "../../assets/placeholders/cat2.jpg"
+  }
+ ]
+}
