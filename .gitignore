@@ -8,9 +8,11 @@ trash/
 ideas/*.yaml
 items/*/
 stage2-*.jpg
-# brand and third-party files: fonts, logos, kit graphics and sounds, footage, reference screenshots, placeholder photos
+# brand and third-party files: logos, kit graphics and sounds, footage, reference screenshots, placeholder photos
+# (the brand fonts in assets/fonts are included so a clone renders in the right type)
 assets/*
 !assets/luts/
+!assets/fonts/
 !assets/README.md
 formats/*/references/
 formats/*/assets/

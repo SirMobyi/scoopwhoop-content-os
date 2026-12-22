@@ -24,7 +24,9 @@ git clone https://github.com/SirMobyi/scoopwhoop-content-os.git ~/.claude/skills
 cd ~/.claude/skills/scoopwhoop-content-os && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-Then add the brand files. They are not included in this repository because they are licensed or belong to the team. These include the fonts, logos, show kits and placeholder photos. `assets/README.md` lists each file and where to put it. Without these files, templates use stand-in fonts, and Faceoff reels have no graphics or sounds.
+The repository includes ScoopWhoop's brand fonts, Cook Conthic and JUST Sans, in `assets/fonts`. They are for the team's own use.
+
+Add the other brand files (logos, show kits and placeholder photos) to the locations listed in `assets/README.md`. These files belong to the team and are not included in the repository. Without them, posts render without logos, and Faceoff reels have no graphics or sounds.
 
 ## Use
 
