@@ -9,6 +9,7 @@ gates:                     # any false = fail, whatever the score
   - logo present in its box
   - every factual claim in the copy traces to a listed source
   - "no text or logo lands on a face (qa/photo_check.swift reports FAIL or WARN)"
+  - "tone fits the story: no joke anywhere when the idea's tone is straight"
   - no placeholder asset in the slide (the stand-in Showbiz lockup, or a stand-in photo)
 A_measured:                # 45
   canvas_size: 5
@@ -25,10 +26,11 @@ B_judged_against_reference: # 35
   highlight_use_matches_format: 5
   would_pass_as_published: 7
 C_editorial:               # 20
-  headline_matches_house_style: 6
-  facts_sourced: 6
-  credit_or_source_line_present: 4     # only where the format's spec has a required source field; otherwise drop it and rescale
-  caption_follows_format: 4
+  headline_matches_house_style: 5
+  facts_sourced: 5
+  humour_lands: 4                      # agents/humour_check.md: 4 all land, 2 some weak, 0 a cut line is still in. Straight story: 4 if it stays straight
+  credit_or_source_line_present: 3     # only where the format's spec has a required source field; otherwise drop it and rescale
+  caption_follows_format: 3
 replication_mode: >
   When reproducing a specific published post with the same copy, layout_check.py --reference also
   reports how far each text line sits from the original, in pixels. Target: mean offset under 8px.

@@ -1,6 +1,6 @@
 ---
 name: scoopwhoop-content-os
-description: Make ScoopWhoop and SW Faceoff Instagram content in the brand's existing formats. Use for a BAU or byline carousel, meme carousel, Paneer of the Week, listicle, news-label reel, "___ Core", Drunk Opinion, Public Announcements, Casual Jams, or a Faceoff game show (Guess Who, Guess the ___, Bidding War, Leave the Room, stat carousel). Also for researching topics and proposing content pieces, turning uploaded footage, photos or notes into a post, writing slide copy and captions, checking a post against the format, cutting a reel, and finding openly licensed sound effects or music.
+description: Make ScoopWhoop and SW Faceoff Instagram content in the brand's existing formats. Use for a BAU or byline carousel, meme carousel, Paneer of the Week, listicle, news-label reel, "___ Core", Drunk Opinion, Public Announcements, Casual Jams, or a Faceoff game show (Guess Who, Guess the ___, Bidding War, Leave the Room, stat carousel). Also for researching topics and proposing content pieces, turning uploaded footage, photos or notes into a post, writing slide copy and captions, checking a post against the format, cutting a reel, watching and breaking down a video or reference reel, writing or punching up jokes, and finding openly licensed sound effects or music.
 ---
 
 # ScoopWhoop Content OS
@@ -19,7 +19,7 @@ Then wait for the person to paste a brief from the page or say what they want.
 
 ## Before making anything, ask
 
-When someone hands over footage, photos, audio, a link or a rough idea, look at what was given first (length, shape, who and what is in it, whether there is clean sound). Then ask, in one go, only what they have not already said:
+When someone hands over footage, photos, audio, a link or a rough idea, look at what was given first (for video, run `video/watch.py`; note length, shape, who and what is in it, whether there is clean sound). Then ask, in one go, only what they have not already said:
 
 1. **Format.** Offer the two or three formats from the table below that fit the material, with your pick first. Never choose silently.
 2. **Direction.** For a reel: target length, which moments must be in or out, names and on-screen wording to use, tone, and whether music or sound effects are wanted. For stills: the angle, the facts to lead with, and how many slides.
@@ -36,7 +36,10 @@ Skip a question the request already answers. Benched formats are not offered.
 | Make an approved idea end to end | the rows below, in order | copy, render or cut, check, then show the result with the open doubts |
 | Uploaded footage, photos or notes | "Before making anything, ask" | once answered, follow the row for stills or reels |
 | Sound effects or music | "Sound from Openverse" | `python3 tools/openverse.py search "..."` |
-| Copy for an approved idea | `agents/writer.md`, `voice/observed.yaml`, the format's `spec.yaml` | write `items/<id>/item.json`, run `.venv/bin/python qa/copy_check.py items/<id>` |
+| Watch, describe or break down a video | `video/GUIDE.md` | `.venv/bin/python video/watch.py <clip>`, then look at every sheet it makes |
+| A video edit, captions or motion graphics outside the formats | `video/GUIDE.md` | use the tool its table names |
+| Make it funnier | `agents/humour.md` | run the writers' room, then `agents/humour_check.md` |
+| Copy for an approved idea | `agents/writer.md`, `agents/humour.md`, `voice/observed.yaml`, the format's `spec.yaml` | write `items/<id>/item.json`, run `.venv/bin/python qa/copy_check.py items/<id>` |
 | Render slides or graphics | `formats/<id>/spec.yaml` | `python3 render/render.py items/<id>/item.json` |
 | Cut a reel | the format's `spec.yaml`, its `edit_recipe` | copy the recipe in `render/edits/`, change it, `python3 render/edit.py render/edits/<name>.json` |
 | Check the result | `qa/rubric.yaml` | see Checking |
@@ -55,6 +58,12 @@ Skip a question the request already answers. Benched formats are not offered.
 Guess by Time Frame was never built (no kit, reference not viewable) and is off the list. Do not offer it.
 
 `render/examples/` holds a working input for every still template. `render/edits/` holds one for every reel.
+
+## Humour
+
+ScoopWhoop is funny, so the work should be too. `agents/humour.md` covers posts: when to joke, how to find it in the facts, and how several writers and an editor get to the good line. Sad or serious stories are played straight, whatever the brief says about being funny.
+
+Talk to the team with a light touch as well: a dry aside when things go well is welcome. Keep it out of errors, doubts, licences, costs and anything a person must act on, and never let it hide a problem.
 
 ## Rules
 
@@ -102,6 +111,8 @@ The team's page is an artifact titled "ScoopWhoop Content OS" (slug `10bbec92-f6
 5. Show the person the images, the score and the open doubts. Stop there.
 
 ## Needs on the machine
+
+Run `./setup.sh` to see what is installed and what is missing. It installs a part only when named (`base`, `sound`, `copy`, `motion`, `films`); tell the person the size and get a yes before installing any. Credits are in `THIRD_PARTY.md`.
 
 Python 3, Node, ffmpeg, Brave, and an internet connection for Google Fonts and Openverse. macOS for the face check and cut-outs.
 

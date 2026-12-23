@@ -37,6 +37,9 @@ def main():
         if 'over' in str(f.get('look', '')).split() or f.get('look') == 'strip': page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="transparent">', 1)
         if s.get("image_pos") or s.get("image_zoom"):   # steer the crop: image_pos "50% 20%", image_zoom "1.2" (zooms around image_pos)
             page += f"<style>.bg{{object-position:{s.get('image_pos', '50% 50%')}!important;transform:scale({s.get('image_zoom', '1')});transform-origin:{s.get('image_pos', '50% 50%')}}}</style>"
+        if s.get("corner_shade"):   # same job, but only behind the logo: no grey band across a pale sky
+            a = float(s["corner_shade"]); stops = ",".join(f"rgba(0,0,0,{a*(1-t)**2*(1+2*t):.3f}) {t*100:.0f}%" for t in (0, .15, .3, .45, .6, .75, .9, 1))
+            page += f"<style>.slide::after{{content:'';position:absolute;left:0;top:0;width:760px;height:460px;background:radial-gradient(ellipse 100% 100% at 0 0,{stops});z-index:1}}.logo{{z-index:2}}</style>"
         if s.get("top_shade"):   # darken the top so the white logo reads on a pale photo, e.g. "0.45"
             page += f"<style>.slide::after{{content:'';position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(rgba(0,0,0,{s['top_shade']}),rgba(0,0,0,0));z-index:1}}.logo{{z-index:2}}</style>"
         h = out / f"slide{n:02d}.html"; h.write_text(page)

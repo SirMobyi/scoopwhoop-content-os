@@ -1,4 +1,4 @@
-# What ScoopWhoop's copy actually looks like. Everything here was read off the live feed on 15 Dec 2026.
+# What ScoopWhoop's copy actually looks like. Read off the live feed on 15 and 23 Dec 2026.
 # The Writer imitates these; it does not invent a voice. Add examples, never paraphrase them.
 captions:
   pattern: "<one short reaction line, casual, often one emoji or an emoji run> <tags separated by ' | ', usually ending with ' |'>"
@@ -81,4 +81,33 @@ cover_corpus:      # read off 45 grid covers on 15 Dec 2026 (posts of about 8-15
 thin_evidence:
   - "Cover text was read from grid thumbnails about 200px wide. Small lines (chips, credit handles) were unreadable and are marked so."
   - "Still only one BAU body slide read at full size."
-  - "Tone limits (what SW will not joke about) are not observable from the feed and are not defined here."
+  - "Tone limits below are what the feed shows, not a policy. ScoopWhoop has not given one; ask for it."
+humour_corpus:     # read off the grid on 23 Dec 2026 (posts of 16-22 Dec). Verbatim, post code first. agents/humour.md names the moves.
+  bio: "Backbenchers with backbone"
+  joke_in_the_headline:
+    - {code: DhFOh_nH1IE, headline: "THE POST-AUCTION CLARITY JUST HIT ME", subline: "RCB is Going Back-to-back-to-back", move: borrowed phrase}
+    - {code: DhC8GE1mDag, kicker: "Ranking The Top 10", headline: "RICHEST PEOPLE IN PANCHAYAT.", move: serious treatment of a silly thing}
+    - {code: DhILAXSGCFZ, headline: "THINK DUNESDAY IS YOUR ONLY OPTION THIS WEEKEND?", subline: "Here's Your Watchlist Beyond That", move: wordplay}
+    - {code: DhLKfHWmBgf, headline: "CAN THE CHASE MASTER CHASE DOWN THE LITTLE MASTER?", subline: "Can VK reach 100 100s? Let's Do The Math.", move: wordplay}
+    - {code: DhP_eapGBVb, headline: "SAIF ALI KHAN KNOWS WHAT MOGGING IS", subline: "And he also shared his thoughts on some other Gen Z slang terms on Instagram.", move: wrong person for the job}
+  straight_headline_joke_below:
+    - {code: DhLDscDGCkU, headline: "TOP 10 WORST SECRET SANTA GIFTS EVERRRR", subline: "Unless You Want To Be Hated By Your Colleagues", move: undercut}
+    - {code: DhNZfW_GLNE, headline: "PANEER OF THE WEEK IS BACK!", subline: "Santa out here chasing flying delivery vans for carrots, and so much more.", move: literal description}
+    - {code: DhGV60fGO2g, kicker: "Maybe Scorsese Was Right Afterall", headline: "AVENGERS: DOOMSDAY IS BLOCKBUSTER THEME PARK, BUT AVERAGE CINEMA", move: petty verdict}
+  memes:
+    - {code: DhQY-9HmOW_, text: "Lanka was not ready for Bapu bowling magic", move: borrowed phrase}
+    - {code: DhDbXd_CEUm, text: "Manē Forōzu Mai Burazā 🇯🇵", note: "a famous line written as if it were Japanese, over a still of the person who said it", move: wrong register}
+    - {code: DhICHUmmISK, text: "“Bhai apna dekh le” / “Teri chachi thodi hai” / Cooked, devoured, left no crumbs 🥹", move: Hinglish exchange}
+    - {code: DhNAa5PGIH8, text: "Akha pune jam kar dia", caption: "People be wildin 💀", move: flat report of something unhinged}
+    - {code: DhNqmGbGD7F, text: "a sincere line about low pay and no peace at home / a commenter's reply: Atleast crime toh hai", caption: "Atleast itne funny comments karne vale log toh hai 💀", move: someone else gets the punchline}
+  news_labels:
+    - {code: DhDkGo3ok9w, label: "Airline or BTS Fan meet?", caption: "Bruh 😭", move: mistaken identity}
+    - {code: DhCgnKNvb-B, label: "SANTA HAALAND", caption: "Erling Haaland da real North pole da Gabru", move: wrong register}
+  where_the_joke_sits: "One place per post: the headline, the line under it, the second frame, or the caption. Body text under it stays factual."
+  played_straight:            # no joke anywhere on the cover or in the caption
+    - {code: DhNkez0mJ2f, about: "a mine blast with many dead"}
+    - {code: DhNyKuymDk4, about: "a photojournalist's death"}
+    - {code: DhNeUm9PNkd, about: "a singer's death", caption: "Rest in Peace, Frank Valli 🕊️"}
+    - {code: DhNRUAdvzEt, about: "police giving a man CPR", caption: "Massive respect 🫡🫡🫡"}
+    - {code: DhQFaKcP0V-, about: "a singer visiting a school (warm, lightly playful caption only)"}
+  read_how: "Cover text from the grid; captions from the page. Slides inside these carousels were not opened."

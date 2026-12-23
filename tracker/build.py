@@ -20,7 +20,7 @@ for f in sorted(glob.glob(str(R / "items/*/item.json"))):
     idea = by_id.get(d.get("idea"), {}); cover = next((s for s in d.get("slides", []) if s.get("headline")), {})
     doubts = list(idea.get("cautions", []))
     if any("placeholders" in str(s.get("image", "")) for s in d.get("slides", [])): doubts.insert(0, "Photos are placeholders. A person must supply or clear the real ones.")
-    pieces.append({"title": cover.get("headline") or iid, "format": d.get("format", ""), "kind": "stills", "status": d.get("status", "draft"), "detail": f"{len(slides)} slides", "slides": slides,
+    pieces.append({"title": (cover.get("headline") or d.get("title") or iid).replace("\n", " "), "format": d.get("format", ""), "kind": "stills", "status": d.get("status", "draft"), "detail": f"{len(slides)} slides", "slides": slides,
         "video": "", "caption": d.get("caption", ""), "doubts": doubts, "path": f"items/{iid}/item.json"})
 for f in sorted(glob.glob(str(R / "render/edits/*.json"))):
     d = json.load(open(f)); name = pathlib.Path(f).stem
