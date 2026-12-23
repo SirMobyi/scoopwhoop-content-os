@@ -14,4 +14,4 @@ The rest is not in the repository. Ask the ScoopWhoop design team for these and 
 | `placeholders/` | openly licensed photos for layout tests, with a `SOURCES.tsv` |
 | `footage/` | shoot footage for reels |
 
-The dashboard also wants `tracker/fonts/` (copy the Cook Conthic and JUST Sans Regular, Medium, SemiBold and Bold files from `fonts/`) and `tracker/sw-logo.svg` (the yellow logo).
+`tracker/build.py` copies the dashboard's fonts from `fonts/` and its logo from `logos/SW_Logo_yellow.svg`. Without the logo the page leaves it out.

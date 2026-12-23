@@ -3,7 +3,7 @@
  "format": "bidding-war",
  "shots": [
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 62.6,
    "dur": 1.2,
    "zoom": 1.5,
@@ -13,7 +13,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 70,
    "dur": 1.2,
    "zoom": 1,
@@ -23,7 +23,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 20,
    "dur": 0.64,
    "zoom": 2.2,
@@ -33,7 +33,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 23,
    "dur": 0.64,
    "zoom": 2.2,
@@ -43,7 +43,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 26,
    "dur": 0.64,
    "zoom": 2.2,
@@ -53,7 +53,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 29,
    "dur": 0.64,
    "zoom": 2.2,
@@ -63,7 +63,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 32,
    "dur": 0.64,
    "zoom": 2.2,
@@ -73,7 +73,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 82,
    "dur": 0.8,
    "zoom": 1.5,
@@ -83,7 +83,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 84,
    "dur": 1.6,
    "zoom": 1,
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 86.5,
    "dur": 1.0,
    "zoom": 2.2,
@@ -103,7 +103,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 40,
    "dur": 1.6,
    "zoom": 1,
@@ -114,7 +114,7 @@
    "push": 3
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 94.2,
    "dur": 1.2,
    "zoom": 1.5,
@@ -124,7 +124,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 96,
    "dur": 1.2,
    "zoom": 1,
@@ -319,7 +319,7 @@
    ]
   }
  ],
- "dialogue_db": 33,
+ "dialogue_db": 0,
  "sounds": [
   {
    "file": "assets/drive/files/biddingwar/Assects/02 SFX/processed/title_swoosh.wav",

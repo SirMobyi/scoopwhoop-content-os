@@ -11,9 +11,10 @@ Everything lives in this folder. Run every command from here. Nothing publishes:
 
 When the skill is run on its own (`/scoopwhoop-content-os` with no request), open the dashboard instead of asking what to do:
 
-1. Run `.venv/bin/python tracker/build.py` so the page matches the folder.
-2. Update the artifact (see Dashboard) if the page changed, then show it: open it in the artifacts pane where the app allows, and give the link either way.
-3. Say in two lines what is waiting: ideas to call, pieces with open doubts.
+1. Run `./update.sh --check`. If a newer version is out, say so in one line and offer to update; do not hold up the dashboard for it.
+2. Run `.venv/bin/python tracker/build.py` so the page matches the folder.
+3. Update the artifact (see Dashboard) if the page changed, then show it: open it in the artifacts pane where the app allows, and give the link either way.
+4. Say in two lines what is waiting: ideas to call, pieces with open doubts.
 
 Then wait for the person to paste a brief from the page or say what they want.
 
@@ -35,6 +36,7 @@ Skip a question the request already answers. Benched formats are not offered.
 | Story ideas or "find something interesting" | `agents/research.md` | research the topic, write `ideas/<date>-<slug>.yaml` with sources and a suggested format, status `proposed`, show the shortlist and stop for approval |
 | Make an approved idea end to end | the rows below, in order | copy, render or cut, check, then show the result with the open doubts |
 | Uploaded footage, photos or notes | "Before making anything, ask" | once answered, follow the row for stills or reels |
+| "Update the skill" | "Updating" | `./update.sh`, then update the dashboard |
 | Sound effects or music | "Sound from Openverse" | `python3 tools/openverse.py search "..."` |
 | Watch, describe or break down a video | `video/GUIDE.md` | `.venv/bin/python video/watch.py <clip>`, then look at every sheet it makes |
 | A video edit, captions or motion graphics outside the formats | `video/GUIDE.md` | use the tool its table names |
@@ -87,12 +89,14 @@ A format's own kit sounds come first (`assets/drive/files/<kit>/`). When a cut n
 
 ## Dashboard
 
-The team's page is an artifact titled "ScoopWhoop Content OS" (slug `10bbec92-f65e-4e4e-a1f6-afd40de50d92`) with five views: Start a piece, Ideas, In progress, Tracker, Formats. It prepares requests, runs quick idea searches, keeps the tracker sheet and shows results; the making still happens here.
+The team's page is an artifact titled "ScoopWhoop Content OS" with five views: Start a piece, Ideas, In progress, Tracker, Formats. It prepares requests, runs quick idea searches, keeps the tracker sheet and shows results; the making still happens here.
 
 - A message that begins "Use the scoopwhoop-content-os skill to make a content piece" came from its Start form. Treat the lines as the person's answers and ask only about what it lists under "Not given".
 - "Approve idea <id>" or "Reject idea <id>" came from its Ideas view: set `status` and `approved_by` in that idea's file, then carry on as the message says.
-- After adding or changing an idea, a draft, a cut or a format's status, rebuild and update it: `zsh tracker/make_previews.sh` if renders changed, `.venv/bin/python tracker/build.py`, then update the artifact with `tracker/index.html` and any new files in `tracker/previews/`. If no artifact with that slug can be opened (a new account), create one from the same files and record its slug here.
-- The page keeps its own shared data (read with `db_list`, slug above). At the start of every run, read these collections and bring the folder in line:
+- After adding or changing an idea, a draft, a cut or a format's status, rebuild and update it: `.venv/bin/python tracker/build.py`, then update the artifact with `tracker/index.html` and any new or changed files in `tracker/previews/`. Run `zsh tracker/make_previews.sh` first only when a format's template itself changed.
+- **Which artifact.** Its slug is in `tracker/dashboard.local.json` (`{"slug": "..."}`), which stays on this machine. No such file: look in the person's own artifacts for one titled "ScoopWhoop Content OS" and record its slug there. None: create one, then record its slug. Never write the slug into this file or any other file the repository tracks, or the next update will clash.
+- **Creating it, or when cards show no picture.** Send the whole set: `tracker/index.html`, `tracker/sw-logo.svg` if it is there, every file in `tracker/fonts/` and every file in `tracker/previews/`, keeping the `fonts/` and `previews/` folders in their paths. Compare with `list_files` afterwards. `build.py` says if a preview is missing from the folder.
+- The page keeps its own shared data (read with `db_list`). At the start of every run, read these collections and bring the folder in line:
   - `decisions`: `{id, status}` for a researched idea. Set `status` and `approved_by: "dashboard"` in `ideas/<id>.yaml`; start the draft for a new approval. Then delete the document.
   - `hidden`: `{key, label}` for an idea or draft a person deleted on the page. Move its file or folder into `trash/` (never erase it), rebuild, then delete the document.
   - `gen_ideas`: ideas from the page's own Generate button, one line plus links. They are unverified leads. When a person picks one, research it properly into `ideas/` before writing.
@@ -115,6 +119,13 @@ The team's page is an artifact titled "ScoopWhoop Content OS" (slug `10bbec92-f6
 Run `./setup.sh` to see what is installed and what is missing. It installs a part only when named (`base`, `sound`, `copy`, `motion`, `films`); tell the person the size and get a yes before installing any. Credits are in `THIRD_PARTY.md`.
 
 Python 3, Node, ffmpeg, Brave, and an internet connection for Google Fonts and Openverse. macOS for the face check and cut-outs.
+
+## Updating
+
+`./update.sh` brings in the latest version from GitHub, installs any new Python packages and rebuilds the page. Then update the artifact with `tracker/index.html` and every preview that changed.
+
+- Ideas, drafts, renders, footage, logos and the dashboard address are not tracked, so an update leaves them alone. The tracker rows live in the artifact.
+- If it stops because a tracked file was edited here, show the person the change and ask whether to keep it. Never discard it unasked. One exception: if the only change is a dashboard slug in `SKILL.md` (older versions wrote it there), move the slug to `tracker/dashboard.local.json`, restore `SKILL.md` and carry on.
 
 ## Adding a format
 

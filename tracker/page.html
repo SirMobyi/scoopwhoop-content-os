@@ -12,7 +12,7 @@
 <body>
 <main>
 <header class="mast">
-  <img class="logo" src="sw-logo.svg" alt="ScoopWhoop">
+  <img class="logo" src="sw-logo.svg" alt="ScoopWhoop" onerror="this.remove()">
   <div style="display:flex;flex-direction:column;gap:12px;min-width:0;flex:1 1 320px">
     <h1>Content <span>OS</span></h1>
     <p class="lede">Start a piece, call the ideas, check the drafts. Claude does the making on the edit machine. <span class="hl">Nothing is posted from here.</span></p>
@@ -130,7 +130,7 @@ addEventListener('hashchange',show); show();
 /* ---- start a piece ---- */
 const thumb=f=>'previews/'+(f.p?f.p[0]:f.v[0][0])+'.jpg';
 put($('picks'),`<label class="pick any"><input type="radio" name="fmt" id="fmt-any" value="" checked><span><span class="cap">Let Claude suggest<em>It looks at what you hand over and offers the formats that fit</em></span></span></label>`+
- all.map(f=>`<label class="pick"><input type="radio" name="fmt" id="fmt-${esc(f.id)}" value="${esc(f.id)}"><span><img loading="lazy" src="${thumb(f)}" alt=""><span class="cap">${f.n}<em>${f.v?'Reel':'Stills'} · ${esc(f.id)}</em></span></span></label>`).join(''));
+ all.map(f=>`<label class="pick"><input type="radio" name="fmt" id="fmt-${esc(f.id)}" value="${esc(f.id)}"><span><img loading="lazy" src="${thumb(f)}" alt="" onerror="this.style.visibility='hidden'"><span class="cap">${f.n}<em>${f.v?'Reel':'Stills'} · ${esc(f.id)}</em></span></span></label>`).join(''));
 const val=i=>$(i).value.trim();
 function brief(){
  const id=(document.querySelector('input[name=fmt]:checked')||{}).value, f=all.find(x=>x.id===id), L=[];
@@ -181,7 +181,7 @@ put($('pieces'),DATA.pieces.map(p=>`<article class="card${p.doubts.length?' need
 </article>`).join('')||'<p class="empty">Nothing in progress.</p>');
 
 /* ---- formats (the tracker). CATS is written by hand in tracker/formats.js and carries its own markup. ---- */
-const strip=f=>!(f.p||f.v)?'':`<div class="prev"><p>Template preview. Placeholder photos, footage and wording, not for publishing.${f.p?' Tap a slide to enlarge it.':''}</p><div class="strip" tabindex="0" aria-label="${f.n} previews">${(f.v||[]).map(([n,c])=>`<figure><video controls playsinline preload="none" poster="previews/${n}.jpg" src="previews/${n}.mp4" aria-label="${f.n}: ${c}"></video><figcaption>${c}</figcaption></figure>`).join('')}${(f.p||[]).map((n,i)=>`<button data-z="previews/${n}.jpg"><img loading="lazy" src="previews/${n}.jpg" alt="${f.n}, template slide ${i+1}"></button>`).join('')}</div></div>`;
+const strip=f=>!(f.p||f.v)?'':`<div class="prev"><p>Template preview. Placeholder photos, footage and wording, not for publishing.${f.v?' The reels are silent here.':''}${f.p?' Tap a slide to enlarge it.':''}</p><div class="strip" tabindex="0" aria-label="${f.n} previews">${(f.v||[]).map(([n,c])=>`<figure><video controls playsinline preload="none" poster="previews/${n}.jpg" src="previews/${n}.mp4" aria-label="${f.n}: ${c}"></video><figcaption>${c}</figcaption></figure>`).join('')}${(f.p||[]).map((n,i)=>`<button data-z="previews/${n}.jpg"><img loading="lazy" src="previews/${n}.jpg" alt="${f.n}, template slide ${i+1}"></button>`).join('')}</div></div>`;
 put($('cats'),CATS.map(c=>{
  const live=c.f.filter(f=>!f.b), done=live.filter(f=>f.m).length;
  const rows=c.f.map(f=>`<div class="row${f.m?' mastered':''}${f.b?' benched':''}"><div class="id">${f.id}</div><div class="name">${f.n}${f.b?' <span class="tag bench">Benched</span>':''}<span class="where">${f.w}</span></div><div class="pips" aria-label="stages">${f.s.map((v,i)=>`<i class="s${f.m?2:v}" title="${['Spec','Build','Measured','Review','Live'][i]}: ${['not started','partly done','done'][f.m?2:v]}"></i>`).join('')}</div><div class="note">${f.m?'Mastered. ':''}${f.x}${f.ff?`<span class="font"><span class="tag ${f.fs}">${({assumed:'Font assumed',brand:'Brand font',part:'Brand font in part',known:'Font known'})[f.fs]}</span>${f.ff}</span>`:''}</div>${strip(f)}</div>`).join('');

@@ -3,7 +3,7 @@
  "format": "original-series",
  "shots": [
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_solo.mp4",
    "in": 62.6,
    "dur": 2.2,
    "zoom": 1.45,
@@ -13,7 +13,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_solo.mp4",
    "in": 64.8,
    "dur": 1.6,
    "zoom": 1,
@@ -24,7 +24,7 @@
    "bw": true
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_solo.mp4",
    "in": 70,
    "dur": 3,
    "zoom": 1,
@@ -34,7 +34,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_solo.mp4",
    "in": 73,
    "dur": 2.2,
    "zoom": 1.45,
@@ -44,7 +44,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_solo.mp4",
    "in": 75.2,
    "dur": 1.8,
    "zoom": 1.9,
@@ -55,7 +55,7 @@
    "bw": true
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_solo.mp4",
    "in": 78,
    "dur": 2.8,
    "zoom": 1,
@@ -65,7 +65,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_solo.mp4",
    "in": 82,
    "dur": 2.2,
    "zoom": 1.45,
@@ -126,5 +126,5 @@
    "look": "end"
   }
  ],
- "dialogue_db": 33
+ "dialogue_db": 0
 }

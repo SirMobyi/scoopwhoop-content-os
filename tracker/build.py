@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Builds the dashboard page tracker/index.html from the folder: ideas/*.yaml, items/*/item.json, render/edits/*.json that carry "doubts",
-and the hand-kept format list tracker/formats.js. Run from content-os/ after tracker/make_previews.sh:  .venv/bin/python tracker/build.py
-Then update the artifact with tracker/index.html and tracker/previews/* (slug in the memory note / SKILL.md)."""
-import datetime, glob, json, pathlib, subprocess, yaml
+and the hand-kept format list tracker/formats.js. Run from content-os/:  .venv/bin/python tracker/build.py
+Then update the artifact as SKILL.md says (Dashboard)."""
+import datetime, glob, json, pathlib, re, shutil, subprocess, yaml
 R = pathlib.Path(__file__).resolve().parent.parent; T = R / "tracker"; P = T / "previews"; P.mkdir(exist_ok=True)
+(T / "fonts").mkdir(exist_ok=True)
+for n in ("CookConthic", "JUSTSansRegular", "JUSTSansMedium", "JUSTSansSemiBold", "JUSTSansBold"):
+    if not (T / f"fonts/{n}.otf").exists(): shutil.copy(R / f"assets/fonts/{n}.otf", T / "fonts")
+logo = R / "assets/logos/SW_Logo_yellow.svg"
+if logo.exists() and not (T / "sw-logo.svg").exists(): shutil.copy(logo, T / "sw-logo.svg")
 ff = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 ideas = []
 for f in sorted(glob.glob(str(R / "ideas/*.yaml"))):
@@ -25,16 +30,21 @@ for f in sorted(glob.glob(str(R / "items/*/item.json"))):
 for f in sorted(glob.glob(str(R / "render/edits/*.json"))):
     d = json.load(open(f)); name = pathlib.Path(f).stem
     if "doubts" not in d: continue                     # format test recipes have none and stay in the Formats view
-    mp4 = R / f"out/reels/{name}.mp4"
-    if mp4.exists() and not (P / f"{name}.mp4").exists():
-        ff("-i", str(mp4), "-vf", "scale=540:-2", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(P / f"{name}.mp4"))
-        ff("-ss", "3", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", str(P / f"{name}.jpg"))
+    mp4 = R / f"out/reels/{name}.mp4"; out = f"piece-{name}"
+    if not mp4.exists(): continue                      # a recipe that came with the repository, not cut on this machine
+    if not (P / f"{out}.mp4").exists() or (P / f"{out}.mp4").stat().st_mtime < mp4.stat().st_mtime:
+        ff("-i", str(mp4), "-vf", "scale=540:-2", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(P / f"{out}.mp4"))
+        ff("-ss", "3", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", str(P / f"{out}.jpg"))
     secs = sum(s["dur"] for s in d["shots"])
     pieces.append({"title": d.get("title") or name, "format": d.get("format", ""), "kind": "reel", "status": "test" if "TEST" in d.get("note", "").upper() else "draft",
-        "detail": f"{secs:.0f} seconds, {len(d['shots'])} shots", "slides": [], "video": name if mp4.exists() else "", "caption": "", "doubts": d["doubts"], "path": f"out/reels/{name}.mp4"})
+        "detail": f"{secs:.0f} seconds, {len(d['shots'])} shots", "slides": [], "video": out, "caption": "", "doubts": d["doubts"], "path": f"out/reels/{name}.mp4"})
 page = (T / "page.html").read_text()
 for a, b in (("/*BASECSS*/", (T / "base.css").read_text()), ("/*CATS*/", (T / "formats.js").read_text()),
              ("/*LIVE*/", (T / "live.js").read_text()), ("/*DATA*/", json.dumps({"ideas": ideas, "pieces": pieces}, ensure_ascii=False).replace("</", "<\\/")),
              ("<!--CREDITS-->", (T / "credits.html").read_text()), ("{{DATE}}", datetime.date.today().strftime("%-d %B %Y"))):
     assert a in page, a; page = page.replace(a, b)
 (T / "index.html").write_text(page); print(f"tracker/index.html: {len(ideas)} ideas, {len(pieces)} pieces, {len(page)} bytes")
+want = [f"{p}.jpg" for m in re.findall(r'\bp:(\[[^\]]*\])', (T / "formats.js").read_text()) for p in json.loads(m)] + [f"{v[0]}.{e}" for m in re.findall(r'\bv:(\[\[.*?\]\])', (T / "formats.js").read_text()) for v in json.loads(m) for e in ("jpg", "mp4")]
+gone = [n for n in want if not (P / n).exists()]
+print(f"format previews: {len(want) - len(gone)} of {len(want)} here" + (f". MISSING, get them back with ./update.sh or git checkout -- tracker/previews: {', '.join(gone)}" if gone else ""))
+if not (T / "sw-logo.svg").exists(): print("no logo: put SW_Logo_yellow.svg in assets/logos/ (see assets/README.md); the page leaves it out until then")

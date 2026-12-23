@@ -17,8 +17,10 @@ assets/*
 formats/*/references/
 formats/*/assets/
 render/examples/photos/
-# generated dashboard and its brand files
+# generated dashboard, its brand files and this machine's dashboard address. The template previews in tracker/previews/ are included;
+# previews of real pieces (piece-*) are not.
 tracker/index.html
-tracker/previews/
+tracker/dashboard.local.json
+tracker/previews/piece-*
 tracker/fonts/
 tracker/sw-logo.svg

@@ -3,7 +3,7 @@
  "format": "leave-the-room",
  "shots": [
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 21.6,
    "dur": 1.0,
    "zoom": 1.2,
@@ -13,7 +13,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 62.6,
    "dur": 1.2,
    "zoom": 1.2,
@@ -23,7 +23,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 64,
    "dur": 1.2,
    "zoom": 1.4,
@@ -33,7 +33,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 70,
    "dur": 1.2,
    "zoom": 1.2,
@@ -43,7 +43,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 72,
    "dur": 1.4,
    "zoom": 1.4,
@@ -53,7 +53,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 75,
    "dur": 1.4,
    "zoom": 1.2,
@@ -63,7 +63,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 78,
    "dur": 1.6,
    "zoom": 1.4,
@@ -73,7 +73,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 82,
    "dur": 1.6,
    "zoom": 1.2,
@@ -83,7 +83,7 @@
    ]
   },
   {
-   "src": "assets/drive/files/guesswho_raw/01/C0383_60s-160s.mov",
+   "src": "assets/placeholders/video/stage_duo.mp4",
    "in": 86.5,
    "dur": 1.8,
    "zoom": 1.4,
@@ -165,7 +165,7 @@
    "subtitle": "main toh chala"
   }
  ],
- "dialogue_db": 33,
+ "dialogue_db": 0,
  "media": [
   {
    "file": "assets/drive/files/leavetheroom/Assects/04_Graphics/LTR Exit flash.png",

@@ -63,6 +63,22 @@ On its own, the command opens the dashboard. Add a request after it to start the
 
 If the skill cannot confirm a name, price or score from the supplied material, it asks you. If the fact remains unknown, it leaves it off the screen and lists it as a doubt.
 
+## Update
+
+GitHub does not send new versions to your machine. When you open the dashboard, the skill checks for an update and tells you. To install it, say "update the skill" in Claude, or run:
+
+```bash
+cd ~/.claude/skills/scoopwhoop-content-os && ./update.sh
+```
+
+Then ask Claude to update the dashboard. The page on claude.ai does not update by itself. Your ideas, drafts, renders, footage and logos stay as they are. If you edited one of the skill's own files, the update stops and shows you which file changed.
+
+If you installed the skill before 23 December 2026, your copy does not have `update.sh` yet. Paste this into Claude once:
+
+> Update my scoopwhoop-content-os skill from https://github.com/SirMobyi/scoopwhoop-content-os. If SKILL.md was edited to hold my dashboard's slug, save the slug as {"slug": "..."} in tracker/dashboard.local.json and restore SKILL.md first. Then pull, run tracker/build.py, and update my dashboard with the page and every file in tracker/previews.
+
+This works for copies installed with `git clone`. If you downloaded a zip, install again with the command above, then copy your `ideas/`, `items/`, `out/` and `assets/` folders across.
+
 ## Video
 
 `video/watch.py` lets Claude inspect a clip. It saves frames stamped with their times and lists the cuts, loudness and speech. It runs on your Mac and uploads nothing.
@@ -81,9 +97,9 @@ A person also decides whether something is funny enough to post.
 
 The dashboard is a page on claude.ai that the skill builds from this folder. It has five views.
 
-![The dashboard's Start a piece view: the status band, the tabs and the first row of format cards with their template previews](docs/dashboard-start.png)
+![The dashboard's Start a piece view: format cards with their template previews](docs/dashboard-start.png)
 
-The photos in the previews are openly licensed placeholders for layout tests.
+The previews use openly licensed photos and drawn players as placeholders, and the reel previews have no sound. Photo credits are in `tracker/previews/SOURCES.tsv`.
 
 | View | What you do there |
 |---|---|
@@ -95,7 +111,7 @@ The photos in the previews are openly licensed placeholders for layout tests.
 
 Claude renders and cuts content on the machine where the skill is installed. The dashboard page cannot do that work. Decisions made on the page are saved, and the skill picks them up the next time it runs.
 
-The first time the skill runs on a new account, it creates the dashboard and writes its address into `SKILL.md`.
+The first time the skill runs on a new account, it creates that account's own dashboard. It keeps the address in `tracker/dashboard.local.json` on your machine. The format previews come with the repository, so the cards have pictures from the start.
 
 ## What is in this folder
 
@@ -103,6 +119,7 @@ The first time the skill runs on a new account, it creates the dashboard and wri
 |---|---|
 | `SKILL.md` | The instructions Claude follows |
 | `setup.sh` | Shows what is installed and adds the parts you name |
+| `update.sh` | Brings in the latest version from GitHub |
 | `agents/` | How to research ideas, write copy and make it funny |
 | `formats/` | One folder per format: the spec and the HTML templates |
 | `voice/` | Notes on how ScoopWhoop's published captions and slides read |
@@ -110,7 +127,7 @@ The first time the skill runs on a new account, it creates the dashboard and wri
 | `video/` | The video watcher and the guide to picking an editing tool |
 | `qa/` | Layout, copy, logo and face checks, and the scoring rubric |
 | `tools/openverse.py` | Search and fetch for openly licensed sound |
-| `tracker/` | The dashboard's page, styles and build script |
+| `tracker/` | The dashboard's page, styles, format previews and build script |
 
 ## Rules the skill keeps
 

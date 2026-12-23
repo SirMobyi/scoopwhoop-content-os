@@ -1,9 +1,13 @@
 """Writes the test-cut recipes in render/edits/. Run from content-os/. The kit rules each one follows are in formats/<id>/spec.yaml."""
 import json,pathlib
-RAW='assets/drive/files/guesswho_raw/01/'+next(pathlib.Path('assets/drive/files/guesswho_raw/01').glob('*.mov')).name
+RAW='assets/placeholders/video/stage_solo.mp4'   # drawn players from render/make_stage.py, never shoot footage: these cuts ship with the public repo
+DUO='assets/placeholders/video/stage_duo.mp4'
 K='assets/drive/files/'; BW=K+'biddingwar/Assects/02 SFX/'; GW=K+'guesswho/Assets/'; LT=K+'leavetheroom/Assects/'; V='assets/placeholders/video/'
 NOTE='TEST EDIT with placeholder footage and wording. Not for publishing.'
-def save(n,d): pathlib.Path(f'render/edits/{n}.json').write_text(json.dumps({'note':NOTE,**d},indent=1,ensure_ascii=False))
+def save(n,d):
+    for x in d['shots']:
+        if x['src']==RAW and n in ('bidding-war','guess-the','leave-the-room'): x['src']=DUO
+    pathlib.Path(f'render/edits/{n}.json').write_text(json.dumps({'note':NOTE,**d},indent=1,ensure_ascii=False))
 def sh(i,d,z=1,f=None,**k):
     f=f or (.5,.34 if z==1 else .41 if z<1.8 else .43)
     return _sh(i,d,z,f,**k)
@@ -14,7 +18,7 @@ shots=[sh(21.6,1.4,1,pixelate=[408,320,400,288]),sh(39.5,1.2,1,pixelate=[408,320
 save('guess-who',dict(format='guess-who',shots=shots,
  media=[{'file':GW+'01_Logos/GuessWho_Wordmark_Overlay_1080x1920.png','at':0,'end':2.6},{'file':GW+'04_Graphics/Timer/Timer_Countdown_1-30_to_0-00_25fps_Alpha.mov','at':2.6,'end':17.6},{'file':GW+'04_Graphics/Timer/Timer_Countdown_1-30_to_0-00_25fps_Alpha.mov','at':17.6,'end':18.1,'in':15.4,'freeze':True},{'file':GW+'04_Graphics/Confetti/Confetti_Burst_3s_25fps_Alpha.mov','at':17.6,'end':20.6}],
  graphics=[{'template':'frame','at':0,'end':21.2}]+[{'template':'frame','subtitle':x,'at':a,'end':b} for x,a,b in (('Placeholder hook',.4,2.4),('Actor hai?',2.8,4.1),('Actor nahi hai',4.4,6.0),('Zinda hai?',9.5,10.8),('Zinda nahi hai',11.2,12.8),('Fictional character?',16.1,17.5))],
- sounds=[{'file':GW+'03_SFX/SFX_01_Intro_Sting.wav','at':0,'db':-8,'dur':2.6,'fade':.5},{'file':GW+'03_SFX/SFX_02_Timer_Start_Hit.wav','at':2.6,'db':-8},{'file':GW+'03_SFX/SFX_03_Correct_Guess_Confetti.wav','at':17.6,'db':-6}],fade_out=1.0,dialogue_db=33))
+ sounds=[{'file':GW+'03_SFX/SFX_01_Intro_Sting.wav','at':0,'db':-8,'dur':2.6,'fade':.5},{'file':GW+'03_SFX/SFX_02_Timer_Start_Hit.wav','at':2.6,'db':-8},{'file':GW+'03_SFX/SFX_03_Correct_Guess_Confetti.wav','at':17.6,'db':-6}],fade_out=1.0,dialogue_db=0))
 # Bidding War: one full lot, then the closing cards
 b=dict(template='board',edition='Edition name',budget_left='NAME A: ₹20',budget_right='NAME B: ₹16',team_left='',team_right='')
 g=[{**b,'at':0,'end':1.2,'subtitle':'next naam sunno'},{**b,'at':1.2,'end':2.4,'team_right':'1. Pick one','hero':'../../assets/placeholders/prateek.jpg','hero_name':'HERO NAME','hero_box':'inset(0% 26% 49% 21%)','subtitle':'yeh lo'}]
@@ -25,7 +29,7 @@ g+=[{**b,'at':t,'end':t+.8,'hero_name':'HERO NAME','bid':'₹5'},{**b,'at':t+.8,
 e=round(t+3.4,2); g+=[{**b,'at':e,'end':e+1.6,'budget_left':'NAME A: ₹2','budget_right':'NAME B: ₹2'},{'template':'moment','look':'tiebreaker','line':'₹2 vs ₹2 · ONE SPOT LEFT','at':e,'end':e+1.6,'motion':'pop','pivot':[540,1400]},{**b,'at':e+1.6,'end':e+2.8,'budget_left':'NAME A: ₹0','budget_right':'NAME B: ₹1'},{**b,'at':e+2.8,'end':e+4,'budget_left':'NAME A: ₹0','budget_right':'NAME B: ₹1','team_left':'1. Hero name','team_right':'1. Pick one'},{'template':'moment','look':'end','at':e+1.6,'end':e+4,'motion':'pop','pivot':[540,1400]}]
 L,R,H=(.38,.29),(.62,.29),(.5,0)
 shots=[sh(62.6,1.2,1.5,H),sh(70,1.2,1)]+[sh(20+3*i,.64,2.2,(L,R)[i%2]) for i in range(5)]+[sh(82,.8,1.5,H),sh(84,1.6,1),sh(86.5,1.0,2.2,R),sh(40,1.6,1,(.5,.389),push=3),sh(94.2,1.2,1.5,H),sh(96,1.2,1)]
-save('bidding-war',dict(format='bidding-war',shots=shots,graphics=g,dialogue_db=33,sounds=[{'file':BW+'processed/title_swoosh.wav','at':1.0,'db':-15}]+[{'file':BW+f'processed/bid_{n}.wav','at':round(2.4+.64*(n-1),2),'db':-10} for n in range(1,6)]+[{'file':BW+'generated/sold_C_gameshow.wav','at':round(t+.8,2),'db':-15}]))
+save('bidding-war',dict(format='bidding-war',shots=shots,graphics=g,dialogue_db=0,sounds=[{'file':BW+'processed/title_swoosh.wav','at':1.0,'db':-15}]+[{'file':BW+f'processed/bid_{n}.wav','at':round(2.4+.64*(n-1),2),'db':-10} for n in range(1,6)]+[{'file':BW+'generated/sold_C_gameshow.wav','at':round(t+.8,2),'db':-15}]))
 # Guess the ___: the live clock runs, the other is paused; amber flash = pass, green = correct
 g=[{'template':'clue','look':'plain','at':0,'end':.8},{'template':'clue','look':'plain','time_left':'00:30','state_left':'paused','time_right':'00:30','state_right':'paused','at':.8,'end':1.8},{'template':'title','topic':'MOVIE','at':.8,'end':1.8}]; A,B=30,30; t=1.8; fl=[]
 def row(clue,who,secs,end,sub=''):
@@ -50,12 +54,12 @@ shots=[sh(21.6,.8,S,T),sh(62.6,1,1.6,T)]+[sh(64+2.1*i,d,z,T) for i,(d,z) in enum
 for s in shots[1:-1]: s.update(zoom=1,drop=300)   # one camera: the shot slides down so the face sits between the screen and the clocks
 shots[1]['drop']=150
 g=[x for x in g if x['template']=='flash']+[x for x in g if x['template']!='flash']   # glow goes under the logo and clocks
-save('guess-the',dict(format='guess-the',media=[{'file':GW+'04_Graphics/Confetti/Confetti_Burst_3s_25fps_Alpha.mov','at':end,'end':end+2.4}],shots=shots,graphics=g,dialogue_db=33,sounds=[{'file':BW+'Bidding War SFX/pop.wav','at':.8,'db':-12}]+[{'file':'assets/sfx_standins/'+{'ok':'ding','pass':'bonk','wrong':'buzzer'}[e]+'.wav','at':a,'db':-10} for a,e in fl]+[{'file':GW+'03_SFX/SFX_03_Correct_Guess_Confetti.wav','at':end,'db':-9}]))
+save('guess-the',dict(format='guess-the',media=[{'file':GW+'04_Graphics/Confetti/Confetti_Burst_3s_25fps_Alpha.mov','at':end,'end':end+2.4}],shots=shots,graphics=g,dialogue_db=0,sounds=[{'file':BW+'Bidding War SFX/pop.wav','at':.8,'db':-12}]+[{'file':'assets/sfx_standins/'+{'ok':'ding','pass':'bonk','wrong':'buzzer'}[e]+'.wav','at':a,'db':-10} for a,e in fl]+[{'file':GW+'03_SFX/SFX_03_Correct_Guess_Confetti.wav','at':end,'db':-9}]))
 # Leave the Room
 q=dict(template='frame',baseline='First thing\n*named*',baseline_by='— Name')
 g=[{'template':'frame','look':'intro','at':0,'end':1.0},{'template':'frame','look':'mid','at':1.0,'end':2.2,'subtitle':'toh baseline kya hai'},{**q,'look':'mid','at':2.2,'end':4.6,'subtitle':'yeh hai baseline'},{**q,'item':'Second\n*thing*','item_by':'— Name','at':4.6,'end':7.4,'subtitle':'ab agla'},{**q,'item':'Third\n*thing*','item_by':'— Name','at':7.4,'end':9.0},{**q,'look':'exit','item':'Third\n*thing*','item_by':'— Name','at':9.0,'end':9.44},{**q,'item':'Third\n*thing*','item_by':'— Name','at':9.44,'end':10.6},{**q,'item':'Third\n*thing*','item_by':'— Name','at':10.6,'end':12.4,'subtitle':'main toh chala'}]
 shots=[sh(21.6,1.0,1.2,T),sh(62.6,1.2,1.2,T),sh(64,1.2,1.4,T),sh(70,1.2,1.2,T),sh(72,1.4,1.4,T),sh(75,1.4,1.2,T),sh(78,1.6,1.4,T),sh(82,1.6,1.2,T),sh(86.5,1.8,1.4,T)]
-save('leave-the-room',dict(format='leave-the-room',shots=shots,graphics=g,dialogue_db=33,media=[{'file':LT+'04_Graphics/LTR Exit flash.png','at':9.0,'end':9.44},{'file':LT+'04_Graphics/LTR Title sign exit wiggle.mov','at':9.0,'end':9.44},{'file':LT+'04_Graphics/LTR Title card intro 1s v2.mov','at':0,'end':1.0}],
+save('leave-the-room',dict(format='leave-the-room',shots=shots,graphics=g,dialogue_db=0,media=[{'file':LT+'04_Graphics/LTR Exit flash.png','at':9.0,'end':9.44},{'file':LT+'04_Graphics/LTR Title sign exit wiggle.mov','at':9.0,'end':9.44},{'file':LT+'04_Graphics/LTR Title card intro 1s v2.mov','at':0,'end':1.0}],
  sounds=[{'file':LT+'03_Audio/Stock originals/whoosh_a.wav','at':0,'db':-14,'dur':1},{'file':'assets/sfx_standins/leave_sting.wav','at':9.0,'in':.8,'db':-5,'dur':1.2,'fade':.44}]+[{'file':'assets/sfx_standins/logo_ting.wav','at':a,'db':-14} for a in (2.2,4.6,7.4)]+[{'file':LT+'03_Audio/Stock originals/music_carefree_piano.wav','at':1.0,'db':-26,'dur':11.4,'fade':.6}]))
 # News label: one uncut clip, label on from first frame to last, no animation (DgfH-6NPN8w and DghVZqUI5HJ, watched 16 Dec 2026)
 LB=dict(template='label',label='Two-line label\ngoes right here',label_pad='30',text='Placeholder explainer that runs four lines\nlong, so the spacing over a moving clip\ncan be checked against the two live posts\nwe measured.',credit='credits: IG |@placeholder')
@@ -72,7 +76,7 @@ save('core-slide',dict(format='core',size=[1080,1350],shots=[m(SLIDE,7,.5)],grap
 # Drunk Opinion: hook, question card, colour while talking, black and white while thinking, SW end card (Dgwl-mZI__d, Dg0I4-2vA-f)
 P='../../assets/placeholders/'; o=lambda a,b,**k:{'template':'opinion-frame','at':a,'end':b,**k}
 shots=[sh(62.6,2.2,S),sh(64.8,1.6,W,bw=True),sh(70,3,W),sh(73,2.2,S),sh(75.2,1.8,C,bw=True),sh(78,2.8,W),sh(82,2.2,S),{'src':'black','dur':1.2}]
-save('original-opinion',dict(format='original-series',shots=shots,graphics=[o(0,2.2,subtitle='Placeholder hook line'),o(2.2,3.8),o(3.8,6.2,question='Placeholder question runs<br>over three lines, the way<br>the live cards do?'.replace('<br>','\n')),o(6.2,9,subtitle='and the answer starts here'),o(9,10.8),o(10.8,13.2,subtitle='then the punchline.'),o(13.2,15.8),o(15.8,17,look='end')],dialogue_db=33))
+save('original-opinion',dict(format='original-series',shots=shots,graphics=[o(0,2.2,subtitle='Placeholder hook line'),o(2.2,3.8),o(3.8,6.2,question='Placeholder question runs<br>over three lines, the way<br>the live cards do?'.replace('<br>','\n')),o(6.2,9,subtitle='and the answer starts here'),o(9,10.8),o(10.8,13.2,subtitle='then the punchline.'),o(13.2,15.8),o(15.8,17,look='end')],dialogue_db=0))
 # Public Announcements: disc logo, blue-edged caps, 30-second box that only shows while someone is on the box (Dg7c5RFIOdx)
 F2=V+'festival2.webm'; n=lambda i,d,p=.5,**k:{'src':F2,'in':i,'dur':d,'pan':p,**k}; a=lambda x,y,**k:{'template':'announcements-frame','at':x,'end':y,**k}
 shots=[n(5,2),n(20,3),n(35,1.4,bw=True),n(50,3),n(65,2.6),n(80,2)]
